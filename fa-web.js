@@ -28,7 +28,13 @@
   };
   const say = (t, ok) => { const m = $('#fa-lmsg'); if (m) { m.textContent = t || ''; m.className = ok ? 'ok' : '' } };
   const busy = b => document.querySelectorAll('#fa-login button,#fa-login input').forEach(x => x.disabled = b);
-  const fail = e => { busy(false); say(typeof e === 'string' ? e : ('Não deu certo: ' + ((e && e.message) || e))) };
+  const FBERR = {
+    'auth/configuration-not-found': 'O login do Firebase ainda não foi ativado (Authentication > Começar, no console do Firebase).',
+    'auth/invalid-custom-token': 'O servidor de login está com a chave errada (variáveis FB_CLIENT_EMAIL e FB_PRIVATE_KEY no Worker).',
+    'auth/custom-token-mismatch': 'A chave do servidor de login é de outro projeto do Firebase.',
+    'auth/network-request-failed': 'Sem conexão com a internet agora.'
+  };
+  const fail = e => { busy(false); say(typeof e === 'string' ? e : (FBERR[e && e.code] || ('Não deu certo: ' + ((e && e.message) || e)))) };
   const TK = 'fa-web-ticket';
   async function post(path, body) {
     let r; try { r = await fetch(LOGIN + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }) } catch (e) { throw ERR.rede }

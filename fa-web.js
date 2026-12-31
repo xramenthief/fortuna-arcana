@@ -96,9 +96,16 @@
      O Firestore não guarda listas dentro de listas, então cada documento vai como texto JSON (_j).
      Os campos simples do topo também vão soltos, para o ranking poder ordenar por eles. */
   const FIELD = /^[A-Za-z][A-Za-z0-9]{0,40}$/;
+  /* campos que também vão soltos (para as regras de segurança lerem): banimentos e silêncios do ADM */
+  const SAFE = new Set(['bant', 'bann', 'mut', 'bang', 'ban', 'maint']);
+  const fsOk = (v, dep) => { if (v === null || typeof v !== 'object') return typeof v !== 'number' || isFinite(v);
+    if (dep > 3) return false; if (Array.isArray(v)) return v.every(x => x === null || typeof x !== 'object');
+    return Object.keys(v).every(k => k.length && !/^__.*__$/.test(k) && fsOk(v[k], dep + 1)) };
   function enc(d) {
     const o = { _j: JSON.stringify(d === undefined ? null : d) };
-    if (d && typeof d === 'object' && !Array.isArray(d)) for (const k in d) { const v = d[k]; if (FIELD.test(k) && (typeof v === 'number' && isFinite(v) || typeof v === 'string' && v.length < 300 || typeof v === 'boolean')) o[k] = v }
+    if (d && typeof d === 'object' && !Array.isArray(d)) for (const k in d) { const v = d[k]; if (!FIELD.test(k)) continue;
+      if (typeof v === 'number' && isFinite(v) || typeof v === 'string' && v.length < 300 || typeof v === 'boolean') o[k] = v;
+      else if (SAFE.has(k) && v && typeof v === 'object' && fsOk(v, 0) && JSON.stringify(v).length < 60000) o[k] = v }
     return o
   }
   function dec(raw) {

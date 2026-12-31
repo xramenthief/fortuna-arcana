@@ -55,8 +55,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.1;text-wrap:bal
 <script src="fb/firebase-auth-compat.js"></script>
 <script src="fb/firebase-firestore-compat.js"></script>
 <script src="fb/firebase-database-compat.js"></script>
-<script src="fa-config.js?v=202612310338"></script>
-<script src="fa-web.js?v=202612310338"></script>
+<script src="fa-config.js?v=202612310352"></script>
+<script src="fa-web.js?v=202612310352"></script>
 </head>
 <body>
 <div id="fa-login" role="dialog" aria-modal="true" aria-labelledby="fa-lt" hidden><div class="fl-box">
@@ -3909,7 +3909,7 @@ function showRules(){SCREEN='rules';$('#ov').hidden=true;$('#rul h2').textConten
   <section id="r-mes"><h3>Mesas e galeões</h3><p>Você começa com ${G(START)}, salvos na sua conta. Cada mesa abre ao juntar o valor indicado:</p>
     <div class="mtab">${MESAS.map(([n,an],k)=>`<div><b>${n}</b><span>Entrada ${G(an)}</span><span>${k?`Abre com ${G(need(k))}`:'Sempre aberta'}</span></div>`).join('')}</div>
     <ul class="rl"><li>Azkaban e o Quartel da Ordem também pedem karma.</li><li>Sem galeões para a entrada, você vai para a sala de espera e volta quando quiser.</li><li>Sem galeões nenhuns, o menu oferece recomeçar com ${G(START)}.</li></ul></section>
-  <section id="r-onl"><h3>Jogar online</h3><ol class="rl n"><li>Compartilhe o jogo no claude.ai com o amigo, como Colaborador.</li><li>Em Jogar online, crie a mesa e toque em Convidar amigos.</li>
+  <section id="r-onl"><h3>Jogar online</h3><ol class="rl n">${window.FA_WEB?'<li>Mande o link do jogo para o amigo. Ele entra com o nick do Habbo.</li>':'<li>Compartilhe o jogo no claude.ai com o amigo, como Colaborador.</li>'}<li>Em Jogar online &gt; Mesa aberta, crie a mesa e toque em Convidar amigos. Quem entrar em Mesa aberta vê a sua mesa na lista.</li><li>Torneios ficam em Jogar online &gt; Torneios: crie um, espere as inscrições e comece quando quiser.</li>
     <li>Com todos na sala, comece. Lugares vazios podem ser bots.</li><li>Cada jogada tem 60 segundos; quem sai vira bot.</li></ol></section>
   <section id="r-ext"><h3>Extras</h3><ul class="rl">
     <li><b>Bots:</b> três dificuldades e personalidades diferentes.</li>
@@ -4080,7 +4080,7 @@ function showLobby(note){SCREEN='lobby';MUS.want(menuTrack());$('#leave').hidden
   <p class="fine">Você entra nas mesas como <b>${NICK}</b>${CASAS[PROF.casa]?` · ${CASAS[PROF.casa][0]}`:''}.</p>
   <div class="lbl">Mesas abertas</div><div class="tlist" id="tlist">${tableList(lobbyTables())}</div>
   <div class="row2"><button class="btn" id="n-create" type="button">Criar mesa</button><button class="btn alt" id="n-invite" type="button">Convidar amigos</button><button class="btn alt" id="st-home" type="button">Voltar ao início</button></div>
-  <p class="fine">Compartilhe o jogo no Claude com permissão de Colaborador. Quem só visualiza pode assistir, mas não jogar.</p>`);
+  <p class="fine">${window.FA_WEB?'Mande o link do jogo no Discord: quem entrar com o Habbo vê a sua mesa aqui na lista e clica em Entrar.':'Compartilhe o jogo no Claude com permissão de Colaborador. Quem só visualiza pode assistir, mas não jogar.'}</p>`);
   lobbyPresence()}
 
 // anfitrião
@@ -4153,8 +4153,8 @@ function inviteText(){return NET.mode==='host'?`Vem jogar Fortuna Arcana comigo!
   :`Vem jogar Fortuna Arcana comigo! Abra ${GAME_URL} e clique em Jogar online. Estou na mesa de ${NICK}.`}
 function showInvite(){const txt=inviteText();
   $('#cfb').innerHTML=COR+`<h2>Convidar amigos</h2>
-  <ol class="steps"><li><b>Dê acesso ao jogo.</b> Na página do jogo no claude.ai, use o botão <b>Compartilhar</b> e convide seu amigo pelo e-mail, com permissão de <b>Colaborador</b> (ou acima). Só quem é dono do jogo faz isso; um link público não serve para jogar.</li>
-  <li><b>Mande o convite</b> abaixo por mensagem.</li><li>Seu amigo precisa estar <b>logado no Claude</b> e abrir o jogo enquanto sua mesa estiver aberta.</li></ol>
+  ${window.FA_WEB?`<ol class="steps"><li><b>Mande o convite</b> abaixo no Discord (ou onde vocês conversam).</li><li>Seu amigo abre o link e entra com o <b>nick do Habbo</b>.</li><li>Ele vai em <b>Jogar online &gt; Mesa aberta</b>: a sua mesa aparece na lista, é só clicar em <b>Entrar</b>. A mesa precisa estar aberta nessa hora.</li></ol>`:`<ol class="steps"><li><b>Dê acesso ao jogo.</b> Na página do jogo no claude.ai, use o botão <b>Compartilhar</b> e convide seu amigo pelo e-mail, com permissão de <b>Colaborador</b> (ou acima). Só quem é dono do jogo faz isso; um link público não serve para jogar.</li>
+  <li><b>Mande o convite</b> abaixo por mensagem.</li><li>Seu amigo precisa estar <b>logado no Claude</b> e abrir o jogo enquanto sua mesa estiver aberta.</li></ol>`}
   <textarea id="invtxt" class="inv" rows="3" readonly></textarea>
   <div class="row2"><button class="btn" id="invcopy" type="button">Copiar convite</button><button class="btn alt" id="cfn" type="button">Fechar</button></div><p class="fine" id="invmsg" aria-live="polite"></p>`;
   $('#invtxt').value=txt;$('#cf').hidden=false;$('#invcopy').focus()}
@@ -4757,7 +4757,7 @@ function tCard(T){const E=Object.values(TOURS.e[T.id]||{}),me=E.some(x=>x.u===RA
   return`<div class="tcard"><div class="ti"><b>${T.nm}</b><small>por ${T.on} · ${T.st==='open'?`${E.length}/8 inscritos`:`${T.seats.length} na chave`} · ${T.cfg.fee?`inscrição ${fmt(T.cfg.fee)} G`:'grátis'}</small><small>${tShort(T.cfg)}</small></div>
     <div class="ta">${my?'<span class="tag">Sua vez!</span>':''}<button class="btn sm" type="button" data-tv="${T.id}">${T.st==='open'?(me?'Inscrito · ver':'Ver e inscrever'):'Ver chave'}</button></div></div>`}
 function showTour(note){tourSub();SCREEN='tour';MUS.want(menuTrack());$('#leave').hidden=true;
-  if(!RANK.db)return box(`<h2>Torneios</h2><p>Os torneios precisam da sua conta conectada. Abra o jogo pelo Claude.</p><div class="row2"><button class="btn alt" id="st-home" type="button">Voltar ao início</button></div>`);
+  if(!RANK.db)return box(`<h2>Torneios</h2><p>Os torneios precisam da sua conta conectada. ${window.FA_WEB?'Atualize a página e entre de novo com o Habbo.':'Abra o jogo pelo Claude.'}</p><div class="row2"><button class="btn alt" id="st-home" type="button">Voltar ao início</button></div>`);
   const all=Object.values(TOURS.t).sort((a,b)=>b.ts-a.ts),st=T=>tStatus(T,tBracket(T)),open=all.filter(T=>T.st==='open'),run=all.filter(T=>st(T)==='run');
   const done=all.filter(T=>st(T)==='done').map(T=>[T,tBracket(T)]).sort((a,b)=>(b[1].fin.res?b[1].fin.res.ts:0)-(a[1].fin.res?a[1].fin.res.ts:0)).slice(0,10);
   box(`<h2>Torneios</h2><p>${note||'Duelos 1 contra 1, até 8 bruxos, até um ficar sem fichas. O campeão leva prêmio, troféu e 3 pontos para a casa.'}</p>

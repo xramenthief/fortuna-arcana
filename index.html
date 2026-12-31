@@ -55,8 +55,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.1;text-wrap:bal
 <script src="fb/firebase-auth-compat.js"></script>
 <script src="fb/firebase-firestore-compat.js"></script>
 <script src="fb/firebase-database-compat.js"></script>
-<script src="fa-config.js?v=202612310227"></script>
-<script src="fa-web.js?v=202612310227"></script>
+<script src="fa-config.js?v=202612310303"></script>
+<script src="fa-web.js?v=202612310303"></script>
 </head>
 <body>
 <div id="fa-login" role="dialog" aria-modal="true" aria-labelledby="fa-lt" hidden><div class="fl-box">
@@ -1193,9 +1193,9 @@ body.vnon{overflow:hidden}
 
 .kco em.kv2{background:#2a2a3a;box-shadow:0 0 0 1px #c9d4e6aa;padding:1px 8px;border-radius:99px}.kco em.kv3{background:#3a2a08;box-shadow:0 0 0 1px #f2c75c,0 0 10px #f2c75c66;padding:1px 8px;border-radius:99px;color:#ffe598!important}
 .rbtabs{justify-content:flex-start;margin:4px 0 10px}#r-bot h4{margin:10px 0 4px;color:var(--gold);font:700 15px Cinzel,serif}
-.cmds section{margin:6px 0 14px}.cl{list-style:none;padding:0;margin:6px 0;display:grid;gap:6px}.cl li{display:grid;grid-template-columns:minmax(150px,30%) 1fr;gap:10px;align-items:center;padding:6px 10px;background:#1a0c2e99;border:1px solid #2e1a4a;border-radius:8px}
+.cmds section{margin:6px 0 14px}.cmdl{list-style:none;padding:0;margin:6px 0;display:grid;gap:6px}.cmdl li{display:grid;grid-template-columns:minmax(150px,30%) 1fr;gap:10px;align-items:center;padding:6px 10px;background:#1a0c2e99;border:1px solid #2e1a4a;border-radius:8px}
 .ck{font-weight:700;color:#ffe598}.pbase{display:block;color:#9ad0ff;font-size:13px;font-weight:600;margin:1px 0 2px}.pc-nm+.pbase{text-align:center;margin-top:-2px}#su-err:empty{display:none}#su-err{color:#ff9aa8}.kybtn{background:none;border:0;padding:2px;cursor:pointer;border-radius:8px}.kybtn kbd{background:#5a2a9a;border-color:#c9a0ff;cursor:pointer}.kybtn:hover kbd,.kybtn:focus-visible kbd{background:#7a3ac8;outline:2px solid #ffe598;outline-offset:1px}.kybtn.kywait kbd{background:#e9c86a;color:#2a1550;border-color:#fff;animation:kypul .8s infinite alternate}@keyframes kypul{to{transform:scale(1.08)}}.kymod .ck::after{content:'mudada';margin-left:6px;font:600 11px 'Alegreya Sans',sans-serif;color:#9ad0ff}.kymsg{margin:4px 0 10px;padding:8px 12px;border-radius:8px;background:#2a1550aa;border:1px solid #5a3a8a;color:#f0e6ff;font-size:14px}.kyfoot{display:flex;justify-content:center;margin:6px 0 10px}kbd{display:inline-block;min-width:22px;padding:1px 7px;margin:1px 2px;border:2px solid #7a5aaa;border-bottom-width:4px;border-radius:6px;background:#2a1550;color:#fff;font:700 13px 'Alegreya Sans',sans-serif;text-align:center;line-height:1.4}
-@media (max-width:520px){.cl li{grid-template-columns:1fr;gap:3px}}
+@media (max-width:520px){.cmdl li{grid-template-columns:1fr;gap:3px}}
 /* ---- vitória do rival em destaque ---- */
 .wshow{position:fixed;inset:0;z-index:72;display:grid;place-items:center;background:radial-gradient(ellipse at center,#0d0519cc 0,#0d0519ee 70%);cursor:pointer;animation:wsfade .3s ease-out}
 .wshow.out{opacity:0;transition:opacity .35s}
@@ -1235,8 +1235,23 @@ body.vnon{overflow:hidden}
 .stag{display:block;width:max-content;max-width:100%;margin:4px auto 0;padding:1px 9px;border-radius:99px;font:700 11.5px/1.35 'Alegreya Sans',sans-serif;color:#ffe598;background:#2a1a40;border:1px solid #f2c75c88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stag.sf{color:#ffc2c2;background:#3a1020;border-color:#ff6a7a99}
 @media (max-width:700px){.stag{font-size:10px;padding:0 6px;margin-top:2px}}
+/* ---- fundo opaco nas janelas fora da mesa ---- */
+body:not(.ingame) .ov{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAABnklEQVR42u3du1WCQRAG0DnUYmRgAZRgBR5LoARLsASPkRExmZlmlEBAAVDFZ2SIEoDu494S9t/H7MwsVAGnLW9XMQoA4BwGAABad3fz4AYxssM+WT2++MgAztgaPPtpvIE/qJtcYgtKROjOejChldkBAM5yv3wSoIgeTXyu5P21rSRVjmsf3qqAmjyzJkMHqCsA4PpZMoUwZ8CY41pL3ejHhRsEAIgXXEuBkgiCar2K99MkTxLp7Y60/MEAAMDVovwgZkn2AFAeVAB0HrgKqLGyuLzn1YfvMrPdVpl72pW/2yZJstsmdgI7wEkLwzSuzdtnSfRAqZICAECpUZTeClcmQBYPoDR6UFf+j6KaqdHjt1l62OtWGbrRQzvSpGOrHUkMYAfoyGLYdqSS08DWj+CP7o8XgfUE8cE5pWs7gBjABEAzDFC9dFZJwsA/L6bvUnSO6wh2AACAiSPwFp+jeSKHhFtdoSe/qX/bAECQCAAggAIAxxyUyhP0IZn80eaQ/eYACHJLLyXQ+S2iqaSVDBomSXlQYmIyR5q65dT5F1wJN3xQns8WAAAAAElFTkSuQmCC) 0 0/192px 192px,radial-gradient(ellipse at 50% 30%,#3a1d6e 0%,#1a0c2e 55%,#0b0616 100%)}
+.coach{z-index:47}
+/* ---- retrato, mascote e varinha maiores no cartão do início ---- */
+.pcard .crest svg{width:96px!important;height:106px!important}
+.pcard .crest .avi{width:100px!important;height:100px!important}
+.pcard .pinfo .spet.big img.petimg,.pcard .pinfo .spet.big svg{width:54px;height:54px}
+.pcard .pinfo .swand.big{width:56px!important;height:56px!important;display:inline-block!important;vertical-align:middle;margin-left:6px!important}
+.pcard .pinfo b{display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+@media (max-width:640px){.pcard .crest svg{width:76px!important;height:84px!important}.pcard .crest .avi{width:78px!important;height:78px!important}.pcard .pinfo .spet.big img.petimg,.pcard .pinfo .spet.big svg{width:44px;height:44px}.pcard .pinfo .swand.big{width:32px!important;height:32px!important}}
+.phead .crest.big svg{width:112px!important;height:124px!important}.phead .crest.big .avi{width:116px!important;height:116px!important}.phead .crest.big{width:auto!important}
+.phead .pinfo .spet.big img.petimg,.phead .pinfo .spet.big svg{width:54px!important;height:54px!important}.phead .pinfo .swand.big{width:60px!important;height:60px!important;display:inline-block!important;vertical-align:middle;margin-left:6px!important}
+.phead .pinfo>b{display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+@media (max-width:640px){.phead .crest.big svg{width:84px!important;height:93px!important}.phead .crest.big .avi{width:86px!important;height:86px!important}}
 /* ---- emoji à esquerda, Falar à direita ---- */
 #emob{right:auto!important;left:18px}
+@media (min-width:701px) and (min-height:521px){#emob{left:auto!important;right:30px!important;bottom:104px!important;width:56px;height:56px}body.ingame #emob{left:auto!important;right:30px!important;bottom:104px!important}}
 @media (max-width:640px){#emob{left:10px}}
 @media (max-height:520px) and (orientation:landscape){body.ingame #emob{left:auto;right:6px}}
 </style>
@@ -2423,7 +2438,7 @@ function render(){
   h+='</div>'+spBar();$('#resb').innerHTML=resH;$('#resb').hidden=!resH;
   $('#sub').textContent=subText();
   if(!NET.mode&&S.seated){const sp=tutOrder().includes('spells');if(a&&a.kind==='bet'&&S.round===1&&!TUT.done.bet1)coach('bet1');else if(a&&a.kind==='bet'&&sp&&TUT.done.reveal&&S.no>TUT.rn&&!TUT.done.spells)coach('spells');else if(pick)coach('swap');else if(a&&a.kind==='bet'&&S.round===2)coach('bet2');else if(S.reveal&&!S.reveal.fold&&S.phase==='done'){if(!TUT.done.reveal)coach('reveal');else if(S.no>TUT.rn&&(!sp||TUT.done.spells))coach('fim')}}
-  {const ig=!!((SCREEN==='game'||(S&&S.seated))&&!$('#leave').hidden);if(document.body.classList.contains('ingame')!==ig){document.body.classList.toggle('ingame',ig);setTop()}}
+  syncIngame();
   talkVis();const meEl=$('#me');meEl.innerHTML=h;meEl.className=`me ${S.turn===0?'turn':''} ${me.folded?'fold':''} ${S.reveal&&S.reveal.winners.includes(0)?'won':''}`;
   // combinações
   const on=ev?ev.ci:-1;let lastPts=null;
@@ -3145,19 +3160,23 @@ async function instBtn(){const b=document.getElementById('st-inst');if(!b||!DESK
   if(st==='available'){b.hidden=false;b.textContent='Instalar como aplicativo';b.dataset.m='i'}else if(st==='installed'&&DESK.install.open){b.hidden=false;b.textContent='Abrir o aplicativo';b.dataset.m='o'}}catch(e){}}
 async function installApp(){const b=document.getElementById('st-inst');if(!DESK||!DESK.install||!b)return;SFX.play('click');try{if(b.dataset.m==='o')await DESK.install.open();else{await DESK.install.request();instBtn()}}catch(e){}}
 
+/* fora da mesa, as janelas cobrem a mesa por inteiro (fundo opaco); na mesa, ficam translúcidas */
+function syncIngame(){const ig=!!((SCREEN==='game'||(S&&S.seated))&&!$('#leave').hidden);if(document.body.classList.contains('ingame')!==ig){document.body.classList.toggle('ingame',ig);try{setTop()}catch(e){}}}
+{const mo=new MutationObserver(()=>syncIngame());document.querySelectorAll('.ov').forEach(o=>mo.observe(o,{attributes:true,attributeFilter:['hidden']}));const lv=document.getElementById('leave');if(lv)mo.observe(lv,{attributes:true,attributeFilter:['hidden']})}
 /* tutorial guiado na primeira partida contra bots */
 const TUT={done:{},el:null};
-const TSTEP={bet1:['Suas cartas e a 1ª aposta','Estas são suas 3 cartas, com a combinação e os pontos embaixo. Todos pagam uma <b>entrada</b> para jogar. <b>Passar</b> não custa nada, <b>Aumentar</b> põe galeões no pote e <b>Desistir</b> sai da partida. Sem galeões para cobrir uma aposta, você entra de <b>All-in</b> e disputa só a parte que pagou.'],
-  swap:['Hora da troca','Toque nas cartas que quer trocar (até 3) e confirme. As trocadas vão para a <b>pilha de descarte</b>, no centro da mesa, e as 3 de cima ficam à vista de todos. Veja a lista de Combinações para mirar nos bônus.'],
-  bet2:['2ª rodada de apostas','Agora com a mão final. Se alguém aumentar, pague, aumente ou desista.'],
-  reveal:['Revelação','A maior pontuação leva o pote. Fique de olho nos coringas: a <b>Fênix</b> dobra os seus pontos e o <b>Basilisco</b> corta pela metade os pontos dos rivais.'],
-  spells:['Feitiços','Seus feitiços ficam na barra embaixo e acendem na hora em que podem ser lançados: toque para lançar, 1 por partida. Depois de usado, o dado mostra quantas partidas de espera faltam. Segure o feitiço para ver a carta dele.'],
-  fim:['Pronto!','Você já sabe jogar. No <b>Falar</b> e nos emojis você conversa com a mesa, e o <b>Como jogar</b> explica tudo com calma, inclusive os feitiços que usam a pilha de descarte.']};
-const tutOrder=()=>['bet1','swap','bet2','reveal'].concat(spOn()&&(PROF.gb||[]).some(Boolean)?['spells']:[]).concat(['fim']);
+const TSTEP={bet1:['Suas cartas','Estas são as suas 3 cartas. Os pontos da mão são a soma das cartas mais o bônus da <b>combinação</b> (a lista fica na lateral). Todos pagam a <b>entrada</b>, que vai para o pote no centro.'],
+  bet1b:['Apostar','<b>Pagar</b> (ou <b>Passar</b>, quando ninguém aumentou) continua na partida. <b>Aumentar</b> sobe a aposta: ajuste o valor com <b>+10</b>, <b>+50</b> e <b>−10</b>. <b>Desistir</b> sai da partida e você perde o que já apostou. A ficha na frente de cada jogador mostra quanto ele apostou.'],
+  swap:['Hora da troca','Toque nas cartas que quer trocar (até 3) e confirme, ou mantenha a mão. Mire nas combinações: três cartas da mesma categoria ou uma mistura certa (Animal, Agente, Equipamento, Feitiço e Poção) dão bônus de 100 a 500 pontos.'],
+  bet2:['2ª rodada','Mesma coisa da 1ª, agora com a mão final. Quem ainda estiver na partida no fim mostra as cartas.'],
+  spells:['Feitiços','Seus feitiços ficam na barra de baixo e acendem quando podem ser lançados. Toque para lançar (1 por partida); segure para ver o que ele faz. Depois de usado, o dado mostra quantas partidas faltam para ele voltar.'],
+  reveal:['Quem vence','A maior pontuação leva o pote. Coringas mudam tudo: a <b>Fênix</b> dobra os seus pontos e o <b>Basilisco</b> corta pela metade os dos rivais.'],
+  fim:['Pronto!','Já dá para jogar. Use o <b>Falar</b> e os emojis para conversar, a <b>⭐</b> para ver os desafios do dia, e no início pegue a mesada e use as poções. Dúvidas: <b>Como jogar</b> e <b>Comandos</b>, no menu.']};
+const tutOrder=()=>['bet1','bet1b','swap','bet2','reveal'].concat(spOn()&&(PROF.gb||[]).some(Boolean)?['spells']:[]).concat(['fim']);
 function coach(k){if(PROF.tut||NET.mode||TUT.done[k]||!TSTEP[k])return;TUT.done[k]=1;if(TUT.el)TUT.el.remove();
   const el=document.createElement('div');el.className='coach';el.setAttribute('role','dialog');el.setAttribute('aria-label','Tutorial');
   const O=tutOrder();el.innerHTML=`<small>Tutorial · ${O.indexOf(k)+1}/${O.length}</small><b class="ct">${TSTEP[k][0]}</b><p>${TSTEP[k][1]}</p><div><button class="btn sm" type="button" data-t="ok">Entendi</button><button class="btn alt sm" type="button" data-t="skip">Pular tutorial</button></div>`;
-  el.addEventListener('click',e=>{const t=e.target.dataset.t;if(!t)return;SFX.play('click');if(t==='skip'||k==='fim'){PROF.tut=1;saveW()}el.remove();TUT.el=null});
+  el.addEventListener('click',e=>{const t=e.target.dataset.t;if(!t)return;SFX.play('click');if(t==='skip'||k==='fim'){PROF.tut=1;saveW()}el.remove();TUT.el=null;if(t==='ok'&&k==='bet1')setTimeout(()=>coach('bet1b'),120)});
   document.body.appendChild(el);TUT.el=el;if(k==='reveal')TUT.rn=S.no;if(k==='fim'){PROF.tut=1;saveW()}}
 
 /* ---------- loja: Livro dos Segredos (curiosidades compradas com galeões) ---------- */
@@ -3920,20 +3939,20 @@ let KCAP=null;
 function kRow(a){const ch=KEYS[a]!==KDEF[a];return`<li class="kyrow${ch?' kymod':''}"><span class="ck"><button type="button" class="kybtn" data-kact="${a}" aria-label="${KLBL[a]}: tecla ${kName(KEYS[a])}. Clique para mudar">${KB(kName(KEYS[a]))}</button></span><span>${KLBL[a]}</span></li>`}
 function cmdPc(){const row=(k,t)=>`<li><span class="ck">${k}</span><span>${t}</span></li>`;const anyCh=Object.keys(KDEF).some(a=>KEYS[a]!==KDEF[a]);
   return`<p class="kymsg" id="kymsg" aria-live="polite">Clique numa tecla roxa e aperte a tecla nova para mudar. Fica salvo neste aparelho.</p>
-   <section><h3>No início</h3><ul class="cl">${row(KB('←')+' '+KB('→'),'Passar entre as opções do menu do meio')}${row(KB('Enter'),'Abrir a opção que está no meio')}${row(KB('Esc'),'Fechar a janela aberta (desafios, perfis, emojis…)')}</ul></section>
-   <section><h3>Na mesa</h3><ul class="cl">${KGRP.mesa.map(kRow).join('')}
+   <section><h3>No início</h3><ul class="cmdl">${row(KB('←')+' '+KB('→'),'Passar entre as opções do menu do meio')}${row(KB('Enter'),'Abrir a opção que está no meio')}${row(KB('Esc'),'Fechar a janela aberta (desafios, perfis, emojis…)')}</ul></section>
+   <section><h3>Na mesa</h3><ul class="cmdl">${KGRP.mesa.map(kRow).join('')}
     ${row(KB('←')+' '+KB('→'),'No Falar: trocar de aba (Saudação, Provocar, Reagir, Final)')}${row(KB('1')+' … '+KB('8'),'No Falar: mandar a frase daquele número')}${row(KB('Esc'),'Fechar o Falar, os emojis ou a janela aberta')}</ul></section>
-   <section><h3>Na campanha</h3><ul class="cl">${row(KB('Espaço')+' '+KB('Enter'),'Avançar a fala')}${row(KB('1')+' … '+KB('4'),'Escolher a resposta daquele número')}${KGRP.vn.map(kRow).join('')}${row(KB('Esc'),'Fechar o histórico')}</ul></section>
-   <section><h3>Com o mouse</h3><ul class="cl">${row('Passar por cima','Num feitiço, mostra a carta dele')}${row('Clicar no nome','Num rival, abre o perfil (nos bots, o cartão dele)')}${row('Clicar no assento','Num rival, manda um emoji para ele')}</ul></section>
+   <section><h3>Na campanha</h3><ul class="cmdl">${row(KB('Espaço')+' '+KB('Enter'),'Avançar a fala')}${row(KB('1')+' … '+KB('4'),'Escolher a resposta daquele número')}${KGRP.vn.map(kRow).join('')}${row(KB('Esc'),'Fechar o histórico')}</ul></section>
+   <section><h3>Com o mouse</h3><ul class="cmdl">${row('Passar por cima','Num feitiço, mostra a carta dele')}${row('Clicar no nome','Num rival, abre o perfil (nos bots, o cartão dele)')}${row('Clicar no assento','Num rival, manda um emoji para ele')}</ul></section>
    <div class="kyfoot"><button type="button" class="btn alt" id="kyreset" ${anyCh?'':'disabled'}>Voltar às teclas padrão</button></div>`}
 function showCmds(){SCREEN='rules';$('#ov').hidden=true;$('#rul h2').textContent='Comandos';const mob=matchMedia('(max-width:700px)').matches;KCAP=null;
   const row=(k,t)=>`<li><span class="ck">${k}</span><span>${t}</span></li>`;
   $('#rbody').innerHTML=`<div class="dqtabs rbtabs" role="tablist"><button type="button" role="tab" data-rbt="pc" aria-selected="${!mob}">Teclado e mouse</button><button type="button" role="tab" data-rbt="mob" aria-selected="${mob}">Toques no celular</button></div>
   <div class="rbpane cmds" data-rbp="pc" id="kypane" ${mob?'hidden':''}>${cmdPc()}</div>
   <div class="rbpane cmds" data-rbp="mob" ${mob?'':'hidden'}>
-   <section><h3>No início</h3><ul class="cl">${row('Deslizar','No menu do meio, passa para a opção ao lado')}${row('Tocar nos pontos','Vai direto para uma opção do menu')}${row('Voltar ou ✕','Fecha a janela aberta')}</ul></section>
-   <section><h3>Na mesa</h3><ul class="cl">${row('Tocar nas cartas','Marca e desmarca as cartas na hora da troca')}${row('Tocar no feitiço','Lança o feitiço')}${row('Segurar o feitiço','Mostra a carta do feitiço')}${row('Tocar no nome','Num rival, abre o perfil (nos bots, o cartão dele)')}${row('Tocar no assento','Num rival, manda um emoji para ele')}${row('Botão de emoji (esquerda)','Abre os emojis')}${row('Botão Falar (direita)','Abre o Falar: toque na aba e na frase; a ⚙ liga e desliga os pacotes')}${row('⭐ (topo)','Mostra os seus desafios')}${row('Rolar para baixo','Mostra o Histórico da mesa')}</ul></section>
-   <section><h3>Na campanha</h3><ul class="cl">${row('Tocar na caixa','Avança a fala (se o texto ainda está aparecendo, mostra tudo de uma vez)')}${row('Botões do topo','Histórico, Auto, Ocultar, ⚙ (tamanho e velocidade do texto) e Sair')}</ul></section></div>`;
+   <section><h3>No início</h3><ul class="cmdl">${row('Deslizar','No menu do meio, passa para a opção ao lado')}${row('Tocar nos pontos','Vai direto para uma opção do menu')}${row('Voltar ou ✕','Fecha a janela aberta')}</ul></section>
+   <section><h3>Na mesa</h3><ul class="cmdl">${row('Tocar nas cartas','Marca e desmarca as cartas na hora da troca')}${row('Tocar no feitiço','Lança o feitiço')}${row('Segurar o feitiço','Mostra a carta do feitiço')}${row('Tocar no nome','Num rival, abre o perfil (nos bots, o cartão dele)')}${row('Tocar no assento','Num rival, manda um emoji para ele')}${row('Botão de emoji (esquerda)','Abre os emojis')}${row('Botão Falar (direita)','Abre o Falar: toque na aba e na frase; a ⚙ liga e desliga os pacotes')}${row('⭐ (topo)','Mostra os seus desafios')}${row('Rolar para baixo','Mostra o Histórico da mesa')}</ul></section>
+   <section><h3>Na campanha</h3><ul class="cmdl">${row('Tocar na caixa','Avança a fala (se o texto ainda está aparecendo, mostra tudo de uma vez)')}${row('Botões do topo','Histórico, Auto, Ocultar, ⚙ (tamanho e velocidade do texto) e Sair')}</ul></section></div>`;
   $('#rul').hidden=false;$('#rbody').scrollTop=0;$('#rclose').focus()}
 function kRedraw(msg,foc){const p=$('#kypane');if(!p)return;const y=$('#rbody').scrollTop;p.innerHTML=cmdPc();$('#rbody').scrollTop=y;if(msg)$('#kymsg').textContent=msg;if(foc){const b=p.querySelector(`[data-kact="${foc}"]`);if(b)b.focus()}}
 function kCapStart(a){if(KCAP){const o=document.querySelector(`[data-kact="${KCAP}"]`);if(o){o.classList.remove('kywait');o.innerHTML=KB(kName(KEYS[KCAP]))}}KCAP=a;const b=document.querySelector(`[data-kact="${a}"]`);if(!b)return;b.classList.add('kywait');b.innerHTML='<kbd>…</kbd>';$('#kymsg').textContent=`Aperte a nova tecla para “${KLBL[a]}”. Esc cancela.`}
@@ -4542,6 +4561,7 @@ async function modAct(a,b){const u=MOD.sel,num0=id=>Math.max(0,Math.round(nz(+((
 /* ======================= NOVIDADES E BUGS ======================= */
 const APPV='0.42';
 const NEWS=[{v:'0.42',d:'29/12/2026',t:'Corredores de Hogwarts',it:[
+  ['Tutorial e tela','Tutorial novo e rápido, em 6 ou 7 passos: cartas e combinações, como apostar (pagar, aumentar, desistir), troca, 2ª rodada, quem vence, feitiços e onde ficam o Falar, os desafios e as poções. A lista de Combinações voltou ao tamanho certo no computador, o botão de emoji fica acima do Falar, o retrato, o mascote e a varinha ficaram maiores no início e no perfil, e os menus agora cobrem a mesa por inteiro.'],
   ['Revisão do Capítulo I','Ajustes no roteiro: os amigos agora jogam na sala de estudos do quarto andar (cada casa só entra na própria sala comunal), a primeira semana tem as datas certas, o protagonista não divide mais quarto com o Oliver, o registro aponta para a torre de Aritmancia, o Bram desloca o ombro e o Edgar explica por que usou fita em vez de Reparo. A Jessie agora é Jessie Pemberton.'],
   ['Nome do personagem','A ficha ganhou o campo Nome do personagem (opcional), para o nome do seu bruxo no RPG. Ele aparece nas mesas, no ranking, nos torneios e na campanha; no perfil, o seu nome do Discord continua embaixo dele, para todo mundo saber quem é quem. Não dá para usar o nome de outro jogador. Para mudar, use Editar nome no cartão do início.'],
   ['Ficha de matrícula','Corrigido: quem entrava pela primeira vez ficava preso na Ficha de matrícula depois de confirmar. Agora o jogo segue para o início normalmente.'],

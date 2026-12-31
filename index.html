@@ -55,8 +55,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.1;text-wrap:bal
 <script src="fb/firebase-auth-compat.js"></script>
 <script src="fb/firebase-firestore-compat.js"></script>
 <script src="fb/firebase-database-compat.js"></script>
-<script src="fa-config.js?v=202612310328"></script>
-<script src="fa-web.js?v=202612310328"></script>
+<script src="fa-config.js?v=202612310338"></script>
+<script src="fa-web.js?v=202612310338"></script>
 </head>
 <body>
 <div id="fa-login" role="dialog" aria-modal="true" aria-labelledby="fa-lt" hidden><div class="fl-box">
@@ -3437,7 +3437,7 @@ function admPl(){const el=$('#admpl');if(!el)return;const q=String(ADM.q||'').to
     return [ba?'<span class="tag bad">banido</span>':'',mu?'<span class="tag">silenciado</span>':'',hid?'<span class="tag">fora do ranking</span>':'',!ba&&!mu&&!hid?(epOk(x)?'<span class="tag">ativo</span>':'<span class="tag">época antiga</span>'):''].join(' ')};
   el.innerHTML=`<div class="arow"><input type="search" id="admq" value="${escA(ADM.q||'')}" placeholder="Buscar jogador pelo nome" aria-label="Buscar jogador" autocomplete="off"></div>
   ${rows.length?`<table><thead><tr><th>Nome</th><th>Galeões</th><th>Partidas</th><th>Situação</th><th></th></tr></thead><tbody>${rows.map(x=>`<tr><td>${clean(x.nm)||'Bruxo(a)'}${x.rn?`<small class="fine"> · ${x.hv?'Habbo':'Discord'}: ${clean(x.rn)}</small>`:''}${x.id===RANK.uid?' (você)':''}</td><td>${fmt(nz(x.w))} G</td><td>${fmt(nz(x.m))}</td><td>${st(x)}</td>
-    <td class="arow"><button class="btn" data-ad="mod" data-id="${x.id}" type="button">Moderar</button><button class="btn alt" data-ad="rm" data-id="${x.id}" type="button">Remover da lista</button></td></tr>`).join('')}</tbody></table>`:`<p class="empty">${q?'Ninguém com esse nome.':'Ninguém no ranking ainda.'}</p>`}
+    <td class="arow"><button class="btn" data-ad="mod" data-id="${x.id}" type="button">Moderar</button>${x.id===RANK.uid?'':`<button class="btn alt" data-ad="rm" data-id="${x.id}" type="button">Remover da lista</button>`}</td></tr>`).join('')}</tbody></table>`:`<p class="empty">${q?'Ninguém com esse nome.':'Ninguém no ranking ainda.'}</p>`}
   <h4 class="warn">Banir pelo nick</h4><p class="fine">Bloqueia o jogo para esse nick, mesmo que a pessoa ainda não tenha entrado. Na versão de fora vale o nick do Habbo; aqui, o nome do Discord.</p>
   <div class="arow"><input type="text" id="bnick" maxlength="32" placeholder="Nick" aria-label="Nick para banir" autocomplete="off">${banSel('bndur')}<input type="text" id="bnwhy" maxlength="120" placeholder="Motivo (opcional, a pessoa vê)" aria-label="Motivo" autocomplete="off"><button class="btn danger" data-ad="bannick" type="button">Banir nick</button></div>
   <h4>Banidos do jogo (${banned.length})</h4>${banned.length?`<ul class="modpend">${banned.map(b=>`<li><span><b>${escA(b.nm)}</b>${b.k==='n'?' (nick)':''} · ${untilTxt(b.u)}${b.r?` · ${escA(b.r)}`:''}</span><button class="btn alt sm" data-ad="unbanx" data-k="${b.k}" data-id="${escA(b.id)}" type="button">Desbanir</button></li>`).join('')}</ul>`:'<p class="fine">Ninguém banido.</p>'}

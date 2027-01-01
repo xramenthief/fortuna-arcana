@@ -55,8 +55,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.1;text-wrap:bal
 <script src="fb/firebase-auth-compat.js"></script>
 <script src="fb/firebase-firestore-compat.js"></script>
 <script src="fb/firebase-database-compat.js"></script>
-<script src="fa-config.js?v=202701011245"></script>
-<script src="fa-web.js?v=202701011245"></script>
+<script src="fa-config.js?v=202701011255"></script>
+<script src="fa-web.js?v=202701011255"></script>
 </head>
 <body>
 <div id="fa-login" role="dialog" aria-modal="true" aria-labelledby="fa-lt" hidden><div class="fl-box">
@@ -657,6 +657,7 @@ img.emimg{display:block;width:100%;height:100%;image-rendering:pixelated;image-r
 .carc.s-l{border-color:#d9c37a}.carc.s-t{border-color:#3f8a5a}.carc.s-e{border-color:#8a9ac8}
 .carsteps{font-size:11.5px;color:var(--mute);line-height:1.35}.carlock{font-size:12px;color:#ffd0d6}.carc .btn{align-self:flex-start}
 @media (max-width:560px){.cardeg{grid-template-columns:1fr}.cardeg li{flex-direction:row;text-align:left;justify-content:flex-start;padding:5px 8px}}
+.scr{display:flex;align-items:center;gap:4px;font-size:11px;line-height:1.1;color:#e8dcc0;max-width:150px;overflow:hidden}.scr .carico{width:14px;height:14px}.scr span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pc-mute{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;margin-top:4px}.pc-mute small{font-size:12px;color:var(--mute);text-align:center}
 .spchip{padding:3px 8px;border:2px solid;font-size:12px;background:#1a1024}.spchip.t1{border-color:#4a7aa0;color:#cfe8ff}.spchip.t2{border-color:#7a5aa8;color:#e6d6ff}.spchip.t3{border-color:#b8902a;color:#ffe9a8}
 .pc-cup{position:absolute;top:-12px;left:-30px;color:#ffe9a8;display:flex;align-items:center;gap:2px;filter:drop-shadow(0 0 6px #b98cff99)}.pc-cup svg{width:30px;height:24px}.pc-cup b{font-size:13px}
@@ -1960,7 +1961,7 @@ function kAdd(d,why){if(!d||kOff())return;
   if(S&&S.seated)log(`${kic(d)} Karma: ${d>0?`+${d} para a Luz`:`+${-d} para as Trevas`}${why?` (${why})`:''} · Luz ${kBem()} · Trevas ${kMal()}.`);const fresh=Object.keys(TITLES).filter(x=>kReached(x)&&!was.includes(x)),now=fresh[fresh.length-1];
   if(now){const T=TITLES[now],dark=T[1]==='d';
     setTimeout(()=>{SFX.play('magic');FX.banner(dark?'As Trevas te chamam…':'A Luz te reconhece',T[0],`Título disponível na Loja por ${fmt(T[3])} G`,dark?'#5fd18b':'#ffe9a8')},2600)}
-  carTick(0)}
+  carTick()}
 const kReached=id=>{const T=TITLES[id];return T[1]==='b'?250+PROF.kx[0]>=T[2]:250+PROF.kx[1]>=T[2]};
 /* exclusivos: liberados por conquista, karma ou Taça (grátis quando liberados) */
 /* versão usada ao carregar o perfil (antes de PROF estar pronto) */
@@ -1989,7 +1990,7 @@ function gainXP(n,why){n=Math.round(nz(n));if(!n)return;const y0=yearOf(PROF.xp)
     const c=CASAS[PROF.casa];setTimeout(()=>unlock('ano'+y),5200);setTimeout(()=>{SFX.play('magic');SFX.play('coins',6);FX.banner(y>=7?'Último ano em Hogwarts':'Ano novo em Hogwarts',`${y}º ano!`,`Você avançou de ano e ganhou ${fmt(r)} G`,c?c[2]:'#f2c75c')},1600)}
   saveW()}
 /* ===== Carreiras: depois do 7º ano vêm os NIEMs e, com a formatura, a escolha de uma carreira de 5 degraus ===== */
-const NIEM=130000,CARDEG=[0,10000,25000,50000,90000],CARSAL=[500,1000,1500,2500,4000],GRADG=5000;
+const NIEM=130000,CARDEG=[0,10000,25000,50000,90000],CARSAL=[500,600,700,850,1000],GRADG=5000; // salário por dia em cada degrau (+50 por dia seguido, até +250)
 const CARS={ // id: [nome, lado (l Luz, t Trevas, e Equilíbrio, '' livre), degraus, descrição, nome curto]
   prof:['Professor(a) de Hogwarts','',['Monitor(a)','Assistente de ensino','Professor(a)','Diretor(a) de Casa','Diretor(a) de Hogwarts'],'Ensinar as próximas gerações de bruxos.','Professor(a)'],
   auror:['Auror','l',['Cadete','Recruta da Academia','Auror júnior','Auror','Chefe dos Aurores'],'Caçar bruxos das Trevas.','Auror'],
@@ -2017,15 +2018,13 @@ const carTitle=(id,d)=>CARS[id]?CARS[id][2][Math.max(0,Math.min(4,d|0))]:'';
 /* chamado a cada XP ganho: formatura e degraus da carreira */
 function carXP(n){if(!carGrad()){if(nz(PROF.xp)>=NIEM)carGraduate();return}
   const c=carCur();if(!c||carState(c.id)!=='ok')return;const d0=carDeg(c.cx);c.cx=nz(c.cx)+n;const d1=carDeg(c.cx);
-  if(d1>d0)setTimeout(()=>{SFX.play('magic');SFX.play('coins',4);FX.banner(CARS[c.id][0],carTitle(c.id,d1),`Você subiu de degrau · salário de ${fmt(CARSAL[d1])} G por semana`,'#f2c75c')},1800)}
+  if(d1>d0)setTimeout(()=>{SFX.play('magic');SFX.play('coins',4);FX.banner(CARS[c.id][0],carTitle(c.id,d1),`Você subiu de degrau · salário de ${fmt(CARSAL[d1])} G por dia`,'#f2c75c')},1800)}
 function carGraduate(){if(carGrad())return;PROF.grad=Date.now();payG(GRADG,'Formatura em Hogwarts! Prêmio dos NIEMs');
   const c=CASAS[PROF.casa];setTimeout(()=>{SFX.play('magic');SFX.play('coins',8);FX.banner('NIEMs concluídos','Formatura!',`Você se formou em Hogwarts e ganhou ${fmt(GRADG)} G. Escolha sua carreira no perfil.`,c?c[2]:'#f2c75c')},2400)}
-/* salário semanal (toda segunda-feira, no horário de Brasília) e perda da carreira quando o karma vira de lado */
-function carTick(pay){const c=carCur();if(!c)return;
+/* perda da carreira quando o karma vira de lado (o salário fica no botão da mesada) */
+function carTick(){const c=carCur();if(!c)return;
   if(carState(c.id)==='lost'){PROF.car=null;PROF.carx=[...new Set([c.id].concat(PROF.carx||[]))].slice(0,9);saveW();
-    setTimeout(()=>{SFX.play('lock');FX.banner('Carreira perdida',`Ex-${CARS[c.id][4]}`,`Seu karma virou de lado e você deixou de ser ${carTitle(c.id,carDeg(c.cx))}. Escolha outra carreira no perfil.`,'#b04a5a')},900);return}
-  const w=seasonId();if(pay&&PROF.sal!==w){PROF.sal=w;const d=carDeg(c.cx),v=CARSAL[d];payG(v,`Salário da semana como ${carTitle(c.id,d)}`);saveW();
-    if(!(S&&S.seated))setTimeout(()=>{SFX.play('coins',5);FX.banner('Salário da semana',`+${fmt(v)} G`,`${carTitle(c.id,d)} · ${CARS[c.id][0]}`,'#f2c75c')},900)}}
+    setTimeout(()=>{SFX.play('lock');FX.banner('Carreira perdida',`Ex-${CARS[c.id][4]}`,`Seu karma virou de lado e você deixou de ser ${carTitle(c.id,carDeg(c.cx))}. Escolha outra carreira no perfil.`,'#b04a5a')},900)}}
 /* linha curta para perfis e cartões */
 function carLine(id,d,fz,gd){if(CARS[id])return`<span class="pcar ${fz?'fz':''}" title="${CARS[id][0]}${fz?' · carreira congelada':''}">${carSvg(id)}<b>${carTitle(id,d)}</b>${fz?'<em>congelada</em>':''}</span>`;return gd?'<span class="pcar grad"><b>Formado(a) em Hogwarts</b></span>':''}
 /* aba Carreira do perfil */
@@ -2033,12 +2032,12 @@ function carPane(){const x=nz(PROF.xp),y=yearOf(x),c=carCur();
   if(!carGrad()){const a=y>=7?ANOS[6]:0,pct=Math.min(100,Math.round((x-a)/(NIEM-a)*100));
     return`<div class="carbox"><h3>${y>=7?'NIEMs: os exames finais':'Carreiras'}</h3><p>${y>=7?`Você está no último ano. Junte mais ${fmt(Math.max(0,NIEM-x))} XP para passar nos NIEMs e se formar. Com a formatura, você ganha ${fmt(GRADG)} G e escolhe uma carreira.`:`As carreiras abrem depois da formatura. Chegue ao 7º ano e passe nos NIEMs, com ${fmt(NIEM)} XP no total.`}</p>
       <div class="xpbar big"><i style="width:${pct}%"></i></div><small>${fmt(x)}/${fmt(NIEM)} XP</small></div>${carList(false)}`}
-  if(!c)return`<div class="carbox"><h3>Formado(a) em Hogwarts 🎓</h3><p>Escolha uma carreira. Você começa no 1º degrau e sobe com o XP que ganhar daqui para a frente. Cada degrau paga um salário toda semana.</p>${(PROF.carx||[]).length?`<p class="fine">Já foi: ${PROF.carx.map(i=>CARS[i]?'Ex-'+CARS[i][4]:'').filter(Boolean).join(', ')}.</p>`:''}</div>${carList(true)}`;
+  if(!c)return`<div class="carbox"><h3>Formado(a) em Hogwarts 🎓</h3><p>Escolha uma carreira. Você começa no 1º degrau e sobe com o XP que ganhar daqui para a frente. O salário de cada degrau substitui a mesada de Gringotes.</p>${(PROF.carx||[]).length?`<p class="fine">Já foi: ${PROF.carx.map(i=>CARS[i]?'Ex-'+CARS[i][4]:'').filter(Boolean).join(', ')}.</p>`:''}</div>${carList(true)}`;
   const d=carDeg(c.cx),st=carState(c.id),nx=d<4?CARDEG[d+1]:0,pct=d<4?Math.round((c.cx-CARDEG[d])/(nx-CARDEG[d])*100):100,s=CARS[c.id][1];
   return`<div class="carbox cur ${st==='fz'?'fz':''}"><div class="carhd">${carSvg(c.id)}<div><small>${CARS[c.id][0]} · ${CARSIDE[s][1]} ${CARSIDE[s][0]}</small><b>${carTitle(c.id,d)}</b></div></div>
     <ol class="cardeg">${CARS[c.id][2].map((t,i)=>`<li class="${i<d?'ok':i===d?'on':''}"><span>${i+1}</span>${t}</li>`).join('')}</ol>
     <div class="xpbar big"><i style="width:${pct}%"></i></div><small>${d<4?`${fmt(c.cx)}/${fmt(nx)} XP de carreira para ${carTitle(c.id,d+1)}`:`Topo da carreira · ${fmt(c.cx)} XP de carreira`}</small>
-    <p>Salário: <b>${fmt(CARSAL[d])} G por semana</b>, pago toda segunda-feira quando você abre o jogo.</p>
+    <p>Salário: <b>${fmt(CARSAL[d])} G por dia</b>, no botão embaixo dos seus galeões, no lugar da mesada. Em dias seguidos, ganha mais 50 G por dia, até +250 G.</p>
     ${st==='fz'?`<div class="carwarn"><b>Carreira em risco</b> Seu karma saiu do lado ${s==='e'?'do Equilíbrio':s==='l'?'da Luz':'das Trevas'}: você não sobe de degrau até voltar a ${carReq(c.id)}. ${s==='e'?'Se a Luz ou as Trevas chegarem a 351':s==='l'?'Se as Trevas chegarem a 351':'Se a Luz chegar a 351'}, você perde o cargo.</div>`:''}
     <div class="row2"><button class="btn alt sm" type="button" data-carleave="1">Deixar a carreira</button></div></div>`}
 function carList(can){return`<div class="lbl">As carreiras</div><div class="carlist">${Object.keys(CARS).map(id=>{const C=CARS[id],ok=can&&carState(id)==='ok';
@@ -2437,11 +2436,12 @@ const MESABOTS={4:['Severo Snape','Draco Malfoy','Belatriz Lestrange','Dolores U
 const BOTID={'Hermione Granger':['g','b2'],'Rony Weasley':['g','b1'],'Alvo Dumbledore':['g','b8'],'Severo Snape':['s','d5'],'Minerva McGonagall':['g','b7'],'Rúbeo Hagrid':['g','b6'],
   'Draco Malfoy':['s','d2'],'Luna Lovegood':['c',''],'Sirius Black':['g','b5'],'Belatriz Lestrange':['s','d6'],'Neville Longbottom':['g','b4'],'Ninfadora Tonks':['l','b3'],
   'Remo Lupin':['g','b4'],'Dolores Umbridge':['s','d4'],'Gina Weasley':['g','b1'],'Gilderoy Lockhart':['c','']};
-function seatId(s){if(s.cs!==undefined)return{fm:s.fm||'',c:s.cs,ti:s.ti||'',pe:s.pe||'',bk:s.bk||'',ef:s.ef||'',wd:s.wd||'',av:s.av||''};if(s.human&&!s.client)return{fm:PROF.fm||'',c:PROF.casa||'',ti:PROF.te||'',pe:PROF.pet||'',bk:PROF.bk||'',ef:PROF.ef||'',wd:PROF.wd||'',av:PROF.av||''};
+const myCr=()=>{const c=carCur();return c?c.id+':'+carDeg(c.cx):''},crOk=x=>typeof x==='string'&&/^[a-z]{4,5}:[0-4]$/.test(x)&&CARS[x.split(':')[0]]?x:'';
+function seatId(s){if(s.cs!==undefined)return{cr:crOk(s.cr),fm:s.fm||'',c:s.cs,ti:s.ti||'',pe:s.pe||'',bk:s.bk||'',ef:s.ef||'',wd:s.wd||'',av:s.av||''};if(s.human&&!s.client)return{cr:myCr(),fm:PROF.fm||'',c:PROF.casa||'',ti:PROF.te||'',pe:PROF.pet||'',bk:PROF.bk||'',ef:PROF.ef||'',wd:PROF.wd||'',av:PROF.av||''};
   if(!s.net&&!s.hum){if(s.leg&&LEGENDS[s.leg]){const L=LEGENDS[s.leg];return{c:L.c,ti:L.ti,pe:L.pe,bk:'',leg:s.leg}}const b=BOTID[String(s.name).replace(' (bot)','')];return b?{c:b[0],ti:b[1],pe:'',bk:'',av:b[2]||''}:{c:'',ti:'',pe:'',bk:''}}return{c:'',ti:'',pe:'',bk:''}}
 /* verso mostrado nas cartas viradas: no solo o baralho é seu; no online, cada um vê o verso do dono das cartas */
 function backFor(s){if(!NET.mode)return backImg(PROF.bk,PROF.casa);const id=seatId(s);return backImg(id.bk,id.c)}
-function hd(s){const id=seatId(s),cr=avH(id.c,id.av),T=TITLES[id.ti],pu=NET.mode&&!s.human&&(s.u||s.tu),pb=!pu&&!s.human&&!s.net&&!s.hum&&S&&S.seats&&S.seats.includes(s);return`<div class="hd ${pu||pb?'pu':''}" ${pu?`data-pu="${String(s.u||s.tu).replace(/[^A-Za-z0-9_-]/g,'')}" role="button" tabindex="0" title="Ver perfil de ${s.name}"`:pb?`data-pb="${s.i}" role="button" tabindex="0" title="Ver perfil de ${s.name}"`:''}>${cr?`<span class="crest sport ${id.av&&AVATARS[id.av]?'sav':''} ${FRAMES[id.fm]?'fr-'+id.fm:''}" title="${id.av&&AVATARS[id.av]?AVATARS[id.av][0]:CASAS[id.c]?CASAS[id.c][0]:''}">${cr}</span>`:''}<div><div class="nm">${s.name}${PETSHOP[id.pe]?`<span class="spet" title="${PETSHOP[id.pe][0]}">${petSvg(id.pe)}</span>`:''}${wandParse(id.wd)?`<span class="swand" title="${wandName(id.wd)}">${wandSvg(id.wd)}</span>`:''}${!s.human&&!s.net&&!s.hum&&persOf(s).t?`<span class="trait">${persOf(s).t}</span>`:""}</div>${T?`<div class="sti ${T[1]}">${T[0]}</div>`:''}<div class="bal">${G(s.bal)}</div></div></div>`}
+function hd(s){const id=seatId(s),cr=avH(id.c,id.av),T=TITLES[id.ti],pu=NET.mode&&!s.human&&(s.u||s.tu),pb=!pu&&!s.human&&!s.net&&!s.hum&&S&&S.seats&&S.seats.includes(s);return`<div class="hd ${pu||pb?'pu':''}" ${pu?`data-pu="${String(s.u||s.tu).replace(/[^A-Za-z0-9_-]/g,'')}" role="button" tabindex="0" title="Ver perfil de ${s.name}"`:pb?`data-pb="${s.i}" role="button" tabindex="0" title="Ver perfil de ${s.name}"`:''}>${cr?`<span class="crest sport ${id.av&&AVATARS[id.av]?'sav':''} ${FRAMES[id.fm]?'fr-'+id.fm:''}" title="${id.av&&AVATARS[id.av]?AVATARS[id.av][0]:CASAS[id.c]?CASAS[id.c][0]:''}">${cr}</span>`:''}<div><div class="nm">${s.name}${PETSHOP[id.pe]?`<span class="spet" title="${PETSHOP[id.pe][0]}">${petSvg(id.pe)}</span>`:''}${wandParse(id.wd)?`<span class="swand" title="${wandName(id.wd)}">${wandSvg(id.wd)}</span>`:''}${!s.human&&!s.net&&!s.hum&&persOf(s).t?`<span class="trait">${persOf(s).t}</span>`:""}</div>${T?`<div class="sti ${T[1]}">${T[0]}</div>`:''}${id.cr?(([k,d])=>`<div class="scr" title="${CARS[k][0]}: ${carTitle(k,+d)}">${carSvg(k)}<span>${carTitle(k,+d)}</span></div>`)(id.cr.split(':')):''}<div class="bal">${G(s.bal)}</div></div></div>`}
 function wandSpark(s){const id=seatId(s);if(id.wd&&wandParse(id.wd))setTimeout(()=>{try{FX.wspark(s.i,wandCol(id.wd))}catch(e){}},60)}
 const first=s=>spChips(s);
 /* apostas da rodada na frente de cada um (estilo pôquer); quando a rodada fecha, vão para o pote */
@@ -2679,7 +2679,7 @@ function askLeave(){
   $('#cfb').innerHTML=COR+`<h2>Sair da mesa?</h2><p>Uma partida está em andamento: se sair agora, você perde os ${G(S.seats[0].inv)} que já apostou nela.</p><div class="row2"><button class="btn danger" id="cfy" type="button">Sair para o menu</button><button class="btn alt" id="cfn" type="button">Continuar jogando</button></div>`;
   $('#cf').hidden=false;$('#cfn').focus()}
 $('#cfb').addEventListener('click',e=>{if(e.target.id==='invcopy'){copyInvite();return}
-  const co=e.target.closest('[data-carok]');if(co){const id=co.dataset.carok;$('#cf').hidden=true;if(!CARS[id]||carCur()||!carGrad()||carState(id)!=='ok')return;PROF.car={id,cx:0};SFX.play('magic');saveW();try{pushRank()}catch(_){}if(SCREEN==='prof'){PFV.tab='car';showProf()}setTimeout(()=>FX.banner(CARS[id][0],carTitle(id,0),'Sua carreira começou. O salário cai toda segunda-feira.','#f2c75c'),300);return}
+  const co=e.target.closest('[data-carok]');if(co){const id=co.dataset.carok;$('#cf').hidden=true;if(!CARS[id]||carCur()||!carGrad()||carState(id)!=='ok')return;PROF.car={id,cx:0};SFX.play('magic');saveW();try{pushRank()}catch(_){}if(SCREEN==='prof'){PFV.tab='car';showProf()}setTimeout(()=>FX.banner(CARS[id][0],carTitle(id,0),'Sua carreira começou. O salário substitui a mesada de Gringotes.','#f2c75c'),300);return}
   if(e.target.closest('[data-carleaveok]')){$('#cf').hidden=true;const c=carCur();if(c){PROF.carx=[...new Set([c.id].concat(PROF.carx||[]))].slice(0,9);PROF.car=null;SFX.play('lock');saveW();try{pushRank()}catch(_){}}if(SCREEN==='prof'){PFV.tab='car';showProf()}return}if(e.target.id==='cfout'){$('#cf').hidden=true;if(window.FA_WEB)window.FA_WEB.logout();return}if(e.target.id==='cfy'){SFX.play('flee');leave()}else if(e.target.id==='cfn'){SFX.play('click');$('#cf').hidden=true}});
 $('#leave').addEventListener('click',()=>{SFX.play('click');askLeave()});
 $('#box').addEventListener('input',e=>{if(e.target.id==='su-nm'){SU.nm=e.target.value;suCheck();return}if(e.target.id==='su-rp'){SU.rp=e.target.value;const er=$('#su-err');if(er)er.textContent='';return}if(e.target.id==='nick'){NICK=clean(e.target.value)||NICK;try{localStorage.setItem('fa-nick',NICK)}catch(_){}lobbyPresence()}});
@@ -3240,12 +3240,12 @@ function animReset(){for(const k in ANIM)if(Date.now()-ANIM[k]>60000)delete ANIM
 const dayStr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>dayStr(new Date()),yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return dayStr(d)};
 const mesadaStreak=()=>PROF.md===yesterday()?(PROF.ms||0)+1:1;
-const mesadaVal=()=>Math.min(400,150+50*(mesadaStreak()-1));
+const mesadaVal=()=>{const c=carCur();return c?CARSAL[carDeg(c.cx)]+Math.min(250,50*(mesadaStreak()-1)):Math.min(400,150+50*(mesadaStreak()-1))};
 const mesadaOk=()=>PROF.md!==today();
-function mesBtn(){const ok=mesadaOk(),st=ok?mesadaStreak():nz(PROF.ms);
-  return`<button class="potbtn mesbtn ${ok?'ok':''}" id="st-mes" type="button" ${ok?'':'aria-disabled="true"'} title="Mesada de Gringotes: uma vez por dia. Pegando em dias seguidos, ela aumenta."><span class="poti bag ${ok?'':'dry'}" aria-hidden="true"></span><span><b>${ok?`Pegar a mesada: +${fmt(mesadaVal())} G`:'Mesada de hoje já pega'}</b><small>${ok?(st>1?`${st} dias seguidos`:'Presente de Gringotes'):`${st>1?`${st} dias seguidos · `:''}volta amanhã`}</small></span></button>`}
+function mesBtn(){const ok=mesadaOk(),st=ok?mesadaStreak():nz(PROF.ms),c=carCur(),job=c?carTitle(c.id,carDeg(c.cx)):'';
+  return`<button class="potbtn mesbtn ${ok?'ok':''}" id="st-mes" type="button" ${ok?'':'aria-disabled="true"'} title="${c?`Salário de ${job}`:'Mesada de Gringotes'}: uma vez por dia. Pegando em dias seguidos, ${c?'ele aumenta':'ela aumenta'}."><span class="poti bag ${ok?'':'dry'}" aria-hidden="true"></span><span><b>${ok?`${c?'Receber o salário':'Pegar a mesada'}: +${fmt(mesadaVal())} G`:c?'Salário de hoje já recebido':'Mesada de hoje já pega'}</b><small>${ok?(st>1?`${st} dias seguidos`:c?job:'Presente de Gringotes'):`${st>1?`${st} dias seguidos · `:''}volta amanhã`}</small></span></button>`}
 function claimMesada(){if(!mesadaOk())return;const v=mesadaVal(),st=mesadaStreak();PROF.md=today();PROF.ms=st;WALLET+=v;saveW();SFX.play('coins',7);
-  FX.banner('Mesada de Gringotes',`+${fmt(v)} G`,st>1?`${st} dias seguidos: volte amanhã para ganhar mais`:'Volte amanhã para ganhar mais',`#f2c75c`);showStart()}
+  const c=carCur();FX.banner(c?`Salário · ${carTitle(c.id,carDeg(c.cx))}`:'Mesada de Gringotes',`+${fmt(v)} G`,st>1?`${st} dias seguidos: volte amanhã para ganhar mais`:'Volte amanhã para ganhar mais',`#f2c75c`);showStart()}
 
 /* instalar como aplicativo (capacidade desktop, só aparece no app do Claude para computador) */
 let DESK=null;(async()=>{try{if(window.claude&&typeof window.claude.use==='function'){DESK=await window.claude.use('desktop');instBtn()}}catch(e){DESK=null}})();
@@ -3502,7 +3502,7 @@ function admTab(t){ADM.tab=t;if(t!=='pl')MOD.sel='';document.querySelectorAll('#
     <div class="asec"><h3>Desafios · hoje ${dailyRoll().l.filter(x=>x.ok).length}/${DDN} · semana ${weeklyRoll().l.filter(x=>x.ok).length}/2 · karma Luz ${kmSide(kmRoll(),'b').filter(x=>x.ok).length}/3 · Trevas ${kmSide(kmRoll(),'d').filter(x=>x.ok).length}/3${kmLock(kmRoll())?` (${kmLock(kmRoll())==='b'?'Luz':'Trevas'} trancada)`:''}</h3><div class="arow"><button class="btn alt" data-ad="ddok" type="button">Concluir 1 desafio de hoje</button><button class="btn alt" data-ad="ddre" type="button">Zerar desafios de hoje</button></div><div class="arow"><button class="btn alt" data-ad="dwok" type="button">Concluir 1 desafio da semana</button><button class="btn alt" data-ad="dwre" type="button">Zerar desafios da semana</button></div><div class="arow"><button class="btn alt" data-ad="kmokb" type="button">Concluir 1 de karma da Luz</button><button class="btn alt" data-ad="kmokd" type="button">Concluir 1 de karma das Trevas</button><button class="btn alt" data-ad="kmre" type="button">Zerar desafios de karma de hoje</button></div><p class="fine">Concluir paga o prêmio do desafio (galeões, XP ou karma), como se fosse feito jogando.</p></div>
     <div class="asec"><h3>Poções, mesada e feitiços · Recarga ${potLeft()?`em ${mmss(potLeft())}`:'pronta'} · Troca ${rrUsed()?'usada hoje':'disponível'} · mesada ${mesadaOk()?'disponível':'já pega'}</h3><div class="arow"><button class="btn alt" data-ad="mesada" type="button">Liberar a mesada de hoje de novo</button><button class="btn alt" data-ad="potok" type="button">Ativar a Poção de Recarga</button><button class="btn alt" data-ad="rrok" type="button">Ativar a Poção de Troca</button><button class="btn alt" data-ad="sprc" type="button">Recarregar slots de feitiço</button></div><p class="fine">Ativar a Poção de Troca também reabre todos os desafios de hoje (normais e de karma).</p></div>
     <div class="asec"><h3>Lendários · ${Object.keys(LEGENDS).map(k=>`${k[0].toUpperCase()+k.slice(1)} ${nz(PROF.inv[k])}${nz(PROF.inv['p_'+k])?`+${nz(PROF.inv['p_'+k])}`:''}`).join(' · ')}</h3><div class="arow"><button class="btn alt" data-ad="invall" type="button">+1 convite de cada lendário</button><button class="btn alt" data-ad="invplus" type="button">+1 convite+ de cada lendário</button><button class="btn alt" data-ad="invzero" type="button">Zerar convites</button></div><p class="fine">O duelo ainda pede o karma da mesa do lendário (use o Karma acima para testar).</p></div>
-    <div class="asec"><h3>Outros</h3><div class="arow"><button class="btn alt" data-ad="rkme" type="button">${PROF.hide?'Voltar aos rankings':'Sair dos rankings (ADM)'}</button><button class="btn alt" data-ad="tut" type="button">Rever o tutorial</button><button class="btn alt" data-ad="cargrad" type="button">Formar-me (NIEMs)</button><button class="btn alt" data-ad="carxp" type="button">+10.000 XP de carreira</button><button class="btn alt" data-ad="carsal" type="button">Pagar o salário de novo</button><button class="btn danger" data-ad="wipeme" type="button">Zerar todo o meu progresso</button></div></div>
+    <div class="asec"><h3>Outros</h3><div class="arow"><button class="btn alt" data-ad="rkme" type="button">${PROF.hide?'Voltar aos rankings':'Sair dos rankings (ADM)'}</button><button class="btn alt" data-ad="tut" type="button">Rever o tutorial</button><button class="btn alt" data-ad="cargrad" type="button">Formar-me (NIEMs)</button><button class="btn alt" data-ad="carxp" type="button">+10.000 XP de carreira</button><button class="btn danger" data-ad="wipeme" type="button">Zerar todo o meu progresso</button></div></div>
 `;
   else if(t==='fx')h=`<div class="asec"><h3>Efeitos de vitória</h3><p class="fine">Mostra os efeitos de vitória sem precisar jogar.</p><div class="arow">${[500,400,350,300,250,200,150,100,0].map(b=>`<button class="btn alt sm" data-ad="fx" data-b="${b}" type="button">+${b} · ${FX.TIERS[b][1]}</button>`).join('')}
     <button class="btn alt sm" data-ad="fx" data-j="fen" type="button">Fênix</button><button class="btn alt sm" data-ad="fx" data-j="bas" type="button">Basilisco</button><button class="btn alt sm" data-ad="fx" data-j="both" type="button">Os dois coringas</button></div></div>
@@ -3586,7 +3586,7 @@ async function admAct(b){const a=b.dataset.ad,v=nz(($('#admv')||{}).value);SFX.p
     case'achall':ACHS.forEach(x=>{if(!PROF.ach[x[0]])PROF.ach[x[0]]=Date.now()});saveW();admTab('pr');return admMsg('Todas as conquistas liberadas, sem prêmio.');
     case'achzero':PROF.ach={};saveW();admTab('pr');return admMsg('Conquistas zeradas.');
     case'albfull':CARDS.forEach(c=>PROF.seen[c.id]=1);COMBOS.forEach((_,k)=>PROF.combos[k]=1);saveW();admTab('pr');return admMsg('Álbum completo.');
-    case'kb':case'kd':PROF.k=Math.max(-250,Math.min(250,PROF.k+(a==='kb'?25:-25)));carTick(0);PROF.kx=[Math.max(PROF.kx[0],PROF.k),Math.max(PROF.kx[1],-PROF.k)];saveW();admTab('pr');return admMsg(`Karma: Luz ${kBem()} · Trevas ${kMal()}.`);
+    case'kb':case'kd':PROF.k=Math.max(-250,Math.min(250,PROF.k+(a==='kb'?25:-25)));carTick();PROF.kx=[Math.max(PROF.kx[0],PROF.k),Math.max(PROF.kx[1],-PROF.k)];saveW();admTab('pr');return admMsg(`Karma: Luz ${kBem()} · Trevas ${kMal()}.`);
     case'kz':PROF.k=0;PROF.kx=[0,0];saveW();admTab('pr');return admMsg('Karma de volta ao Neutro (250/250).');
     case'ddre':PROF.dd=null;dailyRoll();saveW();admTab('pr');return admMsg('Desafios de hoje zerados e abertos de novo.');
     case'ddok':{const dd=dailyRoll(),x=dd.l.find(y=>!y.ok);if(!x)return admMsg(`Os ${DDN} desafios de hoje já estão concluídos.`);const D=DAILY.find(y=>y.id===x.id);x.p=D.n;x.ok=true;D.done=1;dailyHit(null,false,0);dailyHit(null,false,1);admTab('pr');return admMsg('Desafio concluído.')}
@@ -3619,7 +3619,6 @@ async function admAct(b){const a=b.dataset.ad,v=nz(($('#admv')||{}).value);SFX.p
     case'wipeme':wipeSelf();admTab('pr');return admMsg('Seu progresso foi zerado.');
     case'cargrad':if(carGrad())return admMsg('Você já é formado(a).');PROF.xp=Math.max(nz(PROF.xp),NIEM-1);gainXP(1,'teste');admTab('pr');return admMsg('Formatura feita. Escolha a carreira no perfil.');
     case'carxp':if(!carCur())return admMsg('Escolha uma carreira primeiro (perfil, aba Carreira).');if(carState(carCur().id)!=='ok')return admMsg('A carreira está congelada pelo karma: não sobe.');gainXP(10000,'teste de carreira');admTab('pr');return admMsg('+10.000 XP de carreira.');
-    case'carsal':if(!carCur())return admMsg('Sem carreira, sem salário.');PROF.sal='';carTick(1);admTab('pr');return admMsg('Salário pago de novo.');
     case'xp':gainXP(nz(b.dataset.v));admTab('pr');return admMsg(`+${fmt(nz(b.dataset.v))} XP.`);
     case'xpzero':PROF.xp=0;PROF.ym=0;saveW();admTab('pr');return admMsg('XP zerado.');
     case'resu':PROF.nm='';PROF.casa='';try{localStorage.removeItem('fa-id')}catch(_){}saveW();if(ADM.unsub){ADM.unsub();ADM.unsub=null}$('#adm').hidden=true;return showSetup();
@@ -3718,7 +3717,7 @@ function showProf(o,back){if(!o){GRIM.sel=-1;GRIM.hold='';GRIM.msg=''}o=o||myCar
   <p class="fine">${me?'Algumas estatísticas só contam a partir desta versão.':'Números da última partida desta pessoa.'}</p>`;$('#pfclose').focus()}
 $('#prof').addEventListener('click',e=>{const pt=e.target.closest('[data-pft]');if(pt){SFX.play('click');PFV.tab=pt.dataset.pft;PFV.ved=0;showProf();const f=document.querySelector(`#pfbody [data-pft="${PFV.tab}"]`);if(f)f.focus();return}
   const cp=e.target.closest('[data-carpick]');if(cp){const id=cp.dataset.carpick;if(!CARS[id]||carCur()||!carGrad()||carState(id)!=='ok')return;SFX.play('click');
-    $('#cfb').innerHTML=COR+`<h2>${CARS[id][0]}</h2><p>Seguir esta carreira? Você começa como <b>${carTitle(id,0)}</b>, com salário de ${fmt(CARSAL[0])} G por semana, e sobe de degrau com o XP que ganhar.</p>${CARS[id][1]?`<p class="fine">É uma carreira ${CARSIDE[CARS[id][1]][0]==='Equilíbrio'?'do Equilíbrio':CARSIDE[CARS[id][1]][0]==='Luz'?'da Luz':'das Trevas'}: se o karma sair do lado certo, ela congela; se virar de lado, você perde o cargo.</p>`:''}<div class="row2"><button class="btn" data-carok="${id}" type="button">Seguir carreira</button><button class="btn alt" id="cfn" type="button">Agora não</button></div>`;$('#cf').hidden=false;$('#cfn').focus();return}
+    $('#cfb').innerHTML=COR+`<h2>${CARS[id][0]}</h2><p>Seguir esta carreira? Você começa como <b>${carTitle(id,0)}</b>, com salário de ${fmt(CARSAL[0])} G por dia no lugar da mesada, e sobe de degrau com o XP que ganhar.</p>${CARS[id][1]?`<p class="fine">É uma carreira ${CARSIDE[CARS[id][1]][0]==='Equilíbrio'?'do Equilíbrio':CARSIDE[CARS[id][1]][0]==='Luz'?'da Luz':'das Trevas'}: se o karma sair do lado certo, ela congela; se virar de lado, você perde o cargo.</p>`:''}<div class="row2"><button class="btn" data-carok="${id}" type="button">Seguir carreira</button><button class="btn alt" id="cfn" type="button">Agora não</button></div>`;$('#cf').hidden=false;$('#cfn').focus();return}
   if(e.target.closest('[data-carleave]')){const c=carCur();if(!c)return;SFX.play('click');
     $('#cfb').innerHTML=COR+`<h2>Deixar a carreira</h2><p>Você deixa de ser <b>${carTitle(c.id,carDeg(c.cx))}</b> e perde o degrau e o salário. Depois, pode escolher outra carreira, começando do 1º degrau.</p><div class="row2"><button class="btn danger" data-carleaveok="1" type="button">Deixar a carreira</button><button class="btn alt" id="cfn" type="button">Continuar nela</button></div>`;$('#cf').hidden=false;$('#cfn').focus();return}
   if(e.target.closest('[data-vited]')){SFX.play('click');PFV.ved=PFV.ved?0:1;showProf();return}
@@ -3878,7 +3877,7 @@ const HBN=()=>window.FA_WEB&&window.FA_WEB.nick?clean(window.FA_WEB.nick):'';
 function DN(){return clean(PROF.rp||'')||PROF.nm||NICK}
 const baseLine=(rn,hv)=>rn?`<small class="pbase">${hv?'Habbo':'Discord'}: ${rn}</small>`:'';
 function hbSync(){const h=HBN();if(h&&PROF.nm&&PROF.nm!==h){PROF.nm=h;NICK=DN();try{localStorage.setItem('fa-nick',h)}catch(e){}saveW();RANK.last='';pushRank()}}
-function showStart(note){if(isSusp())return showSusp();setTimeout(()=>{try{annCheck()}catch(e){}},700);hbSync();try{carTick(ACCT.ready||ACCT.gaveUp?1:0)}catch(e){}setTimeout(()=>{try{campAchCheck()}catch(e){}},800);if(needSetup()&&(ACCT.ready||ACCT.gaveUp))return showSetup();{const sc0=SCREEN;modApply();if(SCREEN==='setup'&&sc0!=='setup')return}if(!note&&newsDue())return showNews(true);SCREEN='start';MUS.want(menuTrack());$('#leave').hidden=true;
+function showStart(note){if(isSusp())return showSusp();setTimeout(()=>{try{annCheck()}catch(e){}},700);hbSync();try{carTick()}catch(e){}setTimeout(()=>{try{campAchCheck()}catch(e){}},800);if(needSetup()&&(ACCT.ready||ACCT.gaveUp))return showSetup();{const sc0=SCREEN;modApply();if(SCREEN==='setup'&&sc0!=='setup')return}if(!note&&newsDue())return showNews(true);SCREEN='start';MUS.want(menuTrack());$('#leave').hidden=true;
   box(`<h2>Fortuna Arcana</h2><p>${note||'Boas-vindas à mesa, bruxo(a). Escolha como quer jogar.'}</p>
   ${pcard()}
   <div class="strow">${dqBtn()}${potBtn()}${rrBtn()}${kmBtn()}</div>
@@ -4034,7 +4033,7 @@ function showRules(){SCREEN='rules';$('#ov').hidden=true;$('#rul h2').textConten
     <li><b>Poção de Troca:</b> uma vez por dia, troca os desafios que você ainda não concluiu (os do dia ou os de karma).</li>
     <li>Durante a partida, a estrela no topo mostra os seus desafios.</li></ul></section>
   <section id="r-car"><h3>Carreiras</h3><p>Depois do 7º ano vêm os NIEMs: com ${fmt(NIEM)} XP no total, você se forma, ganha ${fmt(GRADG)} G e escolhe uma carreira no perfil, na aba Carreira.</p><ul class="rl">
-    <li><b>Degraus:</b> cada carreira tem 5 degraus, que sobem com o XP ganho depois de entrar nela. Cada degrau paga um salário toda segunda-feira, de ${fmt(CARSAL[0])} a ${fmt(CARSAL[4])} G.</li>
+    <li><b>Degraus e salário:</b> cada carreira tem 5 degraus, que sobem com o XP ganho depois de entrar nela. Com uma carreira, a mesada de Gringotes vira salário: de ${fmt(CARSAL[0])} a ${fmt(CARSAL[4])} G por dia, conforme o degrau, com mais 50 G por dia seguido (até +250 G).</li>
     <li><b>Livres:</b> Professor(a), Jornalista e Ministério da Magia. <b>Da Luz:</b> Auror e Curandeiro(a), com Luz 351 ou mais. <b>Das Trevas:</b> Comensal da Morte e Inquisidor(a), com Trevas 351 ou mais. <b>Do Equilíbrio:</b> Inominável e Banqueiro(a) de Gringotes, com Luz e Trevas entre 200 e 300.</li>
     <li><b>Karma:</b> se o karma sai do lado da carreira, ela congela e não sobe de degrau, mas o salário continua. Se o lado oposto chega a 351, você perde o cargo e pode escolher outra carreira, do 1º degrau.</li></ul></section>
   <section id="r-mes"><h3>Mesas e galeões</h3><p>Você começa com ${G(START)}, salvos na sua conta. Cada mesa abre ao juntar o valor indicado:</p>
@@ -4217,11 +4216,11 @@ function showLobby(note){SCREEN='lobby';MUS.want(menuTrack());$('#leave').hidden
 // anfitrião
 const hostCount=()=>NET.started&&S&&S.seats?S.seats.filter(s=>s.human||s.net).length:1+Math.min(3,tablePlayers().length);
 function tablePlayers(){if(!NET.t)return[];return NET.t.peers().filter(p=>p.kind==='viewer'&&!p.sameTab&&peerOk(p.peer)&&p.presence&&p.presence.pk)
-  .map(p=>({peer:p.peer,nm:clean(p.presence.nm)||'Bruxo(a)',pk:p.presence.pk,b:Math.max(0,Math.min(1e9,Math.round(num(p.presence.b)))),fm:FRAMES[p.presence.fm]?p.presence.fm:'',cs:CASAS[p.presence.cs]?p.presence.cs:'',ti:TITLES[p.presence.ti]?p.presence.ti:'',pe:PETSHOP[p.presence.pe]?p.presence.pe:'',bk:BACKSHOP[p.presence.bk]?p.presence.bk:'',ef:FXSHOP[p.presence.ef]?p.presence.ef:'',wd:wandParse(p.presence.wd)?p.presence.wd:'',av:AVATARS[p.presence.av]?p.presence.av:'',tu:typeof p.presence.tu==='string'?p.presence.tu.slice(0,80):''}))}
+  .map(p=>({peer:p.peer,nm:clean(p.presence.nm)||'Bruxo(a)',pk:p.presence.pk,b:Math.max(0,Math.min(1e9,Math.round(num(p.presence.b)))),cr:crOk(p.presence.cr),fm:FRAMES[p.presence.fm]?p.presence.fm:'',cs:CASAS[p.presence.cs]?p.presence.cs:'',ti:TITLES[p.presence.ti]?p.presence.ti:'',pe:PETSHOP[p.presence.pe]?p.presence.pe:'',bk:BACKSHOP[p.presence.bk]?p.presence.bk:'',ef:FXSHOP[p.presence.ef]?p.presence.ef:'',wd:wandParse(p.presence.wd)?p.presence.wd:'',av:AVATARS[p.presence.av]?p.presence.av:'',tu:typeof p.presence.tu==='string'?p.presence.tu.slice(0,80):''}))}
 function myPeer(){if(NET.t&&!NET.me){const m=NET.t.peers().find(p=>p.sameTab);if(m)NET.me=m.peer}return NET.me}
 async function hostCreate(code){if(!NET.room)return;NET.mode='host';NET.code=code||Math.random().toString(36).slice(2,8).replace(/[^a-z0-9]/g,'x');await myKeys();
   try{NET.t=await NET.room.join('fa-'+NET.code)}catch(e){NET.mode=null;return showLobby('Não foi possível criar a mesa agora. Tente de novo em instantes.')}
-  NET.t.presence({nm:NICK,host:1,tu:RANK.uid||'',pk:NET.pkj,b:WALLET,fm:PROF.fm||'',cs:PROF.casa||'',ti:PROF.te||'',pe:PROF.pet||'',bk:PROF.bk||'',ef:PROF.ef||'',wd:PROF.wd||'',av:PROF.av||''}).catch(()=>{});
+  NET.t.presence({nm:NICK,host:1,tu:RANK.uid||'',pk:NET.pkj,b:WALLET,cr:myCr(),fm:PROF.fm||'',cs:PROF.casa||'',ti:PROF.te||'',pe:PROF.pet||'',bk:PROF.bk||'',ef:PROF.ef||'',wd:PROF.wd||'',av:PROF.av||''}).catch(()=>{});
   NET.unsub.push(NET.t.on('act',onAct,()=>{}),NET.t.onPeers(onHostPeers,()=>{}),NET.t.on('re',onReact,()=>{}));
   NET.hb=setInterval(()=>{if(NET.mode==='host'&&NET.started)hostSend()},2500);
   lobbyPresence();if(TOUR)showTWait();else showWait()}
@@ -4245,7 +4244,7 @@ async function hostStart(){const pl=TOUR?tablePlayers().filter(x=>x.tu===TOUR.op
   S={seats:[],first:0,no:0,pot:0,deck:[],stage:'',turn:-1,ask:null,sel:new Set(),reveal:null,log:[],round:0,phase:'idle',online:true};applyMesa();
   const nm=shuffle((MESABOTS[CFG.mesa]||BOTS).slice()),mk=(o)=>Object.assign({i:S.seats.length,suit:SUITS[S.seats.length],out:false,folded:false,hand:[],act:null,inv:0,swapped:null,newIdx:[],res:null,prize:0,agg:(Math.random()-.5)*.16},o);
   {const bi=TOUR?TOUR.chips:buyIn();REST=TOUR?0:WALLET-bi;S.seats.push(mk({name:NICK,human:true,bal:bi}))}
-  pl.forEach(p=>S.seats.push(mk({name:p.nm,net:true,tu:p.tu,peer:p.peer,pk:p.pk,bal:TOUR?TOUR.chips:Math.min(p.b,baseFor(CFG.mesa)),fm:p.fm||'',cs:p.cs,ti:p.ti,pe:p.pe,bk:p.bk,ef:p.ef,wd:p.wd,av:p.av})));
+  pl.forEach(p=>S.seats.push(mk({name:p.nm,net:true,tu:p.tu,peer:p.peer,pk:p.pk,bal:TOUR?TOUR.chips:Math.min(p.b,baseFor(CFG.mesa)),cr:crOk(p.cr),fm:p.fm||'',cs:p.cs,ti:p.ti,pe:p.pe,bk:p.bk,ef:p.ef,wd:p.wd,av:p.av})));
   if(NET.bots&&!TOUR)while(S.seats.length<4)S.seats.push(mk({name:nm.pop(),bal:botStart()}));
   if(S.seats.length<2)return;
   await Promise.all(S.seats.filter(s=>s.net).map(s=>keyFor(s.pk)));myPeer();
@@ -4267,7 +4266,7 @@ function onAct(msg){const d=msg.data;if(!d||typeof d!=='object'||!S||!S.seats)re
   else netResolve(p.id,(num(d.v)|0)&7)}
 function netDirty(){if(NET.dt)return;NET.dt=setTimeout(()=>{NET.dt=0;hostSend()},60)}
 function pubState(){const P=S.seats,p=NET.pending;return{fx:(S.fxq||[]).slice(-6),dn:(S.disc||[]).length,dv:discTop().length,bn:S.burn|0,tb:PROF.tb||'',cd:S.duel?1:0,fe:S.fe?1:0,rd:S.round||0,v:++NET.v,m:CFG.mesa,pr:CFG.pr?1:0,no:S.no,pot:S.pot,st:S.stage||'',ph:S.phase,f:S.first,t:p?p.seat:S.turn,
-  s:P.map(s=>({du:s.dur?Object.entries(s.dur).map(([k,v])=>k+':'+v).join(','):'',u:s.human?RANK.uid||'':s.net?s.tu||'':'',su:s.spUsed|0,sr:s.spRd|0,w:s.wt|0,sf:[s.patronus&&'P',s.protego&&'G',s.finite&&'F',s.reparo&&'R',s.noSwap&&'T',s.silenced&&'S',(s.noRaise===S.round&&s.noRaise||s.stun&&S.round===2)&&'X',s.noFold===S.round&&s.noFold&&'L',s.episkey&&'E',s.engorgio&&'N',s.reducto&&'D',s.stun&&'U'].filter(Boolean).join(''),n:s.name,fm:seatId(s).fm||'',cs:seatId(s).c,ti:seatId(s).ti,pe:seatId(s).pe,bk:seatId(s).bk,ef:seatId(s).ef,wd:seatId(s).wd||'',av:seatId(s).av||'',k:s.human?'h':s.net?'n':'b',p:s.human?myPeer():s.net?s.peer:null,b:s.bal,iv:s.inv||0,rb:s.rb||0,a:s.act||null,fo:s.folded?1:0,o:s.out?1:0,sw:s.swapped,hc:s.hand.length,
+  s:P.map(s=>({du:s.dur?Object.entries(s.dur).map(([k,v])=>k+':'+v).join(','):'',u:s.human?RANK.uid||'':s.net?s.tu||'':'',su:s.spUsed|0,sr:s.spRd|0,w:s.wt|0,sf:[s.patronus&&'P',s.protego&&'G',s.finite&&'F',s.reparo&&'R',s.noSwap&&'T',s.silenced&&'S',(s.noRaise===S.round&&s.noRaise||s.stun&&S.round===2)&&'X',s.noFold===S.round&&s.noFold&&'L',s.episkey&&'E',s.engorgio&&'N',s.reducto&&'D',s.stun&&'U'].filter(Boolean).join(''),n:s.name,cr:seatId(s).cr||'',fm:seatId(s).fm||'',cs:seatId(s).c,ti:seatId(s).ti,pe:seatId(s).pe,bk:seatId(s).bk,ef:seatId(s).ef,wd:seatId(s).wd||'',av:seatId(s).av||'',k:s.human?'h':s.net?'n':'b',p:s.human?myPeer():s.net?s.peer:null,b:s.bal,iv:s.inv||0,rb:s.rb||0,a:s.act||null,fo:s.folded?1:0,o:s.out?1:0,sw:s.swapped,hc:s.hand.length,
     nw:S.phase==='play'?s.newIdx:[],r:s.res?{h:s.hand.map(c=>c.id),ha:s.res.halved,m:s.res.spm||1,v:s.res.vir?1:0}:null,pz:s.prize||0})),
   rv:S.reveal?{i:S.reveal.ids,w:S.reveal.winners,fo:S.reveal.fold?1:0,x:S.reveal.fold&&S.fx&&S.fx.res?{b:S.fx.res.bonus,f:S.fx.res.fen?1:0,s:S.fx.res.bas?1:0}:null}:null,fk:S.fx?S.no:0,
   q:p?{s:p.seat,k:p.kind,id:p.id,cur:p.data.cur||0,owe:p.data.owe||0,cap:p.data.cap||0,mo:p.data.mo?1:0,nr:p.data.nr?1:0,nf:p.data.nf?1:0,l:Math.max(0,p.dl-Date.now())}:S.ask&&S.askDl?{s:0,k:S.ask.kind,id:0,l:Math.max(0,S.askDl-Date.now())}:null,
@@ -4294,7 +4293,7 @@ async function copyInvite(){const ta=$('#invtxt'),msg=$('#invmsg');try{await nav
 // convidado
 async function joinTable(code,hp){if(!NET.room||(hp!==null&&!peerOk(hp)))return;NET.mode='client';NET.code=code;NET.hostPeer=hp;await myKeys();
   try{NET.t=await NET.room.join('fa-'+code)}catch(e){NET.mode=null;return showLobby('Não foi possível entrar nessa mesa. Ela pode ter sido fechada.')}
-  NET.t.presence({nm:NICK,tu:RANK.uid||'',pk:NET.pkj,b:WALLET,fm:PROF.fm||'',cs:PROF.casa||'',ti:PROF.te||'',pe:PROF.pet||'',bk:PROF.bk||'',ef:PROF.ef||'',wd:PROF.wd||'',av:PROF.av||''}).catch(()=>{});
+  NET.t.presence({nm:NICK,tu:RANK.uid||'',pk:NET.pkj,b:WALLET,cr:myCr(),fm:PROF.fm||'',cs:PROF.casa||'',ti:PROF.te||'',pe:PROF.pet||'',bk:PROF.bk||'',ef:PROF.ef||'',wd:PROF.wd||'',av:PROF.av||''}).catch(()=>{});
   NET.unsub.push(NET.t.on('st',onSt,()=>{}),NET.t.on('hand',onHand,()=>{}),NET.t.on('bye',m=>{if(m.peer===NET.hostPeer){if(TOUR&&TOUR.done)return;tourWinWO();netLeave(TOUR?'Seu adversário saiu do duelo.':'O anfitrião fechou a mesa.')}},()=>{}),NET.t.onPeers(onClientPeers,()=>{}),NET.t.on('re',onReact,()=>{}));
   NET.rs=setInterval(()=>{if(NET.outbox&&NET.st&&NET.st.q&&NET.st.q.id===NET.outbox.id)sendAct()},1500);
   showCWait()}
@@ -4324,7 +4323,7 @@ function applySt(){const d=NET.st;if(!d||NET.mode!=='client')return;const n=Math
   const seats=[];for(let g=0;g<n;g++){const x=d.s[g]||{},i=R(g),mine=g===my&&!NET.spect,hc=Math.min(3,Math.max(0,num(x.hc)|0));
     let hand,res=null;if(x.r&&Array.isArray(x.r.h)){hand=x.r.h.map(id=>byId[id]).filter(Boolean).slice(0,3);if(hand.length===3){const e=evalHand(hand),ha=Math.min(3,Math.max(0,num(x.r.ha)|0));const mm=Math.max(.5,Math.min(1.5,num(x.r.m)||1));res={...e,halved:ha,final:Math.round(e.own/JKB()**ha*mm*2)/2,vir:x.r.v?1:0}}}
     else if(mine&&NET.myHand&&NET.myHand.length===hc)hand=NET.myHand.slice();else hand=Array(hc).fill(null);
-    seats[i]={i,g,dur:Object.fromEntries(String(x.du||'').split(',').map(y=>y.split(':')).filter(y=>SPDUR[y[0]]).map(y=>[y[0],Math.max(1,Math.min(9,num(y[1])))])),u:typeof x.u==='string'&&/^[A-Za-z0-9_-]{1,80}$/.test(x.u)?x.u:'',spUsed:Math.min(2,num(x.su)|0),spRd:num(x.sr)|0,wt:Math.min(9,num(x.w)|0),patronus:/P/.test(x.sf||''),protego:/G/.test(x.sf||''),finite:/F/.test(x.sf||''),reparo:/R/.test(x.sf||''),noSwap:/T/.test(x.sf||''),silenced:/S/.test(x.sf||''),episkey:/E/.test(x.sf||''),engorgio:/N/.test(x.sf||''),reducto:/D/.test(x.sf||''),stun:/U/.test(x.sf||'')?1:0,noRaise:/X/.test(x.sf||'')?(num(d.rd)||1):0,noFold:/L/.test(x.sf||'')?(num(d.rd)||1):0,hum:x.k!=='b',fm:FRAMES[x.fm]?x.fm:'',cs:CASAS[x.cs]?x.cs:'',ti:TITLES[x.ti]?x.ti:'',pe:PETSHOP[x.pe]?x.pe:'',bk:BACKSHOP[x.bk]?x.bk:'',ef:FXSHOP[x.ef]?x.ef:'',wd:wandParse(x.wd)?x.wd:'',av:AVATARS[x.av]?x.av:'',name:clean(x.n)||'Bruxo(a)',human:mine,net:x.k==='n',suit:SUITS[g],bal:num(x.b),inv:num(x.iv),rb:num(x.rb),act:['bet','raise','call','check','fold'].includes(x.a)?x.a:null,
+    seats[i]={i,g,dur:Object.fromEntries(String(x.du||'').split(',').map(y=>y.split(':')).filter(y=>SPDUR[y[0]]).map(y=>[y[0],Math.max(1,Math.min(9,num(y[1])))])),u:typeof x.u==='string'&&/^[A-Za-z0-9_-]{1,80}$/.test(x.u)?x.u:'',spUsed:Math.min(2,num(x.su)|0),spRd:num(x.sr)|0,wt:Math.min(9,num(x.w)|0),patronus:/P/.test(x.sf||''),protego:/G/.test(x.sf||''),finite:/F/.test(x.sf||''),reparo:/R/.test(x.sf||''),noSwap:/T/.test(x.sf||''),silenced:/S/.test(x.sf||''),episkey:/E/.test(x.sf||''),engorgio:/N/.test(x.sf||''),reducto:/D/.test(x.sf||''),stun:/U/.test(x.sf||'')?1:0,noRaise:/X/.test(x.sf||'')?(num(d.rd)||1):0,noFold:/L/.test(x.sf||'')?(num(d.rd)||1):0,hum:x.k!=='b',cr:crOk(x.cr),fm:FRAMES[x.fm]?x.fm:'',cs:CASAS[x.cs]?x.cs:'',ti:TITLES[x.ti]?x.ti:'',pe:PETSHOP[x.pe]?x.pe:'',bk:BACKSHOP[x.bk]?x.bk:'',ef:FXSHOP[x.ef]?x.ef:'',wd:wandParse(x.wd)?x.wd:'',av:AVATARS[x.av]?x.av:'',name:clean(x.n)||'Bruxo(a)',human:mine,net:x.k==='n',suit:SUITS[g],bal:num(x.b),inv:num(x.iv),rb:num(x.rb),act:['bet','raise','call','check','fold'].includes(x.a)?x.a:null,
       folded:!!x.fo,out:!!x.o,swapped:x.sw==null?null:num(x.sw)|0,newIdx:Array.isArray(x.nw)?x.nw.filter(k=>k===0||k===1||k===2):[],hand,res,prize:num(x.pz)}}
   try{spFxNet(d,R,n)}catch(e){}
   const ph=['idle','play','done','over'].includes(d.ph)?d.ph:'play',stage=String(d.st||'').replace(/[<>]/g,'').slice(0,40);

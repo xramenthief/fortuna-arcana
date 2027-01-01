@@ -28,12 +28,18 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.1;text-wrap:bal
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="icon" href="crests/g.webp">
-<meta name="description" content="Fortuna Arcana: jogo de cartas mágico, sozinho ou online com os amigos.">
+<meta name="description" content="Jogo de cartas e apostas em Hogwarts: monte a melhor mão, use feitiços e leve o pote. Exclusivo da comunidade Hogwarts Habbo Legacy RPG.">
+<meta name="theme-color" content="#1d0f36">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Fortuna Arcana"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Fortuna Arcana"><meta property="og:description" content="Jogo de cartas e apostas em Hogwarts: monte a melhor mão, use feitiços e leve o pote. Exclusivo da comunidade Hogwarts Habbo Legacy RPG.">
+<meta property="og:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701011402"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Fortuna Arcana: cartas da Fênix, do Dragão e do Basilisco sobre um corredor de Hogwarts">
+<meta property="og:url" content="https://xramenthief.github.io/fortuna-arcana/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701011402">
 <style>
 #fa-login{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at 50% 20%,#3a1d6e 0%,#1a0c2e 55%,#0b0616 100%);font-family:'Alegreya Sans',system-ui,sans-serif;color:#f0e6ff}
 #fa-login[hidden]{display:none}
 #fa-login .fl-box{width:min(420px,100%);background:#1d0f36f2;border:3px solid #c9a24a;border-radius:6px;box-shadow:0 0 0 3px #3a1d6e,0 14px 40px #000a;padding:22px 22px 18px;text-align:center}
 #fa-login h1{margin:0;font:900 clamp(28px,7vw,40px) 'Cinzel Decorative',serif;color:#ffe598;text-shadow:0 2px 0 #6a3a10,0 0 16px #f7c84a66}
+#fa-login .fl-disc{margin:14px 0 0;font-size:11.5px;line-height:1.35;color:#9d8cc4}
 #fa-login .fl-sub{margin:4px 0 16px;color:#c9b6ee;font-size:15px}
 #fa-login .fl-crests{display:flex;justify-content:center;gap:8px;margin:2px 0 8px}#fa-login .fl-crests img{width:34px;height:37px;image-rendering:pixelated}
 #fa-login button{font:700 16px 'Alegreya Sans',sans-serif;cursor:pointer;border-radius:6px}
@@ -55,8 +61,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.1;text-wrap:bal
 <script src="fb/firebase-auth-compat.js"></script>
 <script src="fb/firebase-firestore-compat.js"></script>
 <script src="fb/firebase-database-compat.js"></script>
-<script src="fa-config.js?v=202701011255"></script>
-<script src="fa-web.js?v=202701011255"></script>
+<script src="fa-config.js?v=202701011402"></script>
+<script src="fa-web.js?v=202701011402"></script>
 </head>
 <body>
 <div id="fa-login" role="dialog" aria-modal="true" aria-labelledby="fa-lt" hidden><div class="fl-box">
@@ -71,6 +77,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.1;text-wrap:bal
 <div class="fl-row"><button id="fa-lv" class="fl-gold" type="button">Verificar</button><button id="fa-lb" type="button">Trocar nick</button></div>
 <p class="fl-fine">O código vale 15 minutos. Depois de entrar, você pode voltar a sua missão como era.</p></div>
 <p id="fa-lmsg" role="status" aria-live="polite"></p>
+<p class="fl-disc">Jogo feito por fãs, exclusivo para a comunidade do Hogwarts Habbo Legacy RPG. Sem fins lucrativos e sem ligação com a Warner Bros., J.K. Rowling, o Wizarding World ou o Habbo (Sulake).</p>
 </div></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -658,6 +665,7 @@ img.emimg{display:block;width:100%;height:100%;image-rendering:pixelated;image-r
 .carsteps{font-size:11.5px;color:var(--mute);line-height:1.35}.carlock{font-size:12px;color:#ffd0d6}.carc .btn{align-self:flex-start}
 @media (max-width:560px){.cardeg{grid-template-columns:1fr}.cardeg li{flex-direction:row;text-align:left;justify-content:flex-start;padding:5px 8px}}
 .scr{display:flex;align-items:center;gap:4px;font-size:11px;line-height:1.1;color:#e8dcc0;max-width:150px;overflow:hidden}.scr .carico{width:14px;height:14px}.scr span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.disc{margin:14px auto 0;max-width:560px;text-align:center;font-size:11.5px;line-height:1.35;color:#9d8cc4}
 .pc-mute{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;margin-top:4px}.pc-mute small{font-size:12px;color:var(--mute);text-align:center}
 .spchip{padding:3px 8px;border:2px solid;font-size:12px;background:#1a1024}.spchip.t1{border-color:#4a7aa0;color:#cfe8ff}.spchip.t2{border-color:#7a5aa8;color:#e6d6ff}.spchip.t3{border-color:#b8902a;color:#ffe9a8}
 .pc-cup{position:absolute;top:-12px;left:-30px;color:#ffe9a8;display:flex;align-items:center;gap:2px;filter:drop-shadow(0 0 6px #b98cff99)}.pc-cup svg{width:30px;height:24px}.pc-cup b{font-size:13px}
@@ -2044,6 +2052,7 @@ function carList(can){return`<div class="lbl">As carreiras</div><div class="carl
   return`<div class="carc s-${C[1]||'n'}"><div class="carhd">${carSvg(id)}<div><b>${C[0]}</b><small>${CARSIDE[C[1]][1]} ${CARSIDE[C[1]][0]} · ${carReq(id)}</small></div></div><p>${C[3]}</p><small class="carsteps">${C[2].join(' → ')}</small>
     ${can?ok?`<button class="btn sm" type="button" data-carpick="${id}">Seguir esta carreira</button>`:`<span class="carlock">🔒 Precisa de ${carReq(id)} · você tem Luz ${kLuz()} e Trevas ${kTre()}</span>`:''}</div>`}).join('')}</div>`}
 const ACHF={raised:false,max:false,no:-1,rare:false,cast:0,ct:0,cid:'',blk:0};
+const LEGSEC=['jaci','morgrave'],legVis=k=>!LEGSEC.includes(k)||ISADM(),legKeys=()=>Object.keys(LEGENDS).filter(legVis),ACHV=()=>ACHS.filter(a=>!/^lv_/.test(a[0])||legVis(a[0].slice(3)));
 const achN=()=>ACHS.filter(a=>PROF.ach[a[0]]).length;
 const vitMine=()=>(PROF.vit||[]).filter(x=>PROF.ach[x]).slice(0,3),vitOk=a=>(Array.isArray(a)?a:[]).filter(y=>typeof y==='string'&&ACHS.some(z=>z[0]===y)).slice(0,3);
 const achT=t=>ACHS.filter(a=>a[3]===t&&PROF.ach[a[0]]).length;
@@ -2564,7 +2573,7 @@ $('#spd').addEventListener('click',()=>{SFX.play('click');fast=!fast;$('#spd').t
 const COR='<i class="cor c1"></i><i class="cor c2"></i><i class="cor c3"></i><i class="cor c4"></i>';
 function box(html){$('#box').innerHTML=COR+html;$('#ov').hidden=false;const f=$('#box .btn');if(f)f.focus()}
 /* escolha do bot lendário (só aparece na mesa dele, se você tiver convite) */
-function legUI(){const L=Object.entries(LEGENDS).filter(([k,x])=>x.m===CFG.mesa);if(!L.length)return'';
+function legUI(){const L=Object.entries(LEGENDS).filter(([k,x])=>x.m===CFG.mesa&&legVis(k));if(!L.length)return'';
   const opts=[];L.forEach(([k,x])=>{if((PROF.inv[k]||0)>0)opts.push([k,x.n,PROF.inv[k],LEGD.n]);if((PROF.inv['p_'+k]||0)>0)opts.push([k+'+',x.n+'+',PROF.inv['p_'+k],LEGD.p])});
   if(LEG.pick&&!opts.some(o=>o[0]===LEG.pick))LEG.pick='';if(!opts.length)return'';
   return`<div class="lbl">Duelo lendário (gasta 1 convite)</div><div class="seg" data-k="legpick"><button type="button" data-v="" aria-pressed="${!LEG.pick}">Mesa normal</button>${opts.map(([v,n,c,D])=>`<button type="button" data-v="${v}" aria-pressed="${LEG.pick===v}" >Enfrentar ${n} · ${c}</button>`).join('')}</div>
@@ -2628,7 +2637,7 @@ const SITEMS=()=>[
   ['st-solo','Jogar sozinho','Contra bots, em 6 mesas','','#5a3a0e','#f2c75c'],
   ['st-online','Jogar online','Mesa aberta e torneios','',NETOK||RANK.db?'#3a2a0e':'#333','#c9a24a',!(NETOK||RANK.db)],
   ['st-rank','Ranking','Taça das Casas e perfis dos jogadores','alt','#0f2a2a','#4ac9b0'],
-  ['st-gal','Galeria',`Cartas, combinações e conquistas · ${achN()}/${ACHS.length}`,'alt','#1e0f3a','#7a5cff'],
+  ['st-gal','Galeria',`Cartas, combinações e conquistas · ${achN()}/${ACHV().length}`,'alt','#1e0f3a','#7a5cff'],
   ['st-shop','Loja','Títulos, retratos, mascotes, versos e mais','alt','#2a0f3a','#b98cff'],
   ['st-rul','Como jogar','Regras, pontuação e mesas','alt','#0f1e3a','#6a9cff'],
   ['st-cmd','Comandos','Teclado no computador e toques no celular','alt','#1a1a2a','#9aa8c8']];
@@ -2711,7 +2720,7 @@ $('#box').addEventListener('click',e=>{if(SCREEN==='start'&&OWNER&&e.target.clos
   else if(id==='st-edit'){SFX.play('click');showSetup(true)}
   else if(id==='st-prof'){SFX.play('click');PFV.tab='res';PFV.ved=0;showProf()}
   else if(id==='su-ok'){SFX.play('click');suSave()}
-  else if(id==='st-adm'&&OWNER){SFX.play('click');showAdm()}
+  else if(id==='st-adm'&&ISADM()){SFX.play('click');showAdm()}
 
   else if(id==='st-inst')installApp();
   else if(id==='st-exit'){if(window.FA_WEB){SFX.play('click');confirmOut()}else{SFX.play('flee');showBye()}}
@@ -3301,7 +3310,7 @@ function shopTab(ch){if(ch==='R')ch='P';/* a aba Campanha saiu: os prêmios fica
     if(k==='P')return`<button type="button" role="tab" data-sh="P" aria-selected="${ch==='P'}">Retratos <small>${Object.keys(AVATARS).filter(avOwn).length+1}/${Object.keys(AVATARS).length+1}</small></button>`;
     if(k==='B')return`<button type="button" role="tab" data-sh="B" aria-selected="${ch==='B'}">Molduras <small>${Object.keys(FRAMES).filter(frOwn).length}/${Object.keys(FRAMES).length}</small></button>`;
     if(k==='S')return`<button type="button" role="tab" data-sh="S" aria-selected="${ch==='S'}">Grimório <small>${Object.keys(PROF.spl).length}/${Object.keys(SPELLS).length}</small></button>`;
-    if(k==='L')return`<button type="button" role="tab" data-sh="L" aria-selected="${ch==='L'}">Lendários <small>${Object.keys(LEGENDS).filter(x=>PROF.ach['lv_'+x]).length}/${Object.keys(LEGENDS).length}</small></button>`;
+    if(k==='L')return`<button type="button" role="tab" data-sh="L" aria-selected="${ch==='L'}">Lendários <small>${legKeys().filter(x=>PROF.ach['lv_'+x]).length}/${legKeys().length}</small></button>`;
     if(k==='J')return`<button type="button" role="tab" data-sh="J" aria-selected="${ch==='J'}">Emojis <small>${EMO.packs.filter(emoPackOwn).length}/${EMO.packs.length}</small></button>`;
     if(k==='Q')return`<button type="button" role="tab" data-sh="Q" aria-selected="${ch==='Q'}">Frases <small>${PACKS.filter(packOwn).length}/${PACKS.length}</small></button>`;
     if(k==='V')return`<button type="button" role="tab" data-sh="V" aria-selected="${ch==='V'}">Versos <small>${Object.keys(BACKSHOP).filter(x=>cosmOwn('V',x)).length}/${Object.keys(BACKSHOP).length}</small></button>`;const L=libIds(k),h=L.filter(x=>PROF.lib[x]).length;return`<button type="button" role="tab" data-sh="${k}" aria-selected="${k===ch}">${n} <small>${h}/${L.length}</small></button>`}).join('')+'</div>';
@@ -3412,8 +3421,8 @@ function buyFrame(id){if(!FRAMES[id]||frOwn(id)||FRAMES[id][2])return;const pr=F
   WALLET-=pr;PROF.frs[id]=1;PROF.fm=id;SFX.play('coins',4);setTimeout(()=>SFX.play('magic'),200);saveW();RANK.last='';pushRank();shopTab('B')}
 function shopLegends(){const all=LEG4.every(k=>PROF.ach['lv_'+k]);
   $('#shbody').innerHTML=`<div class="shhead"><p>Um <b>Convite Lendário</b> abre um <b>duelo 1 contra 1</b> com um lendário: 20.000 em fichas do duelo para cada lado, aposta fixa de 1.000, vence quem zerar o outro. Seus galeões não entram na mesa. Vencer paga <b>o dobro do convite</b>, dá <b>+5 de karma</b> para o lado oposto ao do lendário (vencer um lendário das Trevas dá Luz, e vice-versa), a conquista e a <b>revanche Lendário+</b> (40.000 de cada lado). Perder só gasta o convite. Para jogar, escolha a mesa dele no menu.</p>
-    <div class="shstat"><span>Seus galeões</span><b>${G(WALLET)}</b><small>Derrotados: ${Object.keys(LEGENDS).filter(x=>PROF.ach['lv_'+x]).length}/${Object.keys(LEGENDS).length}${all?' · Moldura Lendária liberada':''}</small></div></div>
-    <div class="legs">${Object.entries(LEGENDS).map(([k,L])=>{const n=PROF.inv[k]||0,beat=!!PROF.ach['lv_'+k],mok=karmaOk(L.m);
+    <div class="shstat"><span>Seus galeões</span><b>${G(WALLET)}</b><small>Derrotados: ${legKeys().filter(x=>PROF.ach['lv_'+x]).length}/${legKeys().length}${all?' · Moldura Lendária liberada':''}</small></div></div>
+    <div class="legs">${Object.entries(LEGENDS).filter(([k])=>legVis(k)).map(([k,L])=>{const n=PROF.inv[k]||0,beat=!!PROF.ach['lv_'+k],mok=karmaOk(L.m);
       return`<div class="leg ${L.m===4?'dk':'lt'} ${beat?'beat':''}">${CREST[L.c]?`<span class="crest">${CREST[L.c]}</span>`:'<span class="crest none">?</span>'}<div class="li"><b>${L.n}</b><small>${MESAS[L.m][0]} · ${L.p.t}${TITLES[L.ti]?' · '+TITLES[L.ti][0]:''}</small><em>“${L.p.w[0]}”</em><small>${beat?'Derrotado ✓':'Ainda invicto'} · convites: ${n}${mok?'':` · a mesa pede ${L.m===4?'Trevas':'Luz'} 401`}</small></div>
         <div class="lbtns"><button class="btn sm buy" type="button" data-lb="${k}" ${WALLET<L.pr||n>=9?'disabled':''}>Convite · ${G(L.pr)}</button>${beat?`<button class="btn sm buy plus" type="button" data-lb="${k}+" ${WALLET<legPrice(k,1)||(PROF.inv['p_'+k]||0)>=9?'disabled':''}>Revanche Lendário+ · ${G(legPrice(k,1))}</button><small>${(PROF.lvp||{})[k]?'Lendário+ derrotado ✓':'Revanche: ' +G(LEGD.p.stack)+' de cada lado, poder mais forte'} · convites+: ${PROF.inv['p_'+k]||0}</small>`:'<small>Vença o duelo para liberar a revanche Lendário+.</small>'}</div></div>`}).join('')}</div><p id="shmsg" role="status"></p>`}
 function buyLegend(v){const plus=/\+$/.test(v),k=v.replace('+',''),L=LEGENDS[k];if(!L)return;if(plus&&!PROF.ach['lv_'+k])return;const ik=legKey(k,plus),pr=legPrice(k,plus),n=PROF.inv[ik]||0;if(n>=9)return;if(WALLET<pr){$('#shmsg').textContent='Galeões insuficientes.';return}
@@ -3482,18 +3491,18 @@ $('#shop').addEventListener('click',e=>{const t=e.target.closest('[data-sh]');if
 
 /* ---------- painel do administrador (só o dono do jogo vê) ---------- */
 const ADM={tab:'g',unsub:null,rows:[],msg:'',ok:true};
-function showAdm(){if(!OWNER)return;ADM.msg='';SCREEN='adm';$('#ov').hidden=true;$('#adm').hidden=false;admTab(ADM.tab);$('#admclose').focus()}
+function showAdm(){if(!ISADM())return;{const bt=document.querySelector('#adm [data-at="bg"]');if(bt)bt.hidden=!OWNER}if(ADM.tab==='bg'&&!OWNER)ADM.tab='g';ADM.msg='';SCREEN='adm';$('#ov').hidden=true;$('#adm').hidden=false;admTab(ADM.tab);$('#admclose').focus()}
 function admClose(){if(ADM.unsub){ADM.unsub();ADM.unsub=null}$('#adm').hidden=true;showStart()}
 function admMsg(t,ok){ADM.msg=t;ADM.ok=ok!==false;const m=$('#admmsg');if(m){m.className=ok===false?'warn':'ok';m.textContent=t}}
 function admSetW(v,note){WALLET=Math.max(0,Math.round(nz(v)));saveW();achGold(WALLET);profRefresh();SFX.play('coins',5);admTab('g');admMsg(note+` Saldo agora: ${fmt(WALLET)} G.`)}
-function admTab(t){ADM.tab=t;if(t!=='pl')MOD.sel='';document.querySelectorAll('#adm [data-at]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.at===t)));if(ADM.unsub&&t!=='pl'){ADM.unsub();ADM.unsub=null}if(ADM.bunsub&&t!=='bg'){ADM.bunsub();ADM.bunsub=null}
+function admTab(t){if(t==='bg'&&!OWNER)t='g';ADM.tab=t;if(t!=='pl')MOD.sel='';document.querySelectorAll('#adm [data-at]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.at===t)));if(ADM.unsub&&t!=='pl'){ADM.unsub();ADM.unsub=null}if(ADM.bunsub&&t!=='bg'){ADM.bunsub();ADM.bunsub=null}
   if(t==='bg')return admBugs();
   const body=$('#admbody');let h='';
   if(t==='g')h=`<div class="asec"><h3>Seus galeões</h3><p class="big">${fmt(WALLET)} G</p>
     <div class="arow"><input type="number" id="admv" min="0" step="100" value="1000" aria-label="Quantidade de galeões"><button class="btn" data-ad="give" type="button">Dar</button><button class="btn alt" data-ad="take" type="button">Tirar</button><button class="btn alt" data-ad="set" type="button">Definir saldo</button></div>
     <div class="arow" style="margin-top:8px">${[1000,10000,100000,1000000].map(v=>`<button class="btn alt sm" data-ad="q" data-v="${v}" type="button">+${fmt(v)}</button>`).join('')}<button class="btn danger sm" data-ad="zero" type="button">Zerar (0 G)</button><button class="btn alt sm" data-ad="start" type="button">Voltar a ${fmt(START)} G</button></div>
     <p class="fine">Muda só o seu saldo.</p></div>`;
-  else if(t==='pr')h=`<div class="asec"><h3>Conquistas · ${achN()}/${ACHS.length}</h3><div class="arow"><button class="btn alt" data-ad="achall" type="button">Liberar todas (sem prêmio)</button><button class="btn alt" data-ad="achzero" type="button">Zerar conquistas</button></div></div>
+  else if(t==='pr')h=`<div class="asec"><h3>Conquistas · ${achN()}/${ACHV().length}</h3><div class="arow"><button class="btn alt" data-ad="achall" type="button">Liberar todas (sem prêmio)</button><button class="btn alt" data-ad="achzero" type="button">Zerar conquistas</button></div></div>
     <div class="asec"><h3>Álbum · ${seenN()}/54 cartas · ${Object.keys(PROF.combos).length}/20 combinações</h3><div class="arow"><button class="btn alt" data-ad="albfull" type="button">Completar álbum</button><button class="btn alt" data-ad="albzero" type="button">Zerar álbum</button></div></div>
     <div class="asec"><h3>Karma · Luz ${kBem()} · Trevas ${kMal()}</h3><div class="arow"><button class="btn alt" data-ad="kb" type="button">+25 para a Luz</button><button class="btn alt" data-ad="kd" type="button">+25 para as Trevas</button><button class="btn alt" data-ad="kz" type="button">Voltar ao Neutro</button><button class="btn alt" data-ad="tall" type="button">Liberar todos os títulos (grátis)</button><button class="btn alt" data-ad="call" type="button">Liberar todos os cosméticos (grátis)</button><button class="btn alt" data-ad="tzero" type="button">Zerar títulos</button></div></div>
     <div class="asec"><h3>Livro dos Segredos · ${libN()}/74 páginas</h3><div class="arow"><button class="btn alt" data-ad="libfull" type="button">Liberar todas as páginas (grátis)</button><button class="btn alt" data-ad="libzero" type="button">Zerar livro</button></div></div>
@@ -3510,8 +3519,9 @@ function admTab(t){ADM.tab=t;if(t!=='pl')MOD.sel='';document.querySelectorAll('#
   else if(t==='cp')h=admCampHtml();
   else if(t==='pl'){h=`<div class="asec"><h3>Jogadores</h3><div id="admpl"><p class="empty">${RANK.db&&ACCT.ready?'Carregando…':'A lista aparece quando o jogo está salvando na sua conta.'}</p></div>
     <p class="fine">Moderar: galeões, XP, karma, itens, recado, ranking, banir, silenciar, zerar ou excluir. Remover da lista só tira a linha até a pessoa jogar de novo.</p></div>
-    <div class="asec"><h3 class="warn">Zerar o progresso de todos</h3><p>Todos os jogadores voltam a ${fmt(START)} G, sem conquistas, álbum ou estatísticas, e o ranking recomeça. Não dá para desfazer.</p>
-    <div class="arow"><input type="text" id="admconf" placeholder="Digite ZERAR" aria-label="Digite ZERAR para confirmar" autocomplete="off"><button class="btn danger" data-ad="wipeall" type="button">Zerar todos</button></div><p class="fine">Época atual: ${EP}.</p></div>`}
+    ${OWNER?admAdmsHtml():''}
+    ${OWNER?`<div class="asec"><h3 class="warn">Zerar o progresso de todos</h3><p>Todos os jogadores voltam a ${fmt(START)} G, sem conquistas, álbum ou estatísticas, e o ranking recomeça. Não dá para desfazer.</p>
+    <div class="arow"><input type="text" id="admconf" placeholder="Digite ZERAR" aria-label="Digite ZERAR para confirmar" autocomplete="off"><button class="btn danger" data-ad="wipeall" type="button">Zerar todos</button></div><p class="fine">Vezes que o jogo foi zerado: ${nz((RANK.cfg||{}).wipes)}. Só o criador do jogo vê este botão.</p></div>`:''}`}
   body.innerHTML=h+`<p id="admmsg" role="status" class="${ADM.ok?'ok':'warn'}">${ADM.msg}</p>`;
   if(t==='pl'&&RANK.db&&ACCT.ready){if(ADM.unsub)ADM.unsub();ADM.unsub=RANK.db.collection('ranking').onSnapshot(snap=>{ADM.rows=snap.docs.map(d=>({id:d.id,...(d.data()||{})})).filter(x=>!x.id.startsWith('_'));MOD.sel?admMod(MOD.sel):admPl()},()=>{const el=$('#admpl');if(el)el.innerHTML='<p class="empty">Não foi possível carregar a lista.</p>'})}}
 const escA=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -3536,8 +3546,8 @@ function admPl(){const el=$('#admpl');if(!el)return;const q=String(ADM.q||'').to
   <h4>Banidos do jogo (${banned.length})</h4>${banned.length?`<ul class="modpend">${banned.map(b=>`<li><span><b>${escA(b.nm)}</b>${b.k==='n'?' (nick)':''} · ${untilTxt(b.u)}${b.r?` · ${escA(b.r)}`:''}</span><button class="btn alt sm" data-ad="unbanx" data-k="${b.k}" data-id="${escA(b.id)}" type="button">Desbanir</button></li>`).join('')}</ul>`:'<p class="fine">Ninguém banido.</p>'}
   <h4>Silenciados (${muted.length})</h4>${muted.length?`<ul class="modpend">${muted.map(m=>`<li><span><b>${escA(m.nm)}</b> · ${untilTxt(m.u)}</span><button class="btn alt sm" data-ad="unmute" data-id="${escA(m.id)}" type="button">Retirar</button></li>`).join('')}</ul>`:'<p class="fine">Ninguém silenciado. Silenciar bloqueia o Falar e os emojis, mas deixa jogar.</p>'}
   <h4>Aviso para todos</h4><div class="arow"><input type="text" id="annt" maxlength="300" placeholder="Aparece uma vez para cada jogador, no início" value="${escA((c.ann&&c.ann.t)||'')}" aria-label="Aviso" autocomplete="off"><button class="btn" data-ad="annsend" type="button">Enviar aviso</button>${c.ann&&c.ann.t?'<button class="btn alt" data-ad="anndel" type="button">Apagar</button>':''}</div>
-  <h4>Manutenção</h4><div class="arow"><button class="btn ${c.maint?'alt':'danger'}" data-ad="maint" type="button">${c.maint?'Desligar a manutenção':'Ligar a manutenção'}</button><input type="text" id="maintt" maxlength="160" placeholder="Recado da manutenção (opcional)" value="${escA(c.mt||'')}" aria-label="Recado da manutenção" autocomplete="off"></div>
-  <p class="fine">${c.maint?'<b>Ligada:</b> só você consegue jogar agora.':'Com a manutenção ligada, só o ADM entra no jogo. Bom para atualizações.'}</p>
+  ${OWNER?`<h4>Manutenção</h4><div class="arow"><button class="btn ${c.maint?'alt':'danger'}" data-ad="maint" type="button">${c.maint?'Desligar a manutenção':'Ligar a manutenção'}</button><input type="text" id="maintt" maxlength="160" placeholder="Recado da manutenção (opcional)" value="${escA(c.mt||'')}" aria-label="Recado da manutenção" autocomplete="off"></div>
+  <p class="fine">${c.maint?'<b>Ligada:</b> só você e os ADMs conseguem jogar agora.':'Com a manutenção ligada, só você e os ADMs entram no jogo. Bom para atualizações.'}</p>`:c.maint?'<p class="fine"><b>Manutenção ligada</b> pelo criador do jogo.</p>':''}
   <h4>Registro do ADM</h4>${Array.isArray(c.log)&&c.log.length?`<ul class="modpend">${c.log.slice().reverse().slice(0,15).map(l=>`<li><span>${escA(l.t)}</span><small>${new Date(nz(l.ts)).toLocaleString('pt-BR')}</small></li>`).join('')}</ul>`:'<p class="fine">Nada registrado ainda.</p>'}`}
 document.addEventListener('input',e=>{if(e.target.id==='admq'){ADM.q=e.target.value;const pos=e.target.selectionStart;admPl();const i=$('#admq');if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(_){}}}});
 /* painel: aba Campanha */
@@ -3642,10 +3652,13 @@ async function admAct(b){const a=b.dataset.ad,v=nz(($('#admv')||{}).value);SFX.p
     case'unmute':{const m={...(RANK.cfg.mut||{})},nm=(m[b.dataset.id]&&m[b.dataset.id].nm)||rowNm(b.dataset.id);delete m[b.dataset.id];await admCfg({mut:m});await admLog(`${nm} pode falar de novo`);MOD.sel?admMod(MOD.sel):admPl();return admMsg('Silêncio retirado.')}
     case'annsend':{const t=String(($('#annt')||{}).value||'').trim().slice(0,300);if(!t)return admMsg('Escreva o aviso.',false);await admCfg({ann:{t,ts:Date.now()}});await admLog('Aviso enviado: '+t.slice(0,80));admPl();return admMsg('Aviso enviado. Cada jogador vê uma vez, ao abrir o início.')}
     case'anndel':await admCfg({ann:null});await admLog('Aviso apagado');admPl();return admMsg('Aviso apagado.');
-    case'maint':{const on=!RANK.cfg.maint,mt=clean(($('#maintt')||{}).value||'').slice(0,160);await admCfg({maint:on,mt});await admLog(on?'Manutenção ligada':'Manutenção desligada');admPl();return admMsg(on?'Manutenção ligada: só você entra no jogo agora.':'Manutenção desligada: todo mundo pode jogar.')}
+    case'maint':{if(!OWNER)return admMsg('Só o criador do jogo liga a manutenção.',false);const on=!RANK.cfg.maint,mt=clean(($('#maintt')||{}).value||'').slice(0,160);await admCfg({maint:on,mt});await admLog(on?'Manutenção ligada':'Manutenção desligada');admPl();return admMsg(on?'Manutenção ligada: só você entra no jogo agora.':'Manutenção desligada: todo mundo pode jogar.')}
     case'rkme':PROF.hide=PROF.hide?0:1;saveW();RANK.last='';await pushRank();admTab('pr');return admMsg(PROF.hide?'Você saiu dos rankings e da Taça das Casas.':'Você voltou aos rankings.');
-    case'wipeall':{const c=$('#admconf');if(!c||c.value.trim().toUpperCase()!=='ZERAR'){admMsg('Digite ZERAR no campo para confirmar.',false);return}
-      const e=EP+1;await admCfg({epoch:e});await Promise.all(ADM.rows.map(x=>RANK.db.doc('ranking/'+x.id).delete().catch(()=>{})));
+    case'admgive':case'admtake':{if(!OWNER)return;const u=b.dataset.id;if(!u||u===RANK.uid)return;const m={...(RANK.adms||{})};
+      if(a==='admgive'){const x=(ADM.rows||[]).find(r=>r.id===u);m[u]={nm:clean((x&&x.nm)||'')||'Bruxo(a)',ts:Date.now()}}else delete m[u];
+      await RANK.db.doc('ranking/_adm').set({adms:m});RANK.adms=m;await admLog(a==='admgive'?`${m[u].nm} virou ADM`:`${rowNm(u)} deixou de ser ADM`);MOD.sel?admMod(MOD.sel):admPl();admTab('pl');return admMsg(a==='admgive'?'Pronto: agora essa pessoa é ADM.':'Pronto: essa pessoa não é mais ADM.')}
+    case'wipeall':{if(!OWNER)return;const c=$('#admconf');if(!c||c.value.trim().toUpperCase()!=='ZERAR'){admMsg('Digite ZERAR no campo para confirmar.',false);return}
+      const e=EP+1;await admCfg({epoch:e,wipes:nz((RANK.cfg||{}).wipes)+1});await Promise.all(ADM.rows.map(x=>RANK.db.doc('ranking/'+x.id).delete().catch(()=>{})));
       EP=e;try{localStorage.setItem('fa-ep',String(e))}catch(_){}wipeSelf();RANK.last='';pushRank();admTab('pl');return admMsg('Pronto: o progresso de todos foi zerado.')}
   }}catch(e){admMsg('Não deu certo agora. Tente de novo.',false)}}
 $('#adm').addEventListener('click',e=>{const tb=e.target.closest('[data-at]');if(tb){SFX.play('click');ADM.msg='';admTab(tb.dataset.at);return}
@@ -3686,7 +3699,7 @@ function showPCard(o){PFV.cur=o;const mesa=PFV.back==='@mesa';const c=CASAS[o.c]
     <div class="pc-row"><div class="pc-it"><small>Mascote</small>${PETSHOP[o.pe]?`<span class="spet big">${petSvg(o.pe)}</span><b>${PETSHOP[o.pe][0]}</b>`:'<b class="no">Nenhum</b>'}</div>
       <div class="pc-it"><small>Varinha</small>${o.wd?`<span class="swand big">${wandSvg(o.wd)}</span><b>${wandName(o.wd)}</b>`:'<b class="no">Nenhuma</b>'}</div></div>
     ${vt.length?`<div class="pc-it wide"><small>Vitrine</small><div class="vit sm">${vt.map(vitBadge).join('')}</div></div>`:''}
-    <div class="pc-it wide"><small>Conquistas</small><b>${o.an}/${ACHS.length}</b><span class="pc-md"><i style="background:${TIER.o[2]}"></i>${o.ao} ouro <i style="background:${TIER.p[2]}"></i>${o.ap} prata <i style="background:${TIER.b[2]}"></i>${o.ab} bronze</span></div>
+    <div class="pc-it wide"><small>Conquistas</small><b>${o.an}/${ACHV().length}</b><span class="pc-md"><i style="background:${TIER.o[2]}"></i>${o.ao} ouro <i style="background:${TIER.p[2]}"></i>${o.ap} prata <i style="background:${TIER.b[2]}"></i>${o.ab} bronze</span></div>
     <div class="pc-it wide pc-fav"><small>Feitiço mais usado</small>${SPELLS[o.fs]?`<span class="spi sm">${SPIMG[o.fs]||''}</span><div><b>${SPELLS[o.fs][0]}</b><span class="pc-md">${o.fn===1?'1 vez':fmt(o.fn)+' vezes'}${o.ft?` · ${fmt(o.ft)} feitiço${o.ft===1?'':'s'} lançado${o.ft===1?'':'s'} no total`:''}</span></div>`:'<b class="no">Ainda não lançou feitiços</b>'}</div>
     <div class="pc-it wide"><small>Feitiços no grimório</small>${sp.length?`<div class="pc-sp">${sp.map(id=>`<span class="spchip t${SPELLS[id][1]}" title="${SPELLS[id][5]}">${SPELLS[id][0]}</span>`).join('')}</div>`:'<b class="no">Nenhum feitiço</b>'}</div>
     ${mu?`<div class="pc-mute"><button class="btn alt sm" type="button" data-pmute="${mu}">${MUTEP.has(mu)?'Voltar a ouvir este jogador':'Silenciar este jogador'}</button><small>${MUTEP.has(mu)?'Silenciado: as frases e os emojis dele não aparecem para você.':'Esconde as frases e os emojis dele só para você. Ele não fica sabendo.'}</small></div>`:''}
@@ -3701,13 +3714,13 @@ function showProf(o,back){if(!o){GRIM.sel=-1;GRIM.hold='';GRIM.msg=''}o=o||myCar
   $('#prof .ghead h2').textContent=me?'Seu perfil':'Perfil de '+o.nm;$('#pfclose').textContent=back?'Voltar ao ranking':'Voltar ao início';
   const PT=[['res','Resumo'],['car','Carreira'],['par','Partidas'],['col','Coleção'],['gri','Grimório']];if(!PT.some(x=>x[0]===PFV.tab))PFV.tab='res';
   const panes={car:carPane(),res:`${vitHtml()}
-  <div class="lbl">Destaques</div><div class="ptiles">${tile(fmt(t.m),'partidas jogadas')}${tile(fmt(t.p),'vitórias',`${pct}% das partidas`)}${tile(G(t.b),'maior pote')}${tile(`${o.an}/${ACHS.length}`,'conquistas',`${o.ao} ouro · ${o.ap} prata · ${o.ab} bronze`)}</div>
+  <div class="lbl">Destaques</div><div class="ptiles">${tile(fmt(t.m),'partidas jogadas')}${tile(fmt(t.p),'vitórias',`${pct}% das partidas`)}${tile(G(t.b),'maior pote')}${tile(`${o.an}/${ACHV().length}`,'conquistas',`${o.ao} ouro · ${o.ap} prata · ${o.ab} bronze`)}</div>
   <div class="lbl">Casa${c?` · ${c[0]}`:''}</div><div class="ptiles">${tile(fmt(o.sp),'pontos nesta semana',seasonName(seasonId()))}${tile(fmt(t.hp),'pontos para a casa no total')}${tile(fmt(t.mv||0),(t.mv||0)===1?'vez destaque da casa':'vezes destaque da casa','quem mais pontuou na semana')}${tile(fmt(ncup),ncup===1?'taça das casas':'taças das casas',o.cups.length?o.cups.slice(-3).map(seasonName).join(', '):'ainda nenhuma')}${tile(fmt(o.tw||0),(o.tw||0)===1?'torneio vencido':'torneios vencidos',`${fmt(o.tp||0)} jogado${(o.tp||0)===1?'':'s'}`)}</div>`,par:`
   <div class="lbl">Partidas</div><div class="ptiles">${tile(fmt(t.m),'partidas jogadas')}${tile(fmt(t.p),'vitórias',`${pct}% das partidas`)}${tile(fmt(t.fw),'vitórias por desistência')}${tile(fmt(t.bs),'maior sequência de vitórias',t.cs>1?`agora: ${t.cs} seguidas`:'')}
     ${tile(G(t.b),'maior pote')}${tile(G(t.gw),'galeões ganhos em potes')}${tile(fmt(t.fe),'vitórias com a Fênix')}${tile(fmt(t.ba),'vitórias com o Basilisco')}</div>
   <div class="pcols"><section><div class="lbl">Combinações que mais deram vitórias</div>${tops.length?`<ul class="pbars">${tops.map(([i,n])=>`<li><span>${COMBOS[i][0]}</span><i style="width:${Math.round(n/maxc*100)}%"></i><b>${n}</b></li>`).join('')}</ul>`:`<p class="empty">${me?'Vença algumas partidas para aparecer aqui.':'Ainda sem vitórias registradas.'}</p>`}</section>
     <section><div class="lbl">Partidas por mesa${fav>=0?` · favorita: ${MESAS[fav][0]}`:''}</div><ul class="pbars">${MESAS.map((m,i)=>`<li><span>${m[0]}</span><i style="width:${Math.round(t.mm[i]/maxm*100)}%"></i><b>${fmt(t.mm[i])}</b></li>`).join('')}</ul></section></div>`,col:`
-  <div class="lbl">Coleção</div><div class="ptiles">${tile(`${o.an}/${ACHS.length}`,'conquistas',`${o.ao} ouro · ${o.ap} prata · ${o.ab} bronze`)}${tile(`${o.sn}/54`,'cartas no álbum')}${tile(`${o.cb}/20`,'combinações feitas')}${tile(`${o.lb}/74`,'páginas do livro')}${tile(`${o.tn}/15`,'títulos')}</div>`,gri:`
+  <div class="lbl">Coleção</div><div class="ptiles">${tile(`${o.an}/${ACHV().length}`,'conquistas',`${o.ao} ouro · ${o.ap} prata · ${o.ab} bronze`)}${tile(`${o.sn}/54`,'cartas no álbum')}${tile(`${o.cb}/20`,'combinações feitas')}${tile(`${o.lb}/74`,'páginas do livro')}${tile(`${o.tn}/15`,'títulos')}</div>`,gri:`
   <div class="lbl">Feitiços</div><div class="ptiles">${tile(fmt(o.ft||0),'feitiços lançados')}${SPELLS[o.fs]?`<div class="ptile pfav"><span class="spi">${SPIMG[o.fs]||''}</span><b>${SPELLS[o.fs][0]}</b><span>feitiço mais usado</span><small>${o.fn===1?'1 vez':fmt(o.fn)+' vezes'}</small></div>`:tile('—','feitiço mais usado','lance um na mesa')}${tile(`${Object.keys(PROF.spc).length}/${Object.keys(SPELLS).length}`,'feitiços diferentes lançados')}${tile(`${Object.keys(PROF.spl).length}/${Object.keys(SPELLS).length}`,'feitiços aprendidos')}</div>
   ${me?`<div class="lbl">Grimório · feitiços de mesa</div>${grimHtml()}<div class="row2"><button class="btn alt sm" type="button" data-gshop="1">Aprender mais feitiços na Loja</button></div>`:''}`};
   $('#pfbody').innerHTML=`<div class="phead" ${c?`style="--hc:${c[2]};--hb:${c[3]}"`:''}>${c?`<span class="crest big ${o.fm?'fr-'+o.fm:''}">${avH(o.c,o.av)}</span>`:''}<div class="pinfo"><b>${o.nm}${PETSHOP[o.pe]?`<span class="spet big">${petSvg(o.pe)}</span>`:''}${o.wd?`<span class="swand big" title="${wandName(o.wd)}">${wandSvg(o.wd)}</span>`:''}</b>${o.ti?`<span class="ptitle ${TITLES[o.ti][1]}">${titleName(o.ti)}</span>`:''}${baseLine(o.rn,o.hv)}${carLine(o.cr,o.cd,o.cf,o.gd)}
@@ -3752,9 +3765,12 @@ async function seasonCheck(){if(!RANK.db||!ACCT.ready)return;if(S&&S.seated){set
   }catch(e){}}
 
 /* ranking entre amigos (documentos compartilhados ranking/<id>) */
-const RANK={db:null,uid:null,last:'',unsub:null,tab:'h',ban:new Set(),cfg:{}};
+const ISADM=()=>OWNER||!!(RANK.uid&&RANK.adms&&RANK.adms[RANK.uid]);
+const RANK={adms:{},db:null,uid:null,last:'',unsub:null,tab:'h',ban:new Set(),cfg:{}};
 (async()=>{try{if(!window.claude||typeof window.claude.use!=='function')return;const [u,db]=await Promise.all([window.claude.use('user'),window.claude.use('db')]);if(!u||!db)return;
   const id=await u.id();if(!id)return;RANK.db=db;RANK.uid=id;pushRank();tourSub();modSub();if(SCREEN==='start')showStart();setTimeout(seasonCheck,2500);
+  db.doc('ranking/_adm').onSnapshot(snap=>{const d=snap&&snap.exists?snap.data()||{}:{},was=ISADM();RANK.adms=d.adms&&typeof d.adms==='object'?d.adms:{};
+    if(was!==ISADM()){if(SCREEN==='start')showStart();if(SCREEN==='adm'&&!ISADM()){$('#adm').hidden=true;showStart()}}if(SCREEN==='adm'&&ADM.tab==='pl')admTab('pl')},()=>{});
   db.doc('ranking/_cfg').onSnapshot(snap=>{const c=snap&&snap.exists?snap.data()||{}:{},ck=JSON.stringify(c);if(ck===RANK.ck)return;RANK.ck=ck;RANK.cfg=c;RANK.ban=new Set(Array.isArray(c.ban)?c.ban.map(String):[]);
     if(isSusp()){if(S&&S.seated){if(NET.mode)netLeave();else leave()}setTimeout(showSusp,50)}else if(SCREEN==='susp')showStart();
     const e=nz(c.epoch);if(e>EP){EP=e;try{localStorage.setItem('fa-ep',String(e))}catch(_){}wipeSelf()}RANK.last='';pushRank();if(SCREEN==='adm'&&ADM.tab==='pl')admTab('pl')},()=>{})}catch(e){}})();
@@ -3883,8 +3899,8 @@ function showStart(note){if(isSusp())return showSusp();setTimeout(()=>{try{annCh
   <div class="strow">${dqBtn()}${potBtn()}${rrBtn()}${kmBtn()}</div>
   <div class="start">
     ${scarHtml()}
-    <div class="exitrow"><button class="btn big danger" id="st-exit" type="button">Sair<small>${window.FA_WEB?'Sair da conta':'Encerrar a sessão'}</small></button>${OWNER?'<button class="btn admic" id="st-adm" type="button" title="Painel do administrador" aria-label="Painel do administrador"><svg viewBox="-1 -1 12 12" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor"><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/></svg></button>':''}${audBtns()}</div>
-  </div><div class="row2 tg"><button class="btn alt" id="st-inst" type="button" hidden>Instalar como aplicativo</button><button class="btn alt" id="st-news" type="button">Novidades · v${APPV}</button><button class="btn alt" id="st-bug" type="button">Reportar bug</button>${trkCtl(0)}</div>`)}
+    <div class="exitrow"><button class="btn big danger" id="st-exit" type="button">Sair<small>${window.FA_WEB?'Sair da conta':'Encerrar a sessão'}</small></button>${ISADM()?'<button class="btn admic" id="st-adm" type="button" title="Painel do administrador" aria-label="Painel do administrador"><svg viewBox="-1 -1 12 12" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor"><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/></svg></button>':''}${audBtns()}</div>
+  </div><div class="row2 tg"><button class="btn alt" id="st-inst" type="button" hidden>Instalar como aplicativo</button><button class="btn alt" id="st-news" type="button">Novidades · v${APPV}</button><button class="btn alt" id="st-bug" type="button">Reportar bug</button>${trkCtl(0)}</div><p class="disc">Jogo feito por fãs, exclusivo para a comunidade do Hogwarts Habbo Legacy RPG. Sem fins lucrativos e sem ligação com a Warner Bros., J.K. Rowling, o Wizarding World ou o Habbo (Sulake).</p>`)}
 const needSetup=()=>!PROF.nm||!PROF.casa;
 function pcard(){const c=CASAS[PROF.casa],k=xpInfo();
   return`<div class="pcard" ${c?`style="--hc:${c[2]};--hb:${c[3]}"`:''}>${c?`<span class="crest ${PROF.fm?'fr-'+PROF.fm:''}">${avH(PROF.casa,PROF.av)}</span>`:''}<div class="pinfo"><b>${DN()}${PROF.pet?`<span class="spet big">${petSvg(PROF.pet)}</span>`:''}${PROF.wd?`<span class="swand big" title="${wandName(PROF.wd)}">${wandSvg(PROF.wd)}</span>`:''}</b>${PROF.te?`<span class="ptitle ${TITLES[PROF.te][1]}">${titleName(PROF.te)}</span>`:''}${PROF.rp?baseLine(PROF.nm,HBN()):''}${(()=>{const cc=carCur();return cc?carLine(cc.id,carDeg(cc.cx),carState(cc.id)!=='ok'):''})()}<small>${c?c[0]+' · ':''}${carGrad()?'Formado(a)':k.y+'º ano'}</small>
@@ -3950,8 +3966,8 @@ function galTab(tab){document.querySelectorAll('#gal [data-tab]').forEach(b=>b.s
     return`<section class="gsec"><h3>${ic(c)}${CATL[c]} <small>${L.filter(x=>PROF.seen[key(x)]).length}/${L.length} cartas</small></h3><div class="ggrid">${L.map(x=>`<button class="gcard ${PROF.seen[key(x)]?'':'unseen'}" data-card="${x.id}" type="button"><img src="${dk?`decks/${dk}/${x.id}.webp`:IMG[x.id]}" alt="" loading="lazy"><span>${dk?DECKS[dk].c[x.id]:x.name0||x.name}</span><em>${x.jk?'Coringa especial':x.val+' pontos'}</em></button>`).join('')}</div></section>`}).join('')}
   else body.innerHTML=[500,400,350,300,250,200,150,100].map(p=>{const T=FX.TIERS[p],L=COMBOS.map((c,k)=>[c,k]).filter(([c])=>c[2]===p);
     return`<section class="gsec"><h3>${T[0]} <small>+${p} pontos · efeito de vitória: ${T[1]}</small></h3><div class="glist">${L.map(([[n,cnt,b],k])=>`<button class="gcombo" data-combo="${k}" type="button"><span class="ic">${cicons(cnt)}</span><b>${n}</b><span>${compo(cnt)}</span><em>+${b}</em></button>`).join('')}</div></section>`}).join('')}
-function achHtml(){return`<p class="gsum"><b>${achN()}/${ACHS.length}</b> conquistas · prêmios: Bronze +100 G, Prata +500 G, Ouro +1.000 G</p>`+['b','p','o'].map(t=>`<section class="gsec"><h3>${TIER[t][0]} <small>+${fmt(TIER[t][1])} G cada · ${ACHS.filter(a=>a[3]===t&&PROF.ach[a[0]]).length}/${ACHS.filter(a=>a[3]===t).length}</small></h3><div class="agrid">${
-  ACHS.filter(a=>a[3]===t).map(a=>{const got=PROF.ach[a[0]],pr=a[4]&&!got?a[4]():null;
+function achHtml(){return`<p class="gsum"><b>${achN()}/${ACHV().length}</b> conquistas · prêmios: Bronze +100 G, Prata +500 G, Ouro +1.000 G</p>`+['b','p','o'].map(t=>`<section class="gsec"><h3>${TIER[t][0]} <small>+${fmt(TIER[t][1])} G cada · ${ACHV().filter(a=>a[3]===t&&PROF.ach[a[0]]).length}/${ACHV().filter(a=>a[3]===t).length}</small></h3><div class="agrid">${
+  ACHV().filter(a=>a[3]===t).map(a=>{const got=PROF.ach[a[0]],pr=a[4]&&!got?a[4]():null;
     return`<div class="acard ${got?'got':''} t-${t}"><span class="ai">${ACHIMG[a[0]]}</span><div><b>${a[1]}</b><span>${a[2]}</span>${got?`<em>Conquistada em ${new Date(got).toLocaleDateString('pt-BR')}</em>`:pr?`<span class="bar"><i style="width:${Math.min(100,pr[0]/pr[1]*100).toFixed(1)}%"></i></span><em>${fmt(Math.min(pr[0],pr[1]))}/${fmt(pr[1])}</em>`:'<em>Ainda não conquistada</em>'}</div></div>`}).join('')}</div></section>`).join('')}
 /* cartas de feitiço (imagem 3:2 que também serve no jogo físico) */
 const spCard=id=>SPELLS[id]?`spcards/${id}.webp`:'';
@@ -3977,7 +3993,7 @@ function galCombo(k){const C=COMBOS[k];if(!C)return;const [n,cnt,b]=C,T=FX.TIERS
 /* ---------- como jogar ---------- */
 function exRow(ids,txt){return`<div class="exr"><div class="exc">${ids.map(id=>`<img src="${IMG[id]}" alt="${byId[id].name0||byId[id].name}">`).join('')}</div><p>${txt}</p></div>`}
 function showRules(){SCREEN='rules';$('#ov').hidden=true;$('#rul h2').textContent='Como jogar';
-  const sec=[['r-obj','Objetivo'],['r-bar','Baralho'],['r-par','Partida'],['r-apo','Apostas'],['r-pon','Pontuação'],['r-cor','Coringas'],['r-fim','Quem vence'],['r-fei','Feitiços'],['r-kar','Karma'],['r-des','Desafios'],['r-car','Carreiras'],['r-mes','Mesas'],['r-onl','Online'],['r-ext','Extras'],['r-bot','Botões']];
+  const sec=[['r-obj','Objetivo'],['r-bar','Baralho'],['r-par','Partida'],['r-apo','Apostas'],['r-pon','Pontuação'],['r-cor','Coringas'],['r-fim','Quem vence'],['r-fei','Feitiços'],['r-kar','Karma'],['r-des','Desafios'],['r-car','Carreiras'],['r-mes','Mesas'],['r-onl','Online'],['r-sob','Sobre'],['r-ext','Extras'],['r-bot','Botões']];
   const mob=matchMedia('(max-width:700px)').matches;
   const cat=c=>{const L=CARDS.filter(x=>x.cat===c&&!x.jk).map(x=>x.val);return`${Math.min(...L)} a ${Math.max(...L)} pontos`};
   $('#rbody').innerHTML=`<nav class="rnav">${sec.map(([id,n])=>`<a href="#${id}" data-go="${id}">${n}</a>`).join('')}</nav>
@@ -4041,6 +4057,7 @@ function showRules(){SCREEN='rules';$('#ov').hidden=true;$('#rul h2').textConten
     <ul class="rl"><li>Azkaban e o Quartel da Ordem também pedem karma.</li><li>Sem galeões para a entrada, você vai para a sala de espera e volta quando quiser.</li><li>Sem galeões nenhuns, o menu oferece recomeçar com ${G(START)}.</li></ul></section>
   <section id="r-onl"><h3>Jogar online</h3><ol class="rl n">${window.FA_WEB?'<li>Mande o link do jogo para o amigo. Ele entra com o nick do Habbo.</li>':'<li>Compartilhe o jogo no claude.ai com o amigo, como Colaborador.</li>'}<li>Em Jogar online &gt; Mesa aberta, crie a mesa e toque em Convidar amigos. Quem entrar em Mesa aberta vê a sua mesa na lista.</li><li>Torneios ficam em Jogar online &gt; Torneios: crie um, espere as inscrições e comece quando quiser.</li>
     <li>Com todos na sala, comece. Lugares vazios podem ser bots.</li><li>Cada jogada tem 60 segundos; quem sai vira bot.</li></ol></section>
+  <section id="r-sob"><h3>Sobre o jogo</h3><p>Jogo feito por fãs, exclusivo para a comunidade do Hogwarts Habbo Legacy RPG. Sem fins lucrativos e sem ligação com a Warner Bros., J.K. Rowling, o Wizarding World ou o Habbo (Sulake). Criado por RamenThief, o Prof. Ramen Lestrange do RPG.</p></section>
   <section id="r-ext"><h3>Extras</h3><ul class="rl">
     <li><b>Bots:</b> três dificuldades e personalidades diferentes.</li>
     <li><b>Modo Pressão:</b> apostas sobem a cada 3 partidas e quem abre a 2ª rodada precisa aumentar.</li>
@@ -4686,7 +4703,7 @@ function banInfo(){const c=RANK.cfg||{};if(!RANK.uid||OWNER)return null;
   if(Array.isArray(c.bang)&&c.bang.includes(RANK.uid))return{u:0,r:''};
   const a=c.bant&&c.bant[RANK.uid];if(live(a))return a;
   for(const n of myNicks()){const b=c.bann&&c.bann[n];if(live(b))return b}return null}
-const isSusp=()=>!!banInfo()||!!(RANK.cfg&&RANK.cfg.maint&&!OWNER);
+const isSusp=()=>!!banInfo()||!!(RANK.cfg&&RANK.cfg.maint&&!ISADM());
 const untilTxt=u=>nz(u)===0?'sem prazo para acabar':'até '+new Date(nz(u)).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
 function showSusp(){SCREEN='susp';$('#leave').hidden=true;MUS.want(menuTrack());const b=banInfo();
   if(!b&&RANK.cfg&&RANK.cfg.maint){box(`<h2>Em manutenção</h2><p>O jogo está passando por uma atualização. Volte daqui a pouco!</p>${RANK.cfg.mt?`<p class="fine">${escA(RANK.cfg.mt)}</p>`:''}<div class="row2"><button class="btn" id="st-home" type="button">Tentar de novo</button></div>`);return}
@@ -4701,6 +4718,10 @@ async function modSend(u,t,v){if(!RANK.db||!u)return;const c=JSON.parse(JSON.str
   c[u]=(c[u]||[]).filter(x=>x.ts>mk).concat([{t,v,ts:Date.now()}]);for(const k in c){const r=ADM.rows.find(x=>x.id===k);if(r)c[k]=c[k].filter(x=>x.ts>nz(r.mk));if(!c[k].length)delete c[k]}
   try{await RANK.db.doc('ranking/_mod').set({c});MOD.c=modClean(c);if(u===RANK.uid)modApply();admMsg(`Enviado: ${modTxt({t,v})}. ${u===RANK.uid?'':'Vale quando a pessoa abrir o jogo.'}`);admMod(u)}catch(e){admMsg('Não deu certo agora. Tente de novo.',false)}}
 async function modCancel(u,ts){const c=JSON.parse(JSON.stringify(MOD.c||{}));if(!c[u])return;c[u]=c[u].filter(x=>x.ts!==ts);if(!c[u].length)delete c[u];try{await RANK.db.doc('ranking/_mod').set({c});MOD.c=modClean(c);admMod(u);admMsg('Ordem cancelada.')}catch(e){}}
+function admAdmsHtml(){const L=Object.entries(RANK.adms||{});
+  return`<div class="asec"><h3>Administradores</h3><p>Quem é ADM abre este painel: modera jogadores (galeões, itens, ranking, banir, silenciar, recados), manda avisos e usa as ferramentas de teste. Só você, o criador, dá e tira ADM, liga a manutenção, lê os bugs e zera o jogo de todos.</p>
+  ${L.length?`<ul class="admlist">${L.map(([u,x])=>`<li><b>${clean(x&&x.nm)||'Bruxo(a)'}</b><small>ADM desde ${new Date(nz(x&&x.ts)).toLocaleDateString('pt-BR')}</small><button class="btn alt sm" data-ad="admtake" data-id="${String(u).replace(/[^A-Za-z0-9_-]/g,'')}" type="button">Tirar ADM</button></li>`).join('')}</ul>`:'<p class="fine">Ninguém além de você ainda. Para dar ADM, abra um jogador na lista acima.</p>'}
+  ${window.FA_WEB?'':'<p class="fine">Aqui no Claude, só o dono do jogo consegue gravar moderação; os ADMs moderam pelo site.</p>'}</div>`}
 function admMod(u){MOD.sel=u;const el=$('#admpl');if(!el)return;const x=ADM.rows.find(r=>r.id===u);if(!x){MOD.sel='';return admPl()}
   const c=CASAS[x.c],me=u===RANK.uid,ban=RANK.ban.has(u),cf=RANK.cfg||{},susp=live((cf.bant||{})[u])?{k:'a',...cf.bant[u]}:(Array.isArray(cf.bang)&&cf.bang.includes(u))?{k:'g',u:0,r:''}:null,mut=live((cf.mut||{})[u])?cf.mut[u]:null,pend=(MOD.c[u]||[]).filter(y=>y.ts>nz(x.mk));
   const its=MODCAT[MOD.cat][1]();
@@ -4716,6 +4737,7 @@ function admMod(u){MOD.sel=u;const el=$('#admpl');if(!el)return;const x=ADM.rows
   <h4>Campanha</h4><div class="arow"><button class="btn alt" data-ad="modcp1" type="button">Concluir o Capítulo I (libera recompensas)</button><button class="btn danger" data-ad="modcp0" type="button">Zerar campanha</button></div>
   <div class="arow"><button class="btn alt" data-ad="modall" type="button">Liberar todos os cosméticos e feitiços</button><button class="btn alt" data-ad="modcd" type="button">Recarregar slots de feitiço</button></div>
   <h4>Mensagem</h4><div class="arow"><input type="text" id="modmsg" maxlength="300" placeholder="Aparece para a pessoa ao abrir o jogo" aria-label="Mensagem" autocomplete="off"><button class="btn" data-ad="modmsg" type="button">Enviar</button></div>
+  ${OWNER&&!me?`<h4>Administração</h4><div class="arow">${(RANK.adms||{})[u]?`<span class="tag">ADM</span><button class="btn alt" data-ad="admtake" data-id="${u}" type="button">Tirar ADM</button>`:`<button class="btn" data-ad="admgive" data-id="${u}" type="button">Dar ADM</button>`}</div>`:''}
   ${me?'':`<h4>Ranking</h4><div class="arow"><button class="btn ${ban?'alt':'danger'}" data-ad="${ban?'unban':'ban'}" data-id="${u}" type="button">${ban?'Voltar ao ranking':'Tirar do ranking'}</button></div>
   <h4>Silenciar</h4>${mut?`<p class="fine">Silenciado ${untilTxt(mut.u)}.</p><div class="arow"><button class="btn alt" data-ad="unmute" data-id="${u}" type="button">Retirar silêncio</button></div>`:`<div class="arow">${banSel('mudur')}<button class="btn danger" data-ad="modmute" type="button">Silenciar</button></div><p class="fine">Bloqueia o Falar e os emojis. A pessoa continua jogando.</p>`}
   <h4 class="warn">Banir do jogo</h4>${susp?`<p class="fine">Banido ${untilTxt(susp.u)}${susp.r?` · ${escA(susp.r)}`:''}.</p><div class="arow"><button class="btn alt" data-ad="unbanx" data-k="${susp.k}" data-id="${u}" type="button">Desbanir</button></div>`:`<div class="arow">${banSel('modbd')}<input type="text" id="modbr" maxlength="120" placeholder="Motivo (opcional, a pessoa vê)" aria-label="Motivo" autocomplete="off"><button class="btn danger" data-ad="modsusp" type="button">Banir</button></div>`}
@@ -4746,7 +4768,10 @@ const APPV='1.0';
 const NEWS=[{v:'1.0',d:'31/12/2026',t:'Abertura oficial',it:[
   ['Bem-vindo(a) ao Fortuna Arcana','A versão 1.0 está aberta! Escolha a sua casa, crie o seu personagem e venha apostar galeões nas mesas de Hogwarts.'],
   ['O que tem para jogar','A campanha O Baralho Partido (Capítulo I), partidas sozinho contra os bots, mesas online com os amigos, torneios, duelos com os lendários, o ranking e a Taça das Casas.'],
-  ['Todo dia','Pegue a mesada de Gringotes, cumpra os desafios do dia, da semana e de karma, e use as poções do início.'],
+  ['Feitiços','Aprenda feitiços na Loja. Com 4 aprendidos, abrem as mesas com feitiços, os feitiços sorteados, os torneios com feitiços e o Clube de Duelos.'],
+  ['Carreiras','Depois do 7º ano vêm os NIEMs. Formado(a), você escolhe uma entre 9 carreiras, de Auror a Comensal da Morte, sobe até 5 degraus e recebe salário no lugar da mesada. Cuidado com o karma: ele pode congelar ou tirar a sua carreira.'],
+  ['Seu perfil','Monte a sua vitrine com até 3 conquistas. Ela aparece no cartão que os outros veem ao tocar em você na mesa, onde também dá para silenciar quem incomodar.'],
+  ['Todo dia','Pegue a mesada de Gringotes (ou o salário), cumpra os desafios do dia, da semana e de karma, e use as poções do início.'],
   ['Achou um problema?','Toque no besouro no topo da mesa ou em Reportar bug no início. O jogo envia junto o que estava acontecendo.']]}];
 const newsSeen=()=>{try{return localStorage.getItem('fa-nv')===APPV}catch(e){return false}};
 const newsDue=()=>!!(ACCT.ready&&PROF.casa&&PROF.nm&&PROF.nv!==APPV&&!newsSeen()&&!NEWS.seen);
@@ -4904,7 +4929,7 @@ function tBracketHtml(T,B,org){const names=RND(T.seats.length);let h='<div class
   return h+'</div>'}
 function showTourView(tid,note){tourSub();TV.id=tid;SCREEN='tourv';MUS.want(menuTrack());$('#leave').hidden=true;const T=TOURS.t[tid];
   if(!T)return showTour(note||(TOURS.ready?'Esse torneio não existe mais.':''));
-  const org=T.org===RANK.uid||OWNER,E=Object.values(TOURS.e[tid]||{}).sort((a,b)=>a.ts-b.ts),me=E.find(x=>x.u===RANK.uid),B=tBracket(T),st=tStatus(T,B);
+  const org=T.org===RANK.uid||ISADM(),E=Object.values(TOURS.e[tid]||{}).sort((a,b)=>a.ts-b.ts),me=E.find(x=>x.u===RANK.uid),B=tBracket(T),st=tStatus(T,B);
   let h=`<h2>${T.nm}</h2><p>${note?note+' ':''}${({open:'Inscrições abertas.',run:'Torneio em andamento.',done:'Torneio encerrado.',cancel:'Torneio cancelado; as inscrições pagas foram devolvidas.'})[st]} Organizado por ${T.on}.</p>`;
   if(st==='done'){const c=B.champ;h+=`<div class="tchamp">${c.c&&CREST[c.c]?`<span class="crest">${CREST[c.c]}</span>`:''}<div><small>Campeão</small><b>${c.nm}${c.b?' (bot)':''}</b>${tPool(T)?`<small>Prêmio: ${G(tPrize(T,1))}${T.cfg.pz==='73'&&B.runner?` · vice, ${B.runner.nm}: ${G(tPrize(T,2))}`:''}</small>`:''}</div></div>`}
   if(st==='run'){const my=tMyMatch(T,B);if(my){const o=isMe(my.a)?my.b:my.a;h+=`<div class="tmine"><div><small>${RND(T.seats.length)[my.r]}</small><b>Seu duelo: contra ${o.nm}${o.b?' (bot)':''}</b><small>${o.b?'Contra bot: dá para jogar agora.':'Vocês dois precisam tocar em Jogar duelo.'}</small></div><button class="btn" type="button" data-tplay="${my.id}">Jogar duelo</button></div>`}

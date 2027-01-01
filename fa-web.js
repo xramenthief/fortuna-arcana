@@ -97,7 +97,9 @@
      Os campos simples do topo também vão soltos, para o ranking poder ordenar por eles. */
   const FIELD = /^[A-Za-z][A-Za-z0-9]{0,40}$/;
   /* campos que também vão soltos (para as regras de segurança lerem): banimentos e silêncios do ADM */
-  const SAFE = new Set(['bant', 'bann', 'mut', 'bang', 'ban', 'maint']);
+  const SAFE = new Set(['bant', 'bann', 'mut', 'bang', 'ban', 'maint', 'adms']);
+  /* em ranking/_cfg e ranking/_adm, estes campos valem só como estão soltos no topo (as regras de segurança protegem o topo) */
+  const TRUST = { _cfg: ['epoch', 'wipes', 'maint'], _adm: ['adms'] };
   const fsOk = (v, dep) => { if (v === null || typeof v !== 'object') return typeof v !== 'number' || isFinite(v);
     if (dep > 3) return false; if (Array.isArray(v)) return v.every(x => x === null || typeof x !== 'object');
     return Object.keys(v).every(k => k.length && !/^__.*__$/.test(k) && fsOk(v[k], dep + 1)) };
@@ -113,7 +115,9 @@
     if (typeof raw._j === 'string') { try { return JSON.parse(raw._j) } catch (e) { return undefined } }
     return raw
   }
-  const snapOf = s => { const v = s.exists ? dec(s.data()) : undefined; return { id: s.id, exists: s.exists, data: () => v, metadata: { fromCache: s.metadata.fromCache, hasPendingWrites: s.metadata.hasPendingWrites } } };
+  const trust = (id, raw, v) => { const T = TRUST[id]; if (!T || !v || typeof v !== 'object' || !raw) return v;
+    for (const k of T) { if (k in raw) v[k] = raw[k]; else delete v[k] } return v };
+  const snapOf = s => { const v = s.exists ? trust(s.id, s.data(), dec(s.data())) : undefined; return { id: s.id, exists: s.exists, data: () => v, metadata: { fromCache: s.metadata.fromCache, hasPendingWrites: s.metadata.hasPendingWrites } } };
   function docApi(path) {
     const r = fs.doc(path);
     return {

@@ -99,7 +99,7 @@
   /* campos que também vão soltos (para as regras de segurança lerem): banimentos e silêncios do ADM */
   const SAFE = new Set(['bant', 'bann', 'mut', 'bang', 'ban', 'maint', 'adms']);
   /* em ranking/_cfg e ranking/_adm, estes campos valem só como estão soltos no topo (as regras de segurança protegem o topo) */
-  const TRUST = { _cfg: ['epoch', 'wipes', 'maint'], _adm: ['adms'] };
+  const TRUST = { _cfg: ['epoch', 'wipes', 'maint'], _adm: ['adms', 'own'] };
   const fsOk = (v, dep) => { if (v === null || typeof v !== 'object') return typeof v !== 'number' || isFinite(v);
     if (dep > 3) return false; if (Array.isArray(v)) return v.every(x => x === null || typeof x !== 'object');
     return Object.keys(v).every(k => k.length && !/^__.*__$/.test(k) && fsOk(v[k], dep + 1)) };

@@ -32,8 +32,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.1;text-wrap:bal
 <meta name="theme-color" content="#1d0f36">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Fortuna Arcana"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Fortuna Arcana"><meta property="og:description" content="Jogo de cartas e apostas em Hogwarts: monte a melhor mão, use feitiços e leve o pote. Exclusivo da comunidade Hogwarts Habbo Legacy RPG.">
-<meta property="og:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701011502"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Fortuna Arcana: cartas da Fênix, do Dragão e do Basilisco sobre um corredor de Hogwarts">
-<meta property="og:url" content="https://xramenthief.github.io/fortuna-arcana/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701011502">
+<meta property="og:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701011622"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Fortuna Arcana: cartas da Fênix, do Dragão e do Basilisco sobre um corredor de Hogwarts">
+<meta property="og:url" content="https://xramenthief.github.io/fortuna-arcana/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701011622">
 <style>
 #fa-login{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at 50% 20%,#3a1d6e 0%,#1a0c2e 55%,#0b0616 100%);font-family:'Alegreya Sans',system-ui,sans-serif;color:#f0e6ff}
 #fa-login[hidden]{display:none}
@@ -61,8 +61,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.1;text-wrap:bal
 <script src="fb/firebase-auth-compat.js"></script>
 <script src="fb/firebase-firestore-compat.js"></script>
 <script src="fb/firebase-database-compat.js"></script>
-<script src="fa-config.js?v=202701011502"></script>
-<script src="fa-web.js?v=202701011502"></script>
+<script src="fa-config.js?v=202701011622"></script>
+<script src="fa-web.js?v=202701011622"></script>
 </head>
 <body>
 <div id="fa-login" role="dialog" aria-modal="true" aria-labelledby="fa-lt" hidden><div class="fl-box">
@@ -2073,7 +2073,7 @@ function mStep(list,CAT,c,talk,ddDone){let ch=false,done=0;
     if(talk){if(D.talk&&(D.id!=='msg'||talk!=='e'))np=x.p+1}else if(ddDone){if(D.dd)np=x.p+ddDone}else if(c){if(D.u){[].concat(D.u(c)||[]).forEach(k=>{if(k&&!(x.s||(x.s=[])).includes(k))x.s.push(k)});np=(x.s||[]).length}else if(D.max)np=Math.max(x.p,D.f(c)||0);else if(D.f)np=x.p+(D.f(c)||0)}
     if(np===x.p)return;x.p=Math.min(D.n,np);ch=true;if(x.p>=D.n){x.ok=true;done++;D.done=1}});return{ch,done}}
 function mTalk(k){dailyHit(null,k);if(k==='f'&&!kOff())kmHit(null,true)}
-function dailyHit(c,talk,ddDone){const dd=dailyRoll(),dw=weeklyRoll();let ch=false;
+function dailyHit(c,talk,ddDone){if(campOn())return;const dd=dailyRoll(),dw=weeklyRoll();let ch=false;
   if(!ddDone){const r=mStep(dd.l,DAILY,c,talk);ch=r.ch;dd.l.forEach(x=>{const D=DAILY.find(y=>y.id===x.id);if(x.ok&&D&&D.done){D.done=0;PROF.ddn=nz(PROF.ddn)+1;payG(D.g,`Desafio diário “${D.t}”`);gainXP(D.x,'desafio diário');mToast(D.t,`+${fmt(D.g)} G · +${D.x} XP`,'p','d')}});
     if(!dd.all&&dd.l.every(x=>x.ok)){dd.all=true;payG(DDBONUS,`Os ${DDN} desafios do dia`);mToast('Todos os desafios de hoje',`+${fmt(DDBONUS)} G de bônus`,'o','d')}
     if(r.done)dailyHit(null,false,r.done)}
@@ -2086,16 +2086,20 @@ function dailyHtml(){const dd=dailyRoll(),dw=weeklyRoll();
   return`<div class="daily"><div class="dh"><b>Desafios de hoje</b><small>${dd.l.filter(x=>x.ok).length}/${DDN} · completar todos dá +${fmt(DDBONUS)} G</small></div>${dd.l.map(x=>mRow(x,DAILY.find(y=>y.id===x.id))).join('')}
   <div class="dh wk"><b>Desafios da semana</b><small>${dw.l.filter(x=>x.ok).length}/2 · ${weekLeft()} · os 2 dão +${fmt(WKBONUS)} G</small></div>${dw.l.map(x=>mRow(x,WEEKLY.find(y=>y.id===x.id))).join('')}
   <p class="fine dfine"><i class="dsp">✦</i> desafio de feitiço: vale em mesas com feitiços ligados.</p></div>`}
-function unlock(id){if(PROF.ach[id])return;const a=ACHS.find(x=>x[0]===id);if(!a)return;PROF.ach[id]=Date.now();const r=TIER[a[3]][1];
+/* a campanha é à parte: nas partidas dela só valem as conquistas da própria campanha (cp_), sem desafios, karma nem estatísticas */
+const campOn=()=>!!(S&&S.camp&&S.seated&&SCREEN==='game');
+function unlock(id){if(PROF.ach[id])return;if(campOn()&&!/^cp_/.test(id))return;const a=ACHS.find(x=>x[0]===id);if(!a)return;PROF.ach[id]=Date.now();const r=TIER[a[3]][1];
   if(!TOUR&&S&&S.seated&&!NET.spect&&S.seats&&S.seats[0]){if(NET.mode==='client'){if(NET.t)NET.t.emit('act',{t:'bonus',v:r}).catch(()=>{})}else{S.seats[0].bal+=r;log(`Conquista “${a[1]}”: +${G(r)}.`,'h')}}
   else WALLET+=r;
   gainXP(XPACH[a[3]],`conquista “${a[1]}”`);saveW();achQ.push(a);achToast()}
-function achHand(me){if(!S||!S.seated||NET.spect||!me||me.hand.length!==3||!me.hand.every(Boolean))return;let ch=false;
+function achHand(me){if(!S||!S.seated||NET.spect||campOn()||!me||me.hand.length!==3||!me.hand.every(Boolean))return;let ch=false;
   me.hand.forEach(c=>{if(!PROF.seen[c.id]){PROF.seen[c.id]=1;ch=true}const dk=deckOn();if(dk&&!PROF.seen[dk+'_'+c.id]){PROF.seen[dk+'_'+c.id]=1;ch=true}});const ci=comboOf(me.hand);if(!PROF.combos[ci]){PROF.combos[ci]=1;ch=true}
   if(me.hand.some(c=>c.jk==='fenix')&&me.hand.some(c=>c.jk==='basilisco'))unlock('coringas');
   if(ch){saveW();if(seenN()>=27)unlock('meio');if(seenN()>=54)unlock('album');if(Object.keys(PROF.combos).length>=20)unlock('mestre');cosmAch()}}
 function achStart(){if(TOUR)return;ACHF.raised=false;ACHF.max=false;ACHF.rare=false;ACHF.cast=0;ACHF.ct=0;ACHF.rr=0;ACHF.cids=[];ACHF.blk=0;ACHF.lc=0;ACHF.dc=0;ACHF.no=S.no;if(S.seated&&!NET.spect&&lvlOf(S.no)===LV.length-1)unlock('nivel')}
 function achEnd(){if(!S||!S.seated||NET.spect)return;PROF.spn=nz(PROF.spn)+(S.duel?2:1);if(TOUR)return;const me=S.seats[0];if(!me||me.out)return;
+  if(S.camp){/* campanha: só XP, nada de estatísticas, Taça, desafios, karma ou conquistas de fora */const rv=S.reveal,won=!!(rv&&rv.winners.includes(0)),ok=me.hand.length===3&&me.hand.every(Boolean),ev=ok?evalHand(me.hand):null;
+    let xp=5,why='partida da campanha';if(won){xp+=20+(ev&&!rv.fold?ev.bonus/10:0);why=rv.fold?'vitória por desistência na campanha':`vitória na campanha${ev?' com '+ev.combo:''}`}gainXP(xp,why);saveW();return}
   PROF.st.m++;if(NET.mode==='host')PROF.st.h++;PROF.st.mm[CFG.mesa|0]=(PROF.st.mm[CFG.mesa|0]||0)+1;
   achCount();if(PROF.st.h>=5)unlock('anfitriao');
   const rv=S.reveal,won=!!(rv&&rv.winners.includes(0)),ok=me.hand.length===3&&me.hand.every(Boolean),ev=ok?evalHand(me.hand):null;
@@ -2168,7 +2172,7 @@ const kmPts=D=>D.h?3:2,kmSide=(km,s)=>km.l.filter(x=>{const D=KMISS.find(y=>y.id
 function kmRoll(){const d=dayId();if(!PROF.km||PROF.km.d!==d||PROF.km.l.length!==6){let h=0;for(const ch of String(d))h=(h*31+ch.charCodeAt(0))>>>0;
   const pick=(s,hard,n,seed)=>{const L=KMISS.filter(x=>x.s===s&&!!x.h===hard).map(x=>x.id),o=[];let r=h+seed;while(o.length<n){r=(r*1103515245+12345)>>>0;const k=L[(r>>>16)%L.length];if(!o.includes(k))o.push(k)}return o};
   PROF.km={d,l:pick('b',false,2,7).concat(pick('b',true,1,29),pick('d',false,2,13),pick('d',true,1,41)).map(id=>({id,p:0,ok:false}))}}return PROF.km}
-function kmHit(c,talk){const km=kmRoll();let ch=false;km.l.forEach(x=>{if(x.ok)return;const D=KMISS.find(y=>y.id===x.id);if(!D||kmLock(km)===D.s)return;if(!!talk!==!!D.talk)return;const v=talk?1:D.f(c)||0;if(!v)return;x.p=Math.min(D.n,x.p+v);ch=true;
+function kmHit(c,talk){if(campOn())return;const km=kmRoll();let ch=false;km.l.forEach(x=>{if(x.ok)return;const D=KMISS.find(y=>y.id===x.id);if(!D||kmLock(km)===D.s)return;if(!!talk!==!!D.talk)return;const v=talk?1:D.f(c)||0;if(!v)return;x.p=Math.min(D.n,x.p+v);ch=true;
   if(x.p>=D.n){x.ok=true;const n=kmPts(D);kAdd(D.s==='b'?n:-n,'missão');mToast(D.t,`+${n} de karma ${D.s==='b'?'da Luz':'das Trevas'}`,D.s==='b'?'o':'p','k');
     if(kmLock(km)===(D.s==='b'?'d':'b'))setTimeout(()=>mToast(D.s==='b'?'Caminho da Luz completo hoje':'Caminho das Trevas completo hoje',`As missões ${D.s==='b'?'das Trevas':'da Luz'} ficam trancadas até amanhã`,D.s==='b'?'o':'p','k'),600)}});if(ch)saveW()}
 function kmHtml(){const km=kmRoll(),lk=kmLock(km),sec=s=>{const L=kmSide(km,s),done=L.filter(x=>x.ok).length,locked=lk===s;
@@ -4073,7 +4077,7 @@ function showRules(){SCREEN='rules';$('#ov').hidden=true;$('#rul h2').textConten
     <li><b>Bots:</b> três dificuldades e personalidades diferentes.</li>
     <li><b>Modo Pressão:</b> apostas sobem a cada 3 partidas e quem abre a 2ª rodada precisa aumentar.</li>
     <li><b>Casas e Taça:</b> cada vitória soma pontos para a sua casa; a Taça fecha toda semana.</li>
-    <li><b>Campanha:</b> O Baralho Partido, uma história em capítulos com duelos de fichas. O Capítulo I se passa em Hogwarts.</li>
+    <li><b>Campanha:</b> O Baralho Partido, uma história em capítulos com duelos de fichas. O Capítulo I se passa em Hogwarts. Ela é à parte: as partidas dela só dão XP e as conquistas da própria campanha, sem desafios, missões, karma, Taça ou estatísticas.</li>
     <li><b>XP e anos:</b> partidas e conquistas dão XP e fazem você subir do 1º ao 7º ano.</li>
     <li><b>Torneios:</b> chave de duelos 1 contra 1 com fichas próprias.</li>
     <li><b>Lendários:</b> duelo 1 contra 1 com convite da Loja e fichas próprias (seus galeões não entram). Vencer paga o dobro do convite.</li>
@@ -4564,7 +4568,7 @@ function die(n,key,sm){n=Math.max(1,Math.min(6,Math.ceil(n)||1));const now=Date.
 function spBar(){if(!spOn()||!S.seated||NET.spect)return'';
   return`<div class="spbar"><span class="spl">Feitiços</span>${[0,1,2,3].map(i=>{const id=PROF.gb[i],[st,lb]=spSlotState(i);if(st==='empty')return`<span class="spb empty">Slot ${i+1} vazio</span>`;const D=SPELLS[id];
     const cd=st==='cd'&&!TOUR;return`<button type="button" class="spb t${D[1]} ${st}" data-sp="${i}" ${st==='ok'?'':'disabled'} title="${D[5]}"><b>${spKic(id)}${D[0]}</b><small>${cd?die(spLeft(i),'sl'+i+id):lb}</small></button>`}).join('')}${PROF.gb.some(Boolean)?'':'<span class="spl fine">Monte seu grimório no perfil.</span>'}</div>`}
-function spMark(i){const id=PROF.gb[i];if(SPK[id]&&!TOUR){if(SPK[id]==='b')ACHF.lc=(ACHF.lc||0)+1;else ACHF.dc=(ACHF.dc||0)+1;kAdd(SPK[id]==='b'?1:-1,SPELLS[id][0])}PROF.spc[id]=nz(PROF.spc[id])+1;if(spTier(id)===3)ACHF.rare=true;ACHF.cast=(ACHF.cast||0)+1;ACHF.ct=Math.max(ACHF.ct||0,spTier(id));if(spTier(id)===3)ACHF.rr=(ACHF.rr||0)+1;(ACHF.cids=ACHF.cids||[]).push(id);spAch();if(TOUR){TOUR.spu.add(i);saveW()}else{const t=nz(PROF.spn)+(SPDUR[id]||1)+(SPCD[id]||4);PROF.gcd[i]=t;PROF.scd[id]=t;if(spTier(id)===3)PROF.rcd=t;saveW()}}
+function spMark(i){const id=PROF.gb[i];if(SPK[id]&&!TOUR){if(SPK[id]==='b')ACHF.lc=(ACHF.lc||0)+1;else ACHF.dc=(ACHF.dc||0)+1;kAdd(SPK[id]==='b'?1:-1,SPELLS[id][0])}if(!campOn())PROF.spc[id]=nz(PROF.spc[id])+1;if(spTier(id)===3)ACHF.rare=true;ACHF.cast=(ACHF.cast||0)+1;ACHF.ct=Math.max(ACHF.ct||0,spTier(id));if(spTier(id)===3)ACHF.rr=(ACHF.rr||0)+1;(ACHF.cids=ACHF.cids||[]).push(id);spAch();if(TOUR){TOUR.spu.add(i);saveW()}else{const t=nz(PROF.spn)+(SPDUR[id]||1)+(SPCD[id]||4);PROF.gcd[i]=t;PROF.scd[id]=t;if(spTier(id)===3)PROF.rcd=t;saveW()}}
 function spGo(i,tg,x){const id=PROF.gb[i];if(!id)return;
   if(id==='rennervate'){const j=spRenTarget(i);if(j<0)return;if(TOUR)TOUR.spu.delete(j);else{PROF.gcd[j]=0;PROF.scd[PROF.gb[j]]=0}spShow(`Rennervate: o slot ${j+1} (${SPELLS[PROF.gb[j]][0]}) está pronto de novo. Você pode usá-lo a partir da próxima partida.`,[])}
   spMark(i);

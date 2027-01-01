@@ -32,8 +32,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.1;text-wrap:bal
 <meta name="theme-color" content="#1d0f36">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Fortuna Arcana"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Fortuna Arcana"><meta property="og:description" content="Jogo de cartas e apostas em Hogwarts: monte a melhor mão, use feitiços e leve o pote. Exclusivo da comunidade Hogwarts Habbo Legacy RPG.">
-<meta property="og:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701011434"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Fortuna Arcana: cartas da Fênix, do Dragão e do Basilisco sobre um corredor de Hogwarts">
-<meta property="og:url" content="https://xramenthief.github.io/fortuna-arcana/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701011434">
+<meta property="og:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701011450"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Fortuna Arcana: cartas da Fênix, do Dragão e do Basilisco sobre um corredor de Hogwarts">
+<meta property="og:url" content="https://xramenthief.github.io/fortuna-arcana/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701011450">
 <style>
 #fa-login{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at 50% 20%,#3a1d6e 0%,#1a0c2e 55%,#0b0616 100%);font-family:'Alegreya Sans',system-ui,sans-serif;color:#f0e6ff}
 #fa-login[hidden]{display:none}
@@ -61,8 +61,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.1;text-wrap:bal
 <script src="fb/firebase-auth-compat.js"></script>
 <script src="fb/firebase-firestore-compat.js"></script>
 <script src="fb/firebase-database-compat.js"></script>
-<script src="fa-config.js?v=202701011434"></script>
-<script src="fa-web.js?v=202701011434"></script>
+<script src="fa-config.js?v=202701011450"></script>
+<script src="fa-web.js?v=202701011450"></script>
 </head>
 <body>
 <div id="fa-login" role="dialog" aria-modal="true" aria-labelledby="fa-lt" hidden><div class="fl-box">
@@ -3784,7 +3784,7 @@ const RTABS=[['h','Taça das Casas'],['w','Galeões'],['p','Potes vencidos'],['b
 function showRank(){SCREEN='rank';$('#ov').hidden=true;$('#rnk').hidden=false;rankTab(RANK.tab);$('#rkclose').focus()}
 function rankTab(t){RANK.tab=t;document.querySelectorAll('#rnk [data-rt]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.rt===t)));if(RANK.unsub){RANK.unsub();RANK.unsub=null}
   const body=$('#rkbody');const head=`<p class="fine">Você aparece como <b>${NICK}</b>${CASAS[PROF.casa]?` · ${CASAS[PROF.casa][0]}`:''}.</p>
-    <label class="rhide"><input type="checkbox" id="rhide" ${PROF.hide?'checked':''}> Não aparecer no ranking</label>`;
+    ${RANK.uid&&RANK.ban.has(RANK.uid)?'<p class="rhide">Um ADM tirou você do ranking. Você continua jogando normalmente, mas só volta a aparecer aqui quando um ADM te colocar de novo.</p>':`<label class="rhide"><input type="checkbox" id="rhide" ${PROF.hide?'checked':''}> Não aparecer no ranking</label>`}`;
   if(!RANK.db||!ACCT.ready){body.innerHTML=head+'<p class="empty">O ranking precisa da sua conta conectada. Abra o jogo pelo claude.ai.</p>';return}
   pushRank();body.innerHTML=head+'<p class="empty">Carregando o ranking…</p>';const to=setTimeout(()=>{const p=body.querySelector('.empty');if(p)p.textContent='O ranking ainda não respondeu. Aguarde um pouco.'},10000);
   if(t==='h'){RANK.unsub=RANK.db.collection('ranking').limit(500).onSnapshot(snap=>{clearTimeout(to);const cur=seasonId(),docs=snap.docs.map(d=>({id:d.id,...d.data()}));

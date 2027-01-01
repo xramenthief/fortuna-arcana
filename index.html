@@ -32,8 +32,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.1;text-wrap:bal
 <meta name="theme-color" content="#1d0f36">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Fortuna Arcana"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Fortuna Arcana"><meta property="og:description" content="Jogo de cartas e apostas em Hogwarts: monte a melhor mão, use feitiços e leve o pote. Exclusivo da comunidade Hogwarts Habbo Legacy RPG.">
-<meta property="og:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701011450"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Fortuna Arcana: cartas da Fênix, do Dragão e do Basilisco sobre um corredor de Hogwarts">
-<meta property="og:url" content="https://xramenthief.github.io/fortuna-arcana/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701011450">
+<meta property="og:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701011454"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Fortuna Arcana: cartas da Fênix, do Dragão e do Basilisco sobre um corredor de Hogwarts">
+<meta property="og:url" content="https://xramenthief.github.io/fortuna-arcana/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701011454">
 <style>
 #fa-login{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at 50% 20%,#3a1d6e 0%,#1a0c2e 55%,#0b0616 100%);font-family:'Alegreya Sans',system-ui,sans-serif;color:#f0e6ff}
 #fa-login[hidden]{display:none}
@@ -61,8 +61,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.1;text-wrap:bal
 <script src="fb/firebase-auth-compat.js"></script>
 <script src="fb/firebase-firestore-compat.js"></script>
 <script src="fb/firebase-database-compat.js"></script>
-<script src="fa-config.js?v=202701011450"></script>
-<script src="fa-web.js?v=202701011450"></script>
+<script src="fa-config.js?v=202701011454"></script>
+<script src="fa-web.js?v=202701011454"></script>
 </head>
 <body>
 <div id="fa-login" role="dialog" aria-modal="true" aria-labelledby="fa-lt" hidden><div class="fl-box">
@@ -3654,6 +3654,7 @@ async function admAct(b){const a=b.dataset.ad,v=nz(($('#admv')||{}).value);SFX.p
     case'anndel':await admCfg({ann:null});await admLog('Aviso apagado');admPl();return admMsg('Aviso apagado.');
     case'maint':{if(!OWNER)return admMsg('Só o criador do jogo liga a manutenção.',false);const on=!RANK.cfg.maint,mt=clean(($('#maintt')||{}).value||'').slice(0,160);await admCfg({maint:on,mt});await admLog(on?'Manutenção ligada':'Manutenção desligada');admPl();return admMsg(on?'Manutenção ligada: só você entra no jogo agora.':'Manutenção desligada: todo mundo pode jogar.')}
     case'rkme':PROF.hide=PROF.hide?0:1;saveW();RANK.last='';await pushRank();admTab('pr');return admMsg(PROF.hide?'Você saiu dos rankings e da Taça das Casas.':'Você voltou aos rankings.');
+    case'admrk':{if(!OWNER)return;const u=b.dataset.id,m={...(RANK.adms||{})};if(!m[u])return;m[u]={...m[u],rk:m[u].rk?0:1};await RANK.db.doc('ranking/_adm').set({adms:m});RANK.adms=m;await admLog(`${m[u].nm} ${m[u].rk?'pode aparecer no ranking':'saiu do ranking (ADM)'}`);admTab('pl');return admMsg(m[u].rk?'Pronto: esse ADM aparece no ranking.':'Pronto: esse ADM saiu do ranking.')}
     case'admgive':case'admtake':{if(!OWNER)return;const u=b.dataset.id;if(!u||u===RANK.uid)return;const m={...(RANK.adms||{})};
       if(a==='admgive'){const x=(ADM.rows||[]).find(r=>r.id===u);m[u]={nm:clean((x&&x.nm)||'')||'Bruxo(a)',ts:Date.now()}}else delete m[u];
       await RANK.db.doc('ranking/_adm').set({adms:m});RANK.adms=m;await admLog(a==='admgive'?`${m[u].nm} virou ADM`:`${rowNm(u)} deixou de ser ADM`);MOD.sel?admMod(MOD.sel):admPl();admTab('pl');return admMsg(a==='admgive'?'Pronto: agora essa pessoa é ADM.':'Pronto: essa pessoa não é mais ADM.')}
@@ -3744,14 +3745,14 @@ const seasonName=id=>{const a=new Date(id+'T00:00:00Z'),b=new Date(a);b.setUTCDa
 function prevSeason(){const u=new Date(seasonId()+'T00:00:00Z');u.setUTCDate(u.getUTCDate()-7);return isoDay(u)}
 function daysLeft(){return 7-((spDate().getUTCDay()+6)%7)}
 function seasonRoll(){const cur=seasonId();if(PROF.sp.s!==cur){if(PROF.sp.s&&PROF.sp.p)PROF.pp={s:PROF.sp.s,p:PROF.sp.p,n:nz(PROF.sp.n)};PROF.sp={s:cur,p:0,n:0}}}
-function seasonTotals(docs,id){const tot={g:[0,0],l:[0,0],c:[0,0],s:[0,0]};docs.filter(x=>x&&epOk(x)&&!RANK.ban.has(x.id)&&tot[x.c]).forEach(x=>{const v=x.ss===id?nz(x.sp):x.ps===id?nz(x.pp):0;if(v>0){tot[x.c][0]+=v;tot[x.c][1]++}});return tot}
+function seasonTotals(docs,id){const tot={g:[0,0],l:[0,0],c:[0,0],s:[0,0]};docs.filter(x=>x&&epOk(x)&&!RANK.ban.has(x.id)&&!admOff(x.id)&&tot[x.c]).forEach(x=>{const v=x.ss===id?nz(x.sp):x.ps===id?nz(x.pp):0;if(v>0){tot[x.c][0]+=v;tot[x.c][1]++}});return tot}
 const seasonWinner=tot=>{const L=Object.entries(tot).sort((a,b)=>b[1][0]-a[1][0]);return L[0][1][0]>0&&L[0][1][0]>L[1][1][0]?L[0][0]:''};
 function seasonHist(docs){const a=docs.find(x=>x.id==='_seasons'),h=a&&a.h&&typeof a.h==='object'?Object.entries(a.h).filter(([k,v])=>SEAS.test(k)&&v&&CASAS[v.w]).map(([k,v])=>({s:k,w:v.w,p:nz(v.p)})):[];
   const prev=prevSeason();if(!h.some(x=>x.s===prev)){const w=seasonWinner(seasonTotals(docs,prev));if(w)h.push({s:prev,w,p:seasonTotals(docs,prev)[w][0]})}return h.sort((a,b)=>b.s.localeCompare(a.s))}
 /* ao abrir o jogo numa temporada nova: anuncia a campeã, dá a taça a quem ajudou e (só o dono) guarda o resultado */
 /* pontos de cada aluno numa semana e o destaque (quem mais pontuou) de cada casa */
 const ptsIn=(x,id)=>x.ss===id?nz(x.sp):x.ps===id?nz(x.pp):0;
-function seasonTops(docs,id){const t={};docs.filter(x=>x&&epOk(x)&&!RANK.ban.has(x.id)&&CASAS[x.c]).forEach(x=>{const v=ptsIn(x,id);if(v>0&&(!t[x.c]||v>t[x.c].p))t[x.c]={p:v,ids:[x.id],nm:[clean(x.nm)||'Bruxo(a)']};else if(v>0&&t[x.c]&&v===t[x.c].p){t[x.c].ids.push(x.id);t[x.c].nm.push(clean(x.nm)||'Bruxo(a)')}});return t}
+function seasonTops(docs,id){const t={};docs.filter(x=>x&&epOk(x)&&!RANK.ban.has(x.id)&&!admOff(x.id)&&CASAS[x.c]).forEach(x=>{const v=ptsIn(x,id);if(v>0&&(!t[x.c]||v>t[x.c].p))t[x.c]={p:v,ids:[x.id],nm:[clean(x.nm)||'Bruxo(a)']};else if(v>0&&t[x.c]&&v===t[x.c].p){t[x.c].ids.push(x.id);t[x.c].nm.push(clean(x.nm)||'Bruxo(a)')}});return t}
 const SEASON_WIN=500,SEASON_MVP=1000,SEASON_MINW=5;
 async function seasonCheck(){if(!RANK.db||!ACCT.ready)return;if(S&&S.seated){setTimeout(seasonCheck,30000);return}const prev=prevSeason();if(PROF.sa===prev&&PROF.sc===prev&&!OWNER)return;
   try{const snap=await new Promise((ok,no)=>{const u=RANK.db.collection('ranking').limit(500).onSnapshot(x=>{u&&u();ok(x)},no)});const docs=snap.docs.map(d=>({id:d.id,...d.data()}));
@@ -3766,6 +3767,8 @@ async function seasonCheck(){if(!RANK.db||!ACCT.ready)return;if(S&&S.seated){set
 
 /* ranking entre amigos (documentos compartilhados ranking/<id>) */
 const ISADM=()=>OWNER||!!(RANK.uid&&RANK.adms&&RANK.adms[RANK.uid]);
+/* ADMs dados pelo criador ficam fora do ranking e da Taça das Casas, a não ser que o criador libere (rk) */
+const admOff=id=>{const a=RANK.adms&&RANK.adms[id];return!!a&&!a.rk};
 const RANK={adms:{},db:null,uid:null,last:'',unsub:null,tab:'h',ban:new Set(),cfg:{}};
 (async()=>{try{if(!window.claude||typeof window.claude.use!=='function')return;const [u,db]=await Promise.all([window.claude.use('user'),window.claude.use('db')]);if(!u||!db)return;
   const id=await u.id();if(!id)return;RANK.db=db;RANK.uid=id;pushRank();tourSub();modSub();if(SCREEN==='start')showStart();setTimeout(seasonCheck,2500);
@@ -3784,7 +3787,7 @@ const RTABS=[['h','Taça das Casas'],['w','Galeões'],['p','Potes vencidos'],['b
 function showRank(){SCREEN='rank';$('#ov').hidden=true;$('#rnk').hidden=false;rankTab(RANK.tab);$('#rkclose').focus()}
 function rankTab(t){RANK.tab=t;document.querySelectorAll('#rnk [data-rt]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.rt===t)));if(RANK.unsub){RANK.unsub();RANK.unsub=null}
   const body=$('#rkbody');const head=`<p class="fine">Você aparece como <b>${NICK}</b>${CASAS[PROF.casa]?` · ${CASAS[PROF.casa][0]}`:''}.</p>
-    ${RANK.uid&&RANK.ban.has(RANK.uid)?'<p class="rhide">Um ADM tirou você do ranking. Você continua jogando normalmente, mas só volta a aparecer aqui quando um ADM te colocar de novo.</p>':`<label class="rhide"><input type="checkbox" id="rhide" ${PROF.hide?'checked':''}> Não aparecer no ranking</label>`}`;
+    ${RANK.uid&&admOff(RANK.uid)?'<p class="rhide">Como ADM, você não aparece no ranking nem soma na Taça das Casas. Você volta quando deixar de ser ADM ou quando o criador do jogo liberar.</p>':RANK.uid&&RANK.ban.has(RANK.uid)?'<p class="rhide">Um ADM tirou você do ranking. Você continua jogando normalmente, mas só volta a aparecer aqui quando um ADM te colocar de novo.</p>':`<label class="rhide"><input type="checkbox" id="rhide" ${PROF.hide?'checked':''}> Não aparecer no ranking</label>`}`;
   if(!RANK.db||!ACCT.ready){body.innerHTML=head+'<p class="empty">O ranking precisa da sua conta conectada. Abra o jogo pelo claude.ai.</p>';return}
   pushRank();body.innerHTML=head+'<p class="empty">Carregando o ranking…</p>';const to=setTimeout(()=>{const p=body.querySelector('.empty');if(p)p.textContent='O ranking ainda não respondeu. Aguarde um pouco.'},10000);
   if(t==='h'){RANK.unsub=RANK.db.collection('ranking').limit(500).onSnapshot(snap=>{clearTimeout(to);const cur=seasonId(),docs=snap.docs.map(d=>({id:d.id,...d.data()}));
@@ -3794,7 +3797,7 @@ function rankTab(t){RANK.tab=t;document.querySelectorAll('#rnk [data-rt]').forEa
       <p class="fine">Vitória vale 1 ponto para a casa (2 se todos desistirem). A semana vai de segunda a domingo. A casa campeã ganha taça no perfil (+500 G para quem venceu 5 ou mais), e o destaque de cada casa ganha +1.000 G.${PROF.casa?` Suas vitórias nesta semana: ${PROF.sp.s===cur?nz(PROF.sp.n):0}.`:''}</p>
       ${hist.length?`<div class="lbl">Campeãs anteriores</div><ul class="rlist hist">${hist.slice(0,6).map(h=>`<li style="--hc:${CASAS[h.w][2]};--hb:${CASAS[h.w][3]}"><span class="rn"><span class="rc">${CREST[h.w]}</span>${CASAS[h.w][0]}<small class="rsub">${seasonName(h.s)}</small></span><span class="rv">${fmt(h.p)} pts</span></li>`).join('')}</ul>`:''}`},()=>{clearTimeout(to);body.innerHTML=head+'<p class="empty">Não foi possível carregar a Taça agora.</p>'});return}
   RANK.unsub=RANK.db.collection('ranking').orderBy(t,'desc').limit(50).onSnapshot(snap=>{clearTimeout(to);
-    const rows=snap.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x&&typeof x==='object'&&epOk(x)&&!RANK.ban.has(x.id));
+    const rows=snap.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x&&typeof x==='object'&&epOk(x)&&!RANK.ban.has(x.id)&&!admOff(x.id));
     const md=(n,c,l)=>`<span class="md" title="${l}"><i style="background:${c}"></i>${fmt(nz(n))}</span>`;
     const val=x=>t==='w'||t==='b'?G(nz(x[t])):t==='a'?md(x.ao,TIER.o[2],'Ouro')+md(x.ap,TIER.p[2],'Prata')+md(x.ab,TIER.b[2],'Bronze'):t==='tw'?`${fmt(nz(x.tw))} ${nz(x.tw)===1?'título':'títulos'}`:t==='dw'?`${fmt(nz(x.dw))} ${nz(x.dw)===1?'vitória':'vitórias'}`:fmt(nz(x[t]));
     RANK.rows=Object.fromEntries(rows.map(x=>[x.id,x]));body.innerHTML=head+(rows.length?`<ol class="rlist click">${rows.map((x,i)=>`<li class="${x.id===RANK.uid?'me':''}" data-pid="${x.id}" tabindex="0" role="button" aria-label="Ver perfil de ${clean(x.nm)||'Bruxo(a)'}"><span class="pos">${i+1}</span><span class="rn">${CREST[x.c]?`<span class="rc ${FRAMES[x.fm]?'fr-'+x.fm:''}">${CREST[x.c]}</span>`:''}${clean(x.nm)||'Bruxo(a)'}${wandParse(x.wd)?`<span class="swand" title="${wandName(x.wd)}">${wandSvg(x.wd)}</span>`:''}${x.id===RANK.uid?' (você)':''}${TITLES[x.ti]?`<small class="rti ${TITLES[x.ti][1]}">${TITLES[x.ti][0]}</small>`:''}</span><span class="rv">${val(x)}</span></li>`).join('')}</ol>`:'<p class="empty">Ninguém no ranking ainda. Jogue uma partida para entrar.</p>')+
@@ -4719,8 +4722,8 @@ async function modSend(u,t,v){if(!RANK.db||!u)return;const c=JSON.parse(JSON.str
   try{await RANK.db.doc('ranking/_mod').set({c});MOD.c=modClean(c);if(u===RANK.uid)modApply();admMsg(`Enviado: ${modTxt({t,v})}. ${u===RANK.uid?'':'Vale quando a pessoa abrir o jogo.'}`);admMod(u)}catch(e){admMsg('Não deu certo agora. Tente de novo.',false)}}
 async function modCancel(u,ts){const c=JSON.parse(JSON.stringify(MOD.c||{}));if(!c[u])return;c[u]=c[u].filter(x=>x.ts!==ts);if(!c[u].length)delete c[u];try{await RANK.db.doc('ranking/_mod').set({c});MOD.c=modClean(c);admMod(u);admMsg('Ordem cancelada.')}catch(e){}}
 function admAdmsHtml(){const L=Object.entries(RANK.adms||{});
-  return`<div class="asec"><h3>Administradores</h3><p>Quem é ADM abre este painel: modera jogadores (galeões, itens, ranking, banir, silenciar, recados), manda avisos e usa as ferramentas de teste. Só você, o criador, dá e tira ADM, liga a manutenção, lê os bugs e zera o jogo de todos.</p>
-  ${L.length?`<ul class="admlist">${L.map(([u,x])=>`<li><b>${clean(x&&x.nm)||'Bruxo(a)'}</b><small>ADM desde ${new Date(nz(x&&x.ts)).toLocaleDateString('pt-BR')}</small><button class="btn alt sm" data-ad="admtake" data-id="${String(u).replace(/[^A-Za-z0-9_-]/g,'')}" type="button">Tirar ADM</button></li>`).join('')}</ul>`:'<p class="fine">Ninguém além de você ainda. Para dar ADM, abra um jogador na lista acima.</p>'}
+  return`<div class="asec"><h3>Administradores</h3><p>Quem é ADM abre este painel: modera jogadores (galeões, itens, ranking, banir, silenciar, recados), manda avisos e usa as ferramentas de teste. Só você, o criador, dá e tira ADM, liga a manutenção, lê os bugs e zera o jogo de todos. Quem vira ADM sai do ranking e da Taça das Casas, até deixar de ser ADM ou você liberar.</p>
+  ${L.length?`<ul class="admlist">${L.map(([u,x])=>`<li><b>${clean(x&&x.nm)||'Bruxo(a)'}</b><small>ADM desde ${new Date(nz(x&&x.ts)).toLocaleDateString('pt-BR')} · ${x&&x.rk?'aparece no ranking':'fora do ranking'}</small><button class="btn alt sm" data-ad="admrk" data-id="${String(u).replace(/[^A-Za-z0-9_-]/g,'')}" type="button">${x&&x.rk?'Tirar do ranking':'Liberar no ranking'}</button><button class="btn alt sm" data-ad="admtake" data-id="${String(u).replace(/[^A-Za-z0-9_-]/g,'')}" type="button">Tirar ADM</button></li>`).join('')}</ul>`:'<p class="fine">Ninguém além de você ainda. Para dar ADM, abra um jogador na lista acima.</p>'}
   ${window.FA_WEB?'':'<p class="fine">Aqui no Claude, só o dono do jogo consegue gravar moderação; os ADMs moderam pelo site.</p>'}</div>`}
 function admMod(u){MOD.sel=u;const el=$('#admpl');if(!el)return;const x=ADM.rows.find(r=>r.id===u);if(!x){MOD.sel='';return admPl()}
   const c=CASAS[x.c],me=u===RANK.uid,ban=RANK.ban.has(u),cf=RANK.cfg||{},susp=live((cf.bant||{})[u])?{k:'a',...cf.bant[u]}:(Array.isArray(cf.bang)&&cf.bang.includes(u))?{k:'g',u:0,r:''}:null,mut=live((cf.mut||{})[u])?cf.mut[u]:null,pend=(MOD.c[u]||[]).filter(y=>y.ts>nz(x.mk));

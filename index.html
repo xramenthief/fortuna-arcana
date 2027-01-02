@@ -32,8 +32,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.1;text-wrap:bal
 <meta name="theme-color" content="#1d0f36">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Fortuna Arcana"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Fortuna Arcana"><meta property="og:description" content="Jogo de cartas e apostas em Hogwarts: monte a melhor mão, use feitiços e leve o pote. Exclusivo da comunidade Hogwarts Habbo Legacy RPG.">
-<meta property="og:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701020151"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Fortuna Arcana: cartas da Fênix, do Dragão e do Basilisco sobre um corredor de Hogwarts">
-<meta property="og:url" content="https://xramenthief.github.io/fortuna-arcana/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701020151">
+<meta property="og:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701020222"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Fortuna Arcana: cartas da Fênix, do Dragão e do Basilisco sobre um corredor de Hogwarts">
+<meta property="og:url" content="https://xramenthief.github.io/fortuna-arcana/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701020222">
 <style>
 #fa-login{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at 50% 20%,#3a1d6e 0%,#1a0c2e 55%,#0b0616 100%);font-family:'Alegreya Sans',system-ui,sans-serif;color:#f0e6ff}
 #fa-login[hidden]{display:none}
@@ -61,8 +61,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.1;text-wrap:bal
 <script src="fb/firebase-auth-compat.js"></script>
 <script src="fb/firebase-firestore-compat.js"></script>
 <script src="fb/firebase-database-compat.js"></script>
-<script src="fa-config.js?v=202701020151"></script>
-<script src="fa-web.js?v=202701020151"></script>
+<script src="fa-config.js?v=202701020222"></script>
+<script src="fa-web.js?v=202701020222"></script>
 </head>
 <body>
 <div id="fa-login" role="dialog" aria-modal="true" aria-labelledby="fa-lt" hidden><div class="fl-box">
@@ -125,6 +125,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.1;text-wrap:bal
       <button class="btn alt spd" id="snd" type="button" aria-pressed="true">Som: ligado</button>
       <button class="btn alt spd" id="mus" type="button" aria-pressed="true">Música: ligada</button>
       <button class="btn alt spd bugb gdqb" id="gdq" type="button" title="Desafios e desafios de karma" aria-label="Desafios"><svg viewBox="0 0 9 9" style="color:#ffd86a" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor"><rect x="4" y="0" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/></svg></button>
+      <button class="btn alt spd onb onhb" id="onhb" type="button" hidden title="Quem está online" aria-label="Quem está online"><svg class="oni" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="3.2" fill="currentColor"/><path d="M2 15c0-3.6 2.7-5.8 6-5.8s6 2.2 6 5.8z" fill="currentColor"/></svg><span class="onn">0</span></button>
       <button class="btn alt spd bugb" id="bugb" type="button" title="Reportar bug" aria-label="Reportar bug"><svg viewBox="-1 -1 10 10" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor"><rect x="0" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/></svg></button>
       <button class="btn danger spd" id="leave" type="button" hidden>Sair da mesa</button>
     </div>
@@ -463,6 +464,14 @@ img.emimg{display:block;width:100%;height:100%;image-rendering:pixelated;image-r
 .ghead{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding:12px 16px;border-bottom:2px solid var(--gold2);background:linear-gradient(#45216f,#2a1349);border-radius:8px 8px 0 0}
 .ghead h2{font:900 26px 'Cinzel Decorative',Cinzel,serif;color:var(--gold)}
 .pfh{display:flex;align-items:center;gap:12px;min-width:0}
+.onbox{position:absolute;top:14px;left:14px;z-index:2;display:inline-flex;align-items:center;gap:5px;padding:6px 10px;font-size:13px}.onbox .onn{font-weight:800;color:#8ff0a4}
+.onhb{display:inline-flex!important;align-items:center;gap:4px}.onhb[hidden]{display:none!important}.onhb .onn{font-weight:800;color:#8ff0a4}
+.onr{display:flex;align-items:center;gap:8px}.onp{display:flex;align-items:center;gap:10px;flex:1;min-width:0;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:0}.onp:disabled{cursor:default}
+.oninv{flex:none;width:auto!important;min-width:0;padding:6px 14px;font-size:13px}.onst{flex:none;font-size:12px;color:#c9b6e6;padding:0 4px}.onhint{margin-top:2px}
+#invp{position:fixed;z-index:130;left:50%;top:max(16px,env(safe-area-inset-top));transform:translateX(-50%);width:min(420px,92vw);background:#1b1030f7;border:3px solid var(--gold2);border-radius:14px;padding:12px 16px;box-shadow:0 12px 40px #000c;animation:ctin .35s ease-out;transition:opacity .35s}
+#invp.out{opacity:0}#invp[hidden]{display:none}#invp p{margin:6px 0}#invp .row2{margin-top:8px}
+.invh{display:flex;align-items:center;gap:10px}.invh small{display:block;color:#c9b6e6;font-size:12px;text-transform:uppercase;letter-spacing:.05em}.invh b{font-size:18px;color:var(--gold)}
+.invt{top:max(14px,env(safe-area-inset-top));bottom:auto;z-index:125;pointer-events:none}
 .reli{width:20px;height:20px;display:inline-grid;flex:none}.reli.sm{width:14px;height:14px;vertical-align:-2px}.reli svg{width:100%;height:100%}
 .relrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
 .relc{display:flex;align-items:center;gap:8px;background:#1e1234;border:1px solid #4a2e72;border-radius:8px;padding:6px 8px;min-width:0}
@@ -2663,7 +2672,8 @@ $('#snd').textContent='Som: '+(SFX.on?'ligado':'desligado');
 $('#spd').addEventListener('click',()=>{SFX.play('click');fast=!fast;$('#spd').textContent='Velocidade: '+(fast?'rápida':'normal');$('#spd').setAttribute('aria-pressed',String(fast))});
 
 const COR='<i class="cor c1"></i><i class="cor c2"></i><i class="cor c3"></i><i class="cor c4"></i>';
-function box(html){$('#box').innerHTML=COR+html;$('#ov').hidden=false;const f=$('#box .btn');if(f)f.focus()}
+const ONBOX=['start','online','lobby','wait','cwait','tour','tourv','twait','menu'];
+function box(html){$('#box').innerHTML=COR+(NET.room&&ONBOX.includes(SCREEN)?`<button class="btn alt onb onbox" data-onl type="button" title="Quem está online" aria-label="Quem está online"><svg class="oni" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="3.2" fill="currentColor"/><path d="M2 15c0-3.6 2.7-5.8 6-5.8s6 2.2 6 5.8z" fill="currentColor"/></svg><span class="onn">${onlineList().length}</span></button>`:'')+html;$('#ov').hidden=false;const f=$('#box .btn');if(f)f.focus()}
 /* escolha do bot lendário (só aparece na mesa dele, se você tiver convite) */
 function legUI(){const L=Object.entries(LEGENDS).filter(([k,x])=>x.m===CFG.mesa&&legVis(k));if(!L.length)return'';
   const opts=[];L.forEach(([k,x])=>{if((PROF.inv[k]||0)>0)opts.push([k,x.n,PROF.inv[k],LEGD.n]);if((PROF.inv['p_'+k]||0)>0)opts.push([k+'+',x.n+'+',PROF.inv['p_'+k],LEGD.p])});
@@ -4336,7 +4346,7 @@ const peerOk=p=>typeof p==='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(p);
 
 (async()=>{try{if(!window.claude||typeof window.claude.use!=='function'){NETOK=false;return}
   const r=await window.claude.use('room');NET.room=r;NETOK=!!r;
-  if(r){lobbyPresence();r.onPeers(()=>{if(SCREEN==='lobby'){const el=$('#tlist');if(el)el.innerHTML=tableList(lobbyTables())}onlineCount();if(ONL.open&&!$('#cf').hidden&&$('#cfb .onl'))showOnlineList()},()=>{});
+  if(r){lobbyPresence();try{r.on('inv',invGot,()=>{});r.on('invr',invGotR,()=>{})}catch(e){}r.onPeers(()=>{if(SCREEN==='lobby'){const el=$('#tlist');if(el)el.innerHTML=tableList(lobbyTables())}onlineCount();if(ONL.open&&!$('#cf').hidden&&$('#cfb .onl'))showOnlineList()},()=>{});
     r.onConnection&&r.onConnection(()=>{},e=>{NETOK=false;refreshStart()})}}
   catch(e){NETOK=false}finally{refreshStart()}})();
 
@@ -4354,25 +4364,64 @@ async function unseal(pk,m){try{if(typeof m.p==='string')return JSON.parse(m.p);
 
 // quem está online: todo mundo com o jogo aberto fica no saguão (NET.room) e publica nome, casa e o que está fazendo
 const ONL={last:'',open:false};
-const ONST={m:'Numa mesa',o:'Numa mesa online',t:'Num torneio',c:'Na campanha',l:'Procurando mesa',x:'No menu'};
-const onWhat=()=>{if(SCREEN==='game'&&S){if(S.camp)return'c';if(TOUR)return't';if(NET.mode)return'o';return'm'}if(['vn','camp','cwait'].includes(SCREEN))return'c';if(['tour','tourv','twait','tnew'].includes(SCREEN))return't';if(['lobby','wait'].includes(SCREEN))return'l';return'x'};
+const ONST={m:'Numa mesa',o:'Numa mesa online',t:'Num torneio',c:'Na campanha',l:'Procurando mesa',v:'Vendo os torneios',x:'No menu'};
+const onWhat=()=>{if(TOUR)return't';if(['tour','tourv','tnew'].includes(SCREEN))return'v';if(NET.mode)return'o';if(SCREEN==='game'&&S)return S.camp?'c':'m';if(['vn','camp'].includes(SCREEN))return'c';if(SCREEN==='lobby')return'l';return'x'};
 const onMe=()=>({c:CASAS[PROF.casa]?PROF.casa:'',u:RANK.uid||'',s:onWhat(),h:PROF.hide?1:0});
 const uidOk=u=>typeof u==='string'&&/^[A-Za-z0-9_-]{1,128}$/.test(u);
 function onlineList(){const r=NET.room;if(!r)return[];const seen=new Map();
   r.peers().forEach(p=>{if(!p||!p.presence||!p.presence.on||typeof p.presence.on!=='object')return;const o=p.presence.on;let u=uidOk(o.u)?o.u:'';if(window.FA_WEB&&p.by&&u&&p.by!==u)u='';/* na versão web o servidor garante quem é o dono da presença */const me=!!p.sameTab||(u&&u===RANK.uid);
     if(!me&&u&&RANK.ban&&RANK.ban.has(u))return;const k=u||p.peer;if(seen.has(k)&&!me)return;
-    seen.set(k,{u,me,nm:me?DN():clean(p.presence.nm)||'Bruxo(a)',c:CASAS[o.c]?o.c:'',s:ONST[o.s]?o.s:'x'})});
+    seen.set(k,{u,me,peer:p.peer,nm:me?DN():clean(p.presence.nm)||'Bruxo(a)',c:CASAS[o.c]?o.c:'',s:ONST[o.s]?o.s:'x'})});
   return[...seen.values()].sort((a,b)=>(b.me-a.me)||a.nm.localeCompare(b.nm,'pt'))}
-function onlineCount(){const b=$('#pfon');if(!b)return;const ok=!!NET.room&&SCREEN==='prof'&&!PFV.back;b.hidden=!ok;if(ok)$('#pfonn').textContent=onlineList().length}
-function showOnlineList(){const L=onlineList();ONL.open=true;
-  $('#cfb').innerHTML=COR+`<h2>Quem está online</h2><p class="fine">${L.length===1?'Só você está com o jogo aberto agora.':`${L.length} bruxos com o jogo aberto agora.`} Toque em alguém para ver o perfil.</p>
-  <div class="onl">${L.map(x=>`<button type="button" class="onr${x.me?' me':''}" ${x.me||!x.u?'disabled':`data-onu="${x.u}"`}><span class="onc">${x.c?CREST[x.c]||'':''}</span><span class="onn"><b>${x.nm}${x.me?' <em>(você)</em>':''}${!x.me&&x.u&&PROF.rel&&PROF.rel[x.u]?` <span class="reli sm" title="${RELT[PROF.rel[x.u].t][0]}">${RELIC[PROF.rel[x.u].t]}</span>`:''}</b><small><i class="ond"></i>${ONST[x.s]}${x.c?' · '+CASAS[x.c][0]:''}</small></span></button>`).join('')}</div>
+function onlineCount(){const n=NET.room?onlineList().length:0;const b=$('#pfon');if(b){const ok=!!NET.room&&SCREEN==='prof'&&!PFV.back;b.hidden=!ok;if(ok)$('#pfonn').textContent=n}
+  const h=$('#onhb');if(h){h.hidden=!NET.room||['vn','setup','susp'].includes(SCREEN);h.querySelector('.onn').textContent=n}document.querySelectorAll('[data-onl] .onn').forEach(e=>e.textContent=n)}
+function showOnlineList(){const L=onlineList(),ctx=invCtx();ONL.open=true;
+  const hint=ctx?(ctx.k==='t'?`Você pode convidar para o torneio <b>${ctx.tn}</b>.`:`Você pode convidar para a sua mesa${ctx.on?' (a partida já começou: quem aceitar entra assistindo)':''}.`):'Para convidar alguém, crie ou entre numa mesa online, ou abra um torneio com inscrições abertas.';
+  $('#cfb').innerHTML=COR+`<h2>Quem está online</h2><p class="fine">${L.length===1?'Só você está com o jogo aberto agora.':`${L.length} bruxos com o jogo aberto agora.`} Toque em alguém para ver o perfil.</p><p class="fine onhint">${hint}</p>
+  <div class="onl">${L.map(x=>{const st=ctx&&!x.me?invState(x,ctx):'';return`<div class="onr${x.me?' me':''}"><button type="button" class="onp" ${x.me||!x.u?'disabled':`data-onu="${x.u}"`}><span class="onc">${x.c?CREST[x.c]||'':''}</span><span class="onn"><b>${x.nm}${x.me?' <em>(você)</em>':''}${!x.me&&x.u&&PROF.rel&&PROF.rel[x.u]?` <span class="reli sm" title="${RELT[PROF.rel[x.u].t][0]}">${RELIC[PROF.rel[x.u].t]}</span>`:''}</b><small><i class="ond"></i>${ONST[x.s]}${x.c?' · '+CASAS[x.c][0]:''}</small></span></button>${st==='ok'?`<button type="button" class="btn sm oninv" data-oninv="${x.peer}" data-onnm="${x.nm}">Convidar</button>`:st?`<span class="onst">${st}</span>`:''}</div>`}).join('')}</div>
   <div class="row2"><button class="btn" id="cfn" type="button">Fechar</button></div>`;$('#cf').hidden=false}
+/* convites: só quem está numa mesa online ou vendo um torneio aberto convida. Vai pelo saguão (NET.room) só para a pessoa escolhida */
+const INV={sent:{},got:null,gT:0};
+function myLobbyPeer(){const r=NET.room;if(!r)return'';const m=r.peers().find(p=>p.sameTab);return m?m.peer:''}
+function invCtx(){if(TOUR)return null;
+  if(NET.mode&&NET.code)return{k:'m',c:NET.code,hp:NET.mode==='host'?myLobbyPeer():NET.hostPeer||'',m:NET.mode==='host'?CFG.mesa|0:-1,on:NET.mode==='host'?!!NET.started:!!NET.st};
+  if(SCREEN==='tourv'&&TV.id&&TOURS.t[TV.id]&&TOURS.t[TV.id].st==='open')return{k:'t',tid:TV.id,tn:clean(TOURS.t[TV.id].nm)||'Torneio'};return null}
+function invState(x,ctx){if(!x.peer||!peerOk(x.peer))return'';
+  if(ctx.k==='m'&&NET.t&&NET.t.peers().some(p=>p.peer===x.peer))return'Na sua mesa';
+  if(ctx.k==='t'&&x.u&&TOURS.e[ctx.tid]&&TOURS.e[ctx.tid][x.u])return'Inscrito';
+  if(x.s==='c')return'Na campanha';if(x.s==='t')return'Num duelo';
+  const t=INV.sent[x.peer];if(t&&Date.now()-t<25000)return'Convite enviado';return'ok'}
+function invSend(peer,nm){const ctx=invCtx();if(!ctx||!NET.room||!peerOk(peer))return;const id=Math.random().toString(36).slice(2,10);INV.sent[peer]=Date.now();
+  NET.room.emit('inv',{to:peer,id,k:ctx.k,c:ctx.c||'',hp:ctx.hp||'',m:ctx.m==null?-1:ctx.m,on:ctx.on?1:0,tid:ctx.tid||'',tn:ctx.tn||'',nm:NICK,cs:PROF.casa||'',u:RANK.uid||''}).catch(()=>{});
+  SFX.play('magic');if(ONL.open&&!$('#cf').hidden)showOnlineList();invToast(`Convite enviado para ${nm}. Agora é esperar a resposta.`)}
+function invToast(t){const e=document.createElement('div');e.className='camptoast invt';e.setAttribute('role','status');e.innerHTML=`<span class="reli">${RELIC.s}</span><span>${t}</span>`;document.body.appendChild(e);setTimeout(()=>{e.classList.add('out');setTimeout(()=>e.remove(),500)},4200)}
+function invBusy(){if(TOUR&&!TOUR.done)return'Você está num duelo de torneio. Termine o duelo para aceitar.';if(S&&S.camp&&SCREEN==='game'||SCREEN==='vn')return'Você está na campanha. Saia dela para aceitar.';return''}
+function invShow(d,from){INV.got={d,from};clearTimeout(INV.gT);let el=$('#invp');if(!el){el=document.createElement('div');el.id='invp';el.setAttribute('role','alertdialog');document.body.appendChild(el)}
+  const what=d.k==='t'?`para o torneio <b>${d.tn}</b>`:`para jogar numa mesa online${MESAS[d.m]?`: <b>${MESAS[d.m][0]}</b>`:''}${d.on?'. A partida já começou, então você entra assistindo':''}`;
+  const busy=invBusy(),inGame=!busy&&(SCREEN==='game'||NET.mode);
+  el.innerHTML=`<div class="invh">${CASAS[d.cs]&&CREST[d.cs]?`<span class="onc">${CREST[d.cs]}</span>`:''}<div><small>Convite para jogar</small><b>${d.nm}</b></div></div><p>${d.nm} convidou você ${what}.</p>${busy?`<p class="fine">${busy}</p>`:inGame?'<p class="fine">Aceitar tira você da mesa em que está agora.</p>':''}
+  <div class="row2">${busy?'':`<button class="btn" type="button" data-inva="1">${inGame?'Aceitar e sair daqui':'Aceitar'}</button>`}<button class="btn alt" type="button" data-inva="0">Recusar</button></div>`;
+  el.hidden=false;el.classList.remove('out');SFX.play('select');INV.gT=setTimeout(()=>invAnswer(2),30000)}
+async function invAnswer(ok){const g=INV.got;if(!g)return;INV.got=null;clearTimeout(INV.gT);const el=$('#invp');if(el){el.classList.add('out');setTimeout(()=>{el.hidden=true},350)}
+  try{NET.room&&NET.room.emit('invr',{to:g.from,id:g.d.id,ok,nm:NICK}).catch(()=>{})}catch(e){}
+  if(ok!==1)return;const d=g.d;
+  if(SCREEN==='game'||NET.mode){if(NET.mode)await netLeave();else if(S&&!S.camp&&!TOUR){leave()}}
+  $('#cf').hidden=true;$('#prof').hidden=true;$('#rnk').hidden=true;$('#gal').hidden=true;
+  if(d.k==='m'){joinTable(d.c,peerOk(d.hp)?d.hp:null)}
+  else{tourSub();for(let i=0;i<25&&!TOURS.t[d.tid];i++)await new Promise(r=>setTimeout(r,200));showTourView(d.tid)}}
+function invGot(msg){const d=msg&&msg.data;if(!d||msg.isMe||d.to!==myLobbyPeer()||!peerOk(msg.peer))return;if(d.u&&MUTEP.has(d.u))return;
+  const k=d.k==='t'?'t':'m',c=String(d.c||'').replace(/[^a-z0-9]/g,'').slice(0,8),tid=String(d.tid||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,60);if(k==='m'&&!c||k==='t'&&!tid)return;
+  invShow({k,c,tid,id:String(d.id||'').slice(0,12),hp:peerOk(d.hp)?d.hp:'',m:Math.min(6,Math.max(-1,num(d.m)|0)),on:d.on?1:0,tn:clean(d.tn)||'Torneio',nm:clean(d.nm)||'Bruxo(a)',cs:CASAS[d.cs]?d.cs:''},msg.peer)}
+function invGotR(msg){const d=msg&&msg.data;if(!d||msg.isMe||d.to!==myLobbyPeer())return;const nm=clean(d.nm)||'Bruxo(a)';
+  invToast(d.ok===1?`${nm} aceitou o seu convite! Já está a caminho.`:d.ok===2?`${nm} não respondeu ao convite.`:`${nm} recusou o convite.`);SFX.play(d.ok===1?'coins':'click')}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-inva]');if(a){SFX.play('click');invAnswer(+a.dataset.inva);return}
+  const i=e.target.closest('[data-oninv]');if(i){invSend(i.dataset.oninv,i.dataset.onnm||'');return}
+  if(e.target.closest('#onhb,[data-onl]')){SFX.play('click');showOnlineList()}});
 async function onlCard(u){$('#cf').hidden=true;ONL.open=false;if(!RANK.db||!uidOk(u))return;try{const snap=await RANK.db.doc('ranking/'+u).get();const x=snap&&snap.exists?snap.data():null;
   if(!x||RANK.ban.has(u)){$('#cfb').innerHTML=COR+'<h2>Perfil</h2><p>Este bruxo preferiu ficar oculto.</p><div class="row2"><button class="btn" id="cfn" type="button">Fechar</button></div>';$('#cf').hidden=false;return}
   PFV.onl=1;PFV.pu=u;showProf(docCard({...x,id:u}),'@mesa');$('#pfclose').textContent='Voltar ao seu perfil'}catch(e){}}
 document.addEventListener('click',e=>{if(e.target.closest('#pfon')){SFX.play('click');showOnlineList();return}const r=e.target.closest('[data-onu]');if(r){SFX.play('click');onlCard(r.dataset.onu);return}if(e.target.id==='cfn')ONL.open=false});
-setInterval(()=>{if(!NET.room)return;if(JSON.stringify(onMe())!==ONL.last)lobbyPresence()},4000);
+setInterval(()=>{if(!NET.room)return;onlineCount();if(JSON.stringify(onMe())!==ONL.last)lobbyPresence()},4000);
 function lobbyPresence(){if(!NET.room)return;const on=onMe();ONL.last=JSON.stringify(on);NET.room.presence({nm:NICK,on,tb:NET.mode==='host'&&!TOUR?{c:NET.code,m:CFG.mesa,n:hostCount(),on:NET.started?1:0}:null}).catch(()=>{})}
 function lobbyTables(){const r=NET.room;if(!r)return[];return r.peers().filter(p=>p.kind==='viewer'&&!p.sameTab&&peerOk(p.peer)&&p.presence&&p.presence.tb&&typeof p.presence.tb.c==='string')
   .map(p=>({peer:p.peer,host:clean(p.presence.nm)||'Bruxo(a)',c:String(p.presence.tb.c).replace(/[^a-z0-9]/g,'').slice(0,8),m:Math.min(6,Math.max(0,num(p.presence.tb.m)|0)),n:Math.min(4,Math.max(1,num(p.presence.tb.n)|0)),on:!!p.presence.tb.on}))

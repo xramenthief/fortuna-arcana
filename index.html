@@ -32,8 +32,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.1;text-wrap:bal
 <meta name="theme-color" content="#1d0f36">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Fortuna Arcana"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Fortuna Arcana"><meta property="og:description" content="Jogo de cartas e apostas em Hogwarts: monte a melhor mão, use feitiços e leve o pote. Exclusivo da comunidade Hogwarts Habbo Legacy RPG.">
-<meta property="og:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701012058"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Fortuna Arcana: cartas da Fênix, do Dragão e do Basilisco sobre um corredor de Hogwarts">
-<meta property="og:url" content="https://xramenthief.github.io/fortuna-arcana/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701012058">
+<meta property="og:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701020005"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Fortuna Arcana: cartas da Fênix, do Dragão e do Basilisco sobre um corredor de Hogwarts">
+<meta property="og:url" content="https://xramenthief.github.io/fortuna-arcana/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701020005">
 <style>
 #fa-login{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at 50% 20%,#3a1d6e 0%,#1a0c2e 55%,#0b0616 100%);font-family:'Alegreya Sans',system-ui,sans-serif;color:#f0e6ff}
 #fa-login[hidden]{display:none}
@@ -61,8 +61,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.1;text-wrap:bal
 <script src="fb/firebase-auth-compat.js"></script>
 <script src="fb/firebase-firestore-compat.js"></script>
 <script src="fb/firebase-database-compat.js"></script>
-<script src="fa-config.js?v=202701012058"></script>
-<script src="fa-web.js?v=202701012058"></script>
+<script src="fa-config.js?v=202701020005"></script>
+<script src="fa-web.js?v=202701020005"></script>
 </head>
 <body>
 <div id="fa-login" role="dialog" aria-modal="true" aria-labelledby="fa-lt" hidden><div class="fl-box">
@@ -1344,7 +1344,8 @@ const $=s=>document.querySelector(s);
 const fmt=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:2});
 const G=n=>`<span class="gv"><i class="co"></i>${fmt(n)} G</span>`;
 const SUITS=[['♠','Espadas',0],['♥','Copas',1],['♦','Ouro',1],['♣','Paus',0]];
-const BOTS=['Hermione Granger','Rony Weasley','Alvo Dumbledore','Severo Snape','Minerva McGonagall','Rúbeo Hagrid','Draco Malfoy','Luna Lovegood','Sirius Black','Belatriz Lestrange','Neville Longbottom','Ninfadora Tonks','Remo Lupin','Dolores Umbridge','Gina Weasley','Gilderoy Lockhart'];
+const BOTS=['Hermione Granger','Rony Weasley','Alvo Dumbledore','Severo Snape','Minerva McGonagall','Rúbeo Hagrid','Draco Malfoy','Luna Lovegood','Sirius Black','Belatriz Lestrange','Neville Longbottom','Ninfadora Tonks','Remo Lupin','Dolores Umbridge','Gina Weasley','Gilderoy Lockhart',
+  'Horácio Slughorn','Lúcio Malfoy','Régulo Black','Cho Chang','Fílio Flitwick','Sibila Trelawney','Padma Patil','Garrick Olivaras','Cedrico Diggory','Pomona Sprout','Ernesto Macmillan','Ana Abbott','Susana Bones','Justino Finch-Fletchley'];
 // [nome, aposta inicial (= passo dos aumentos), saldo inicial de cada jogador, cor do feltro, cor do feltro clara, descrição]
 const MESAS=[['Mesa Clássica',10,500,'#2a1446','#4a2678','Para começar a jornada'],['Caldeirão Furado',100,5000,'#341a10','#6e3d1d','A taverna dos apostadores'],['Cofre de Gringotes',500,25000,'#0d2620','#1f5a45','Onde os duendes guardam fortunas'],['Câmara Secreta',2000,100000,'#08191d','#15444c','Só para os mais ousados'],['Azkaban',1000,50000,'#0b1016','#2a3846','A prisão dos dementadores: Basilisco divide por 3'],['Quartel da Ordem',1000,50000,'#2a1a08','#6a4a1c','A casa da Ordem da Fênix: Fênix multiplica por 3'],['Clube de Duelos',200,10000,'#160a2e','#4a2a8a','Modo caos: feitiços sempre ligados, até 2 por partida e espera pela metade']];
 /* mesas de lado: Azkaban (índice 4) pede Trevas 401+, Quartel da Ordem (5) pede Luz 401+ */
@@ -2447,10 +2448,11 @@ function legPull(s,k,g){if(g.pre)return g.pre.shift()||null;
   if(g.hi)return take(c=>!c.jk&&cardLv(c)>=3);
   if(g.lo>0){g.lo--;return take(c=>!c.jk&&cardLv(c)===1)}
   return null}
-const MESABOTS={4:['Severo Snape','Draco Malfoy','Belatriz Lestrange','Dolores Umbridge'],5:['Alvo Dumbledore','Minerva McGonagall','Rúbeo Hagrid','Sirius Black','Remo Lupin','Neville Longbottom','Ninfadora Tonks','Hermione Granger','Rony Weasley','Gina Weasley']};
+const MESABOTS={4:['Severo Snape','Draco Malfoy','Belatriz Lestrange','Dolores Umbridge','Lúcio Malfoy'],5:['Alvo Dumbledore','Minerva McGonagall','Rúbeo Hagrid','Sirius Black','Remo Lupin','Neville Longbottom','Ninfadora Tonks','Hermione Granger','Rony Weasley','Gina Weasley','Fílio Flitwick','Pomona Sprout','Cedrico Diggory']};
 const BOTID={'Hermione Granger':['g','b2'],'Rony Weasley':['g','b1'],'Alvo Dumbledore':['g','b8'],'Severo Snape':['s','d5'],'Minerva McGonagall':['g','b7'],'Rúbeo Hagrid':['g','b6'],
   'Draco Malfoy':['s','d2'],'Luna Lovegood':['c',''],'Sirius Black':['g','b5'],'Belatriz Lestrange':['s','d6'],'Neville Longbottom':['g','b4'],'Ninfadora Tonks':['l','b3'],
-  'Remo Lupin':['g','b4'],'Dolores Umbridge':['s','d4'],'Gina Weasley':['g','b1'],'Gilderoy Lockhart':['c','']};
+  'Remo Lupin':['g','b4'],'Dolores Umbridge':['s','d4'],'Gina Weasley':['g','b1'],'Gilderoy Lockhart':['c',''],
+  'Horácio Slughorn':['s',''],'Lúcio Malfoy':['s','d4'],'Régulo Black':['s','d1'],'Cho Chang':['c',''],'Fílio Flitwick':['c','b4'],'Sibila Trelawney':['c',''],'Padma Patil':['c',''],'Garrick Olivaras':['c',''],'Cedrico Diggory':['l','b3'],'Pomona Sprout':['l','b4'],'Ernesto Macmillan':['l',''],'Ana Abbott':['l',''],'Susana Bones':['l','b2'],'Justino Finch-Fletchley':['l','']};
 const myCr=()=>{const c=carCur();return c?c.id+':'+carDeg(c.cx):''},crOk=x=>typeof x==='string'&&/^[a-z]{4,5}:[0-4]$/.test(x)&&CARS[x.split(':')[0]]?x:'';
 function seatId(s){if(s.cs!==undefined)return{cr:crOk(s.cr),fm:s.fm||'',c:s.cs,ti:s.ti||'',pe:s.pe||'',bk:s.bk||'',ef:s.ef||'',wd:s.wd||'',av:s.av||''};if(s.human&&!s.client)return{cr:myCr(),fm:PROF.fm||'',c:PROF.casa||'',ti:PROF.te||'',pe:PROF.pet||'',bk:PROF.bk||'',ef:PROF.ef||'',wd:PROF.wd||'',av:PROF.av||''};
   if(!s.net&&!s.hum){if(s.leg&&LEGENDS[s.leg]){const L=LEGENDS[s.leg];return{c:L.c,ti:L.ti,pe:L.pe,bk:'',leg:s.leg}}const b=BOTID[String(s.name).replace(' (bot)','')];return b?{c:b[0],ti:b[1],pe:'',bk:'',av:b[2]||''}:{c:'',ti:'',pe:'',bk:''}}return{c:'',ti:'',pe:'',bk:''}}
@@ -3118,7 +3120,21 @@ const PERS={
   'Remo Lupin':{t:'Calmo',agg:-.02,bl:.03,lo:.02,sz:1.1,sw:1.02,w:['Um chocolate para comemorar.','Paciência sempre compensa.'],r:['Com calma… mas aumento.','Lua cheia, aposta cheia.'],f:['Melhor recuar por hoje.','Sei a hora de parar.']},
   'Dolores Umbridge':{t:'Implacável',agg:.1,bl:.06,lo:-.06,sz:1.7,sw:1.04,w:['Hem, hem. Como eu previa.','Regras são regras, querido.'],r:['Hem, hem… eu aumento.','Decreto: o pote sobe.'],f:['Isso será investigado.','Que desagradável.']},
   'Gina Weasley':{t:'Destemida',agg:.08,bl:.08,lo:.06,sz:1.4,sw:1,w:['Toma essa!','Isso é que é jogar!'],r:['Bora apostar alto!','Sem medo: aumento!'],f:['Dessa vez passa.','Na próxima eu pego vocês.']},
-  'Gilderoy Lockhart':{t:'Vaidoso',agg:.06,bl:.2,lo:.1,sz:1.5,sw:.98,w:['Autógrafos depois, por favor!','Como descrevi no meu livro.'],r:['Admirem minha coragem!','Aumento, com estilo!'],f:['Esqueci o que ia fazer…','Obliviate… quer dizer, desisto.']}};
+  'Gilderoy Lockhart':{t:'Vaidoso',agg:.06,bl:.2,lo:.1,sz:1.5,sw:.98,w:['Autógrafos depois, por favor!','Como descrevi no meu livro.'],r:['Admirem minha coragem!','Aumento, com estilo!'],f:['Esqueci o que ia fazer…','Obliviate… quer dizer, desisto.']},
+  'Horácio Slughorn':{t:'Colecionador',agg:.02,bl:.04,lo:.06,sz:1.3,sw:1.02,w:['Esplêndido! Simplesmente esplêndido!','Essa vitória vai para a minha coleção.'],r:['Um talento desses merece um aumento.','Vamos animar esta reunião do Clube do Slugue!'],f:['Prefiro observar os talentos daqui.','Fico com o meu abacaxi cristalizado.']},
+  'Lúcio Malfoy':{t:'Arrogante',agg:.1,bl:.12,lo:-.04,sz:1.7,sw:1.01,w:['Naturalmente.','Galeões sempre voltam para quem sabe usá-los.'],r:['Um Malfoy não aposta pouco.','Aumento. Eu posso pagar. E você?'],f:['Isso está abaixo de mim.','Meu tempo vale mais que este pote.']},
+  'Régulo Black':{t:'Reservado',agg:-.04,bl:.06,lo:-.02,sz:1.2,sw:1.04,w:['Nem tudo é o que parece.','O silêncio também vence.'],r:['Aumento. Sem explicações.','Tenho os meus motivos.'],f:['Ainda não é a hora.','Recuo, por enquanto.']},
+  'Cho Chang':{t:'Competitiva',agg:.05,bl:.05,lo:.02,sz:1.2,sw:1.01,w:['Bela jogada, não acham?','Treino de apanhadora compensa.'],r:['Vou atrás do pomo: aumento!','Rápida e certeira.'],f:['Essa eu deixo passar.','Melhor esperar a próxima chance.']},
+  'Fílio Flitwick':{t:'Animado',agg:.03,bl:.03,lo:.04,sz:1.1,sw:1.02,w:['Esplêndido, esplêndido!','Movimento de pulso perfeito!'],r:['Leve como uma pena: aumento!','Um pouquinho mais, que tal?'],f:['Vou descer da minha pilha de livros.','Oh, não, não, essa não.']},
+  'Sibila Trelawney':{t:'Vidente',agg:.02,bl:.1,lo:.08,sz:1.1,sw:1,rnd:.3,w:['Eu previ isso na bola de cristal!','O Olho Interior nunca falha.'],r:['Vejo galeões no seu futuro… e no meu também.','As folhas de chá mandaram aumentar.'],f:['Vejo um Sinistro nesta mão!','Minha visão ficou nublada.']},
+  'Padma Patil':{t:'Estudiosa',agg:-.03,bl:.02,lo:-.02,sz:1,sw:1.03,w:['Inteligência acima de tudo.','A Corvinal agradece.'],r:['Pensei bem: aumento.','A lógica diz que vale a pena.'],f:['Não compensa.','Prefiro guardar os galeões.']},
+  'Garrick Olivaras':{t:'Minucioso',agg:-.05,bl:.03,lo:-.04,sz:1.3,sw:1.05,w:['Curioso… muito curioso.','A carta escolhe o bruxo.'],r:['Eu me lembro de cada aposta que já vi.','Aumento. Doze polegadas de coragem.'],f:['Esta mão não foi feita para mim.','Curioso, mas não.']},
+  'Cedrico Diggory':{t:'Leal',agg:.04,bl:.03,lo:.04,sz:1.3,sw:1.02,w:['Boa partida, pessoal!','Vitória limpa, do jeito certo.'],r:['Jogo limpo: aumento.','Vou até o fim.'],f:['Fica para a próxima. Vocês jogaram bem.','Também sei perder.']},
+  'Pomona Sprout':{t:'Paciente',agg:-.04,bl:.02,lo:.02,sz:1,sw:1.03,w:['Colheita farta hoje!','Quem planta, colhe.'],r:['Um pouco de adubo neste pote.','Vamos regar essa aposta.'],f:['Essa muda não vingou.','Cuidado com as mandrágoras… desisto.']},
+  'Ernesto Macmillan':{t:'Formal',agg:-.02,bl:.02,lo:-.03,sz:1.1,sw:1.03,w:['Como manda o regulamento.','Uma vitória honrosa.'],r:['Pelo bom nome da Lufa-Lufa: aumento.','Permitam-me aumentar.'],f:['Com todo o respeito, desisto.','Prudência acima de tudo.']},
+  'Ana Abbott':{t:'Nervosa',agg:-.08,bl:.01,lo:-.04,sz:.9,sw:1.03,w:['Ai, eu ganhei mesmo?','Que alívio!'],r:['Tá bom… eu aumento!','Seja o que Merlin quiser!'],f:['Melhor não, melhor não.','Fico nervosa só de olhar.']},
+  'Susana Bones':{t:'Determinada',agg:.05,bl:.04,lo:.02,sz:1.3,sw:1.02,w:['A justiça sempre chega.','Nada como uma mão honesta.'],r:['Aumento, com firmeza.','Não tenho medo de apostar.'],f:['Recuo, mas eu volto.','Essa não é a minha hora.']},
+  'Justino Finch-Fletchley':{t:'Entusiasmado',agg:.06,bl:.08,lo:.1,sz:1.1,sw:.99,w:['Que jogo fantástico!','Nunca imaginei que baralho fosse tão divertido!'],r:['Vou arriscar, ora essa!','Aumento, por que não?'],f:['Puxa, essa não.','Deixo vocês brigarem.']}};
 const persOf=s=>PERS[String(s.name).replace(' (bot)','')]||(s.leg&&LEGENDS[s.leg]?LEGENDS[s.leg].p:null)||{t:'',agg:0,bl:.05,lo:0,sz:1,sw:1.03,w:[],r:[],f:[]};
 // dificuldade: ruído na leitura da mão, amostras na troca e leitura dos seus blefes
 const DIF=[{n:'Fácil',noise:.24,N:14,slop:.35,read:0,d:'Bots erram mais e blefam sem critério'},{n:'Normal',noise:.08,N:70,slop:0,read:0,d:'Equilibrado'},{n:'Difícil',noise:.02,N:150,slop:0,read:1,d:'Bots calculam melhor e percebem seus blefes'}];

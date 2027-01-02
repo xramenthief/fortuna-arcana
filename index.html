@@ -32,8 +32,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.1;text-wrap:bal
 <meta name="theme-color" content="#1d0f36">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Fortuna Arcana"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Fortuna Arcana"><meta property="og:description" content="Jogo de cartas e apostas em Hogwarts: monte a melhor mão, use feitiços e leve o pote. Exclusivo da comunidade Hogwarts Habbo Legacy RPG.">
-<meta property="og:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701020005"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Fortuna Arcana: cartas da Fênix, do Dragão e do Basilisco sobre um corredor de Hogwarts">
-<meta property="og:url" content="https://xramenthief.github.io/fortuna-arcana/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701020005">
+<meta property="og:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701020117"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Fortuna Arcana: cartas da Fênix, do Dragão e do Basilisco sobre um corredor de Hogwarts">
+<meta property="og:url" content="https://xramenthief.github.io/fortuna-arcana/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701020117">
 <style>
 #fa-login{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at 50% 20%,#3a1d6e 0%,#1a0c2e 55%,#0b0616 100%);font-family:'Alegreya Sans',system-ui,sans-serif;color:#f0e6ff}
 #fa-login[hidden]{display:none}
@@ -61,8 +61,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.1;text-wrap:bal
 <script src="fb/firebase-auth-compat.js"></script>
 <script src="fb/firebase-firestore-compat.js"></script>
 <script src="fb/firebase-database-compat.js"></script>
-<script src="fa-config.js?v=202701020005"></script>
-<script src="fa-web.js?v=202701020005"></script>
+<script src="fa-config.js?v=202701020117"></script>
+<script src="fa-web.js?v=202701020117"></script>
 </head>
 <body>
 <div id="fa-login" role="dialog" aria-modal="true" aria-labelledby="fa-lt" hidden><div class="fl-box">
@@ -983,7 +983,7 @@ img.emimg{display:block;width:100%;height:100%;image-rendering:pixelated;image-r
 .wcard{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px;border:2px solid #4a3a20;background:#1a1024;text-align:center}
 .wcard.on{border-color:#f2c75c;box-shadow:0 0 0 2px #f2c75c55}.wcard.pick{border-color:#b98cff}
 .wcard small{color:#c9b89a;font-size:11px;line-height:1.3}.wpic{width:56px;height:56px}.wpic svg{width:100%;height:100%;display:block}
-.wimg{display:block;image-rendering:pixelated;pointer-events:none}.wpic,.swand{position:relative;overflow:visible}.wpic .wimg,.swand .wimg{position:absolute;left:50%;top:50%;width:128%;transform:translate(-50%,-50%) rotate(-38deg)}
+.wimg{display:block;pointer-events:none}.wpic,.swand{position:relative;overflow:visible}.wpic .wimg,.swand .wimg{position:absolute;left:50%;top:50%;width:128%;transform:translate(-50%,-50%) rotate(-38deg)}
 .vitrine{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px 14px;margin:6px 0 10px}
 .wgrid:has(.vcase){grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.wcard.vcase{border-image:none!important;border:0;background-color:transparent}
 .vcase{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 6px 16px;text-align:center;background:linear-gradient(transparent calc(100% - 9px),#8a5a2e calc(100% - 9px),#8a5a2e calc(100% - 7px),#5a3618 calc(100% - 7px),#5a3618 calc(100% - 3px),#2a1608 calc(100% - 3px))}
@@ -1732,39 +1732,89 @@ const FLEX=['flexível','bastante flexível','rígida','surpreendentemente male�
 function wandParse(id){const a=String(id||'').split('.');if(a.length!==4||!WOODS[a[0]]||!CORES[a[1]])return null;const l=+a[2],f=+a[3];if(!(l>=23&&l<=36)||!FLEX[f])return null;return{w:a[0],c:a[1],l,f}}
 const wandName=id=>{const w=wandParse(id);return w?`${WOODS[w.w][0]}, ${w.l} cm, ${CORES[w.c][0]}, ${FLEX[w.f]}`:''};
 const wandCol=id=>{const w=wandParse(id);return w?CORES[w.c][1]:''};
-/* varinhas em pixel art 64 bits, montadas na hora a partir da combinação (madeira, núcleo, tamanho e flexibilidade) */
-const WPAL={azevinho:['#fff4d8','#ecd09a','#d0aa6c','#a07842','#6a4a22'],teixo:['#e89a72','#c0663e','#8e4022','#5e2610','#3a1408'],videira:['#e8c298','#c89664','#9e6c3c','#6c4420','#40280e'],carvalho:['#f4cc94','#d6a464','#ac7a42','#7c5428','#4a3014'],
-  salgueiro:['#fffcec','#f2e6c4','#dccc9c','#b4a474','#7c6c4a'],ebano:['#7a6a7a','#54444e','#342630','#20171e','#0e0a0e'],cerejeira:['#f6a090','#dc6e5a','#b44c3c','#7c2c20','#4a140e'],sabugueiro:['#ffffff','#f6eedc','#dfd2b8','#b4a688','#7c725c']};
+/* varinhas em ilustração vetorial (SVG), montadas na hora a partir da combinação: madeira × núcleo × tamanho × flexibilidade */
+const WHD={ /* [luz, base, sombra, veio, escuro] */
+  azevinho:['#fbe6bb','#dcb47a','#a97c45','#8a6030','#5a3c1a'],
+  teixo:['#e59a70','#b8603a','#82391c','#5a2410','#341206'],
+  videira:['#e9c79c','#b98a58','#86592e','#5e3a18','#3a220c'],
+  carvalho:['#f2cf98','#c99a5c','#946a36','#6a4a20','#40290f'],
+  salgueiro:['#fffbe8','#eadcb0','#c2b084','#9a8656','#6c5c3a'],
+  ebano:['#8a7a8c','#4c3c48','#2a1e28','#1a1018','#0a060a'],
+  cerejeira:['#f6a493','#cf6452','#9a3a2c','#72251a','#46120c'],
+  sabugueiro:['#ffffff','#f1e8d6','#d2c3a4','#a89c88','#766c5a']};
+let WHD_N=0;
+function wandHD(id){const w=wandParse(id);if(!w)return'';const P=WHD[w.w],C=CORES[w.c][1],u='w'+(++WHD_N);
+  const W=720,H=200,L=380+(w.l-23)/13*240,x0=44,xt=x0+L,hl=L*.31,cy=104,bend=[15,24,0,34][w.f],slim=w.w==='salgueiro'?.78:1;
+  const yc=x=>cy-bend*Math.sin(Math.PI*(x-x0)/L);
+  const th=x=>{const t=(x-x0)/L;if(t<.045)return 44+(t/.045)*6;if(t<.31){const k=(t-.045)/.265;return(50-k*6)*(w.w==='salgueiro'?.9:1)}const k=(t-.31)/.69;return Math.max(8,(37-k*26)*slim)};
+  const N=90,top=[],bot=[],cen=[];
+  for(let i=0;i<=N;i++){const x=x0+L*i/N,y=yc(x),dx=.5,ang=Math.atan2(yc(x+dx)-yc(x-dx),2*dx),nx=-Math.sin(ang),ny=Math.cos(ang),h=th(x)/2;
+    let hh=h;if(w.w==='sabugueiro'&&x>x0+hl+20){const d=((x-x0-hl)%58);if(d<10)hh=h+4*Math.sin(Math.PI*d/10)}
+    top.push([x-nx*hh,y-ny*hh]);bot.push([x+nx*hh,y+ny*hh]);cen.push([x,y,nx,ny,h])}
+  const f=n=>n.toFixed(1),pts=a=>a.map(p=>f(p[0])+','+f(p[1])).join(' ');
+  /* ponta arredondada e cabo arredondado */
+  const tipR=th(xt)/2,body=`M${f(top[0][0])},${f(top[0][1])} L${top.map(p=>f(p[0])+','+f(p[1])).join(' L')} Q${f(xt+tipR*1.6)},${f(yc(xt))} ${f(bot[N][0])},${f(bot[N][1])} L${bot.slice().reverse().map(p=>f(p[0])+','+f(p[1])).join(' L')} Q${f(x0-10)},${f(yc(x0))} ${f(top[0][0])},${f(top[0][1])}Z`;
+  /* linha ao longo da varinha com deslocamento relativo (-1 topo, 1 base) */
+  const along=(o,a0,a1,wob=0,ph=0)=>{let d='';for(let i=0;i<=N;i++){const x=x0+L*i/N;if(x<a0||x>a1)continue;const c=cen[i],off=o*c[4]*.9+wob*Math.sin(i*.55+ph);d+=(d?' L':'M')+f(c[0]+c[2]*off)+','+f(c[1]+c[3]*off)}return d};
+  const at=x=>{const i=Math.max(0,Math.min(N,Math.round((x-x0)/L*N)));return cen[i]};
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><defs>
+<linearGradient id="${u}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${P[0]}"/><stop offset=".28" stop-color="${P[1]}"/><stop offset=".7" stop-color="${P[2]}"/><stop offset="1" stop-color="${P[4]}"/></linearGradient>
+<linearGradient id="${u}m" x1="0" y1="0" x2="0" y2="1">${w.w==='ebano'?'<stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#c4c6d8"/><stop offset="1" stop-color="#5e6076"/>':'<stop offset="0" stop-color="#fff6c4"/><stop offset=".45" stop-color="#e8b64a"/><stop offset="1" stop-color="#8a5a12"/>'}</linearGradient>
+<radialGradient id="${u}c"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="${C}"/><stop offset="1" stop-color="${C}" stop-opacity="0"/></radialGradient>
+<radialGradient id="${u}j" cx=".35" cy=".3"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="${C}"/><stop offset="1" stop-color="#2a0a10"/></radialGradient>
+<clipPath id="${u}k"><path d="${body}"/></clipPath></defs>`;
+  /* sombra suave atrás */
+  s+=`<path d="${body}" fill="#000" opacity=".28" transform="translate(4,7)"/>`;
+  s+=`<path d="${body}" fill="url(#${u}g)"/>`;
+  s+=`<g clip-path="url(#${u}k)" fill="none" stroke-linecap="round">`;
+  /* veios da madeira */
+  const gs=w.w==='ebano'?.16:.34;
+  [[-.7,.8,.4],[-.55,1.2,0],[-.35,.9,2.4],[-.2,1.6,1.3],[0,1.2,3.3],[.15,1.1,2.1],[.32,1.3,1.1],[.5,1.5,.7],[.65,.9,1.9],[.78,1,2.8]].forEach(([o,wb,ph],i)=>s+=`<path d="${along(o,x0+hl+6,xt,wb,ph)}" stroke="${P[3]}" stroke-width="${i%2?1.4:1}" opacity="${gs}"/>`);
+  /* sombra ao longo da base */
+  s+=`<path d="${along(.82,x0,xt)}" stroke="${P[4]}" stroke-width="4" opacity=".45"/>`;
+  /* brilho comprido no topo */
+  s+=`<path d="${along(-.62,x0+8,xt-6)}" stroke="#ffffff" stroke-width="3" opacity="${w.w==='ebano'?.35:.45}"/>`;
+  /* entalhes do cabo */
+  for(let x=x0+26;x<x0+hl-14;x+=15){const c=at(x),h=c[4];s+=`<path d="M${f(c[0]-c[2]*h)},${f(c[1]-c[3]*h)} Q${f(c[0]+5)},${f(c[1])} ${f(c[0]+c[2]*h)},${f(c[1]+c[3]*h)}" stroke="${P[4]}" stroke-width="3" opacity=".55"/><path d="M${f(c[0]+3-c[2]*h)},${f(c[1]-c[3]*h)} Q${f(c[0]+8)},${f(c[1])} ${f(c[0]+3+c[2]*h)},${f(c[1]+c[3]*h)}" stroke="${P[0]}" stroke-width="1.5" opacity=".5"/>`}
+  if(w.w==='teixo')for(let x=x0+hl+40;x<xt-40;x+=78){const c=at(x);s+=`<ellipse cx="${f(c[0])}" cy="${f(c[1]+c[3]*2)}" rx="7" ry="${f(Math.min(4.5,c[4]*.45))}" fill="${P[4]}" opacity=".7"/><ellipse cx="${f(c[0]-1)}" cy="${f(c[1]+c[3]*1)}" rx="3" ry="1.6" fill="${P[1]}" opacity=".6"/>`}
+  if(w.w==='videira')s+=`<path d="${(()=>{let d='';for(let i=0;i<=N;i++){const x=x0+L*i/N;if(x<x0+hl+4||x>xt-10)continue;const c=cen[i],off=Math.sin(i*.9)*c[4]*.95;d+=(d?' L':'M')+f(c[0]+c[2]*off)+','+f(c[1]+c[3]*off)}return d})()}" stroke="${P[4]}" stroke-width="3.2" opacity=".75"/>`;
+  
+  s+=`</g>`;
+  /* contorno */
+  s+=`<path d="${body}" fill="none" stroke="#140a18" stroke-width="3" stroke-linejoin="round"/>`;
+  /* anel de metal entre cabo e haste */
+  const ring=(x,wd,ex)=>{const c=at(x),h=c[4]+ex,tx=-c[3],ty=c[2];/* tx,ty = direção ao longo da varinha */
+    const q=[[-wd/2,-h],[wd/2,-h],[wd/2,h],[-wd/2,h]].map(([a,b])=>[c[0]+tx*a+c[2]*b,c[1]+ty*a+c[3]*b]);
+    return `<path d="M${q.map(p=>f(p[0])+','+f(p[1])).join(' L')}Z" fill="url(#${u}m)" stroke="#140a18" stroke-width="2.5" stroke-linejoin="round"/>`};
+  s+=ring(x0+6,6,2)+ring(x0+hl,8,3)+ring(x0+hl+11,8,3);
+  /* faixa entalhada em losangos antes dos anéis */
+  {const c1=at(x0+hl-16);const h=c1[4]*.55;let d='';for(let k=0;k<3;k++){const c=at(x0+hl-24+k*6);d+=`M${f(c[0])},${f(c[1]-h)} L${f(c[0]+3)},${f(c[1])} L${f(c[0])},${f(c[1]+h)} L${f(c[0]-3)},${f(c[1])}Z `}s+=`<path d="${d}" fill="${w.w==='ebano'?'#c4c6d8':'#e8b64a'}" stroke="#140a18" stroke-width="1" opacity=".9"/>`}if(w.w==='ebano')s+=ring(xt-L*.24,6,1);
+  /* pomo do cabo */
+  {const c=at(x0),y=c[1];if(w.w==='carvalho'){s+=`<ellipse cx="${x0-17}" cy="${f(y)}" rx="16" ry="14" fill="#d9a656" stroke="#140a18" stroke-width="3"/><path d="M${x0-33},${f(y)} l-6,0" stroke="#140a18" stroke-width="3" stroke-linecap="round"/><ellipse cx="${x0-21}" cy="${f(y-5)}" rx="6" ry="3.5" fill="#f6dc9c" opacity=".8"/><ellipse cx="${x0-1}" cy="${f(y)}" rx="9" ry="21" fill="#7a5028" stroke="#140a18" stroke-width="3"/>`;for(let k=-2;k<=2;k++)s+=`<circle cx="${x0-1+(k%2?2:-2)}" cy="${f(y+k*7)}" r="2" fill="#4a2e12"/>`}
+    else s+=`<ellipse cx="${x0-4}" cy="${f(y)}" rx="15" ry="26" fill="url(#${u}m)" stroke="#140a18" stroke-width="3"/><ellipse cx="${x0-7}" cy="${f(y-6)}" rx="3.5" ry="6" fill="#fff" opacity=".6"/>`}
+  /* joia do núcleo no meio do cabo */
+  {const c=at(x0+hl*.56),gx=c[0],gy=c[1];
+    /* moldura de metal da joia */
+    s+=`<ellipse cx="${f(gx)}" cy="${f(gy)}" rx="14.5" ry="16.5" fill="url(#${u}m)" stroke="#140a18" stroke-width="2.5"/>`;
+    for(let k=0;k<8;k++){const a=k*Math.PI/4;s+=`<circle cx="${f(gx+Math.cos(a)*14.5)}" cy="${f(gy+Math.sin(a)*16.5)}" r="1.8" fill="${w.w==='ebano'?'#ffffff':'#fff3b0'}" stroke="#140a18" stroke-width=".8"/>`}
+    s+=`<ellipse cx="${f(gx)}" cy="${f(gy)}" rx="9.5" ry="11.5" fill="url(#${u}j)" stroke="#140a18" stroke-width="2"/><path d="M${f(gx-5)},${f(gy-4)} L${f(gx)},${f(gy-10)} L${f(gx+5)},${f(gy-4)}" fill="none" stroke="#ffffff" stroke-width="1.2" opacity=".55"/><circle cx="${f(gx-3)}" cy="${f(gy-4)}" r="2.2" fill="#fff"/>`;
+    /* gravura do núcleo, em metal, entre o pomo e a joia */
+    const ec=at(x0+hl*.27),ex=ec[0],ey=ec[1],mc=w.w==='ebano'?'#d8dae8':'#f2c75c';
+    if(w.c==='fenix')s+=`<g stroke="#140a18" stroke-width="1" fill="${mc}"><path d="M${f(ex-12)},${f(ey+5)} C${f(ex-4)},${f(ey-9)} ${f(ex+8)},${f(ey-11)} ${f(ex+13)},${f(ey-3)} C${f(ex+5)},${f(ey-3)} ${f(ex-3)},${f(ey+1)} ${f(ex-12)},${f(ey+5)}Z"/></g><path d="M${f(ex-10)},${f(ey+4)} L${f(ex+11)},${f(ey-4)}" stroke="#140a18" stroke-width=".9"/>`;
+    if(w.c==='dragao')[[-8,0],[0,-5],[0,5],[8,0]].forEach(([dx,dy])=>s+=`<path d="M${f(ex+dx-4)},${f(ey+dy-3)} Q${f(ex+dx+4)},${f(ey+dy)} ${f(ex+dx-4)},${f(ey+dy+3)}" fill="${mc}" stroke="#140a18" stroke-width="1"/>`);
+    if(w.c==='unicornio'){s+=`<path d="M${f(ex-12)},${f(ey+4)} L${f(ex+13)},${f(ey-3)} L${f(ex-12)},${f(ey-4)}Z" fill="${mc}" stroke="#140a18" stroke-width="1"/>`;for(let k=0;k<4;k++){const t=-8+k*5.5;s+=`<path d="M${f(ex+t)},${f(ey-4+k*.2)} L${f(ex+t+3)},${f(ey+3.2-k*.55)}" stroke="#140a18" stroke-width=".8"/>`}}
+  }
+  /* detalhes de madeira por cima */
+  if(w.w==='azevinho'){const c=at(x0+hl+34),x=c[0],y=c[1];const leaf=(dx,dy,r,col)=>`<path transform="translate(${f(x+dx)},${f(y+dy)}) rotate(${r})" d="M0,0 C6,-8 18,-9 26,-2 C18,2 8,4 0,0Z" fill="${col}" stroke="#0e3a1a" stroke-width="2"/>`;
+    s+=leaf(-4,-6,-28,'#3fae5a')+leaf(-4,6,26,'#2f8e48')+`<circle cx="${f(x-6)}" cy="${f(y-1)}" r="4.5" fill="#e03a3a" stroke="#5a0a0a" stroke-width="1.5"/><circle cx="${f(x-12)}" cy="${f(y+4)}" r="4" fill="#c82a2a" stroke="#5a0a0a" stroke-width="1.5"/><circle cx="${f(x-7.5)}" cy="${f(y-2.5)}" r="1.3" fill="#fff"/>`}
+  if(w.w==='cerejeira'){const c=at(x0+hl*.8),x=c[0],y=c[1];for(let k=0;k<5;k++){const a=k*72*Math.PI/180;s+=`<ellipse cx="${f(x+Math.cos(a)*5)}" cy="${f(y+Math.sin(a)*5)}" rx="4.5" ry="3.2" transform="rotate(${k*72} ${f(x+Math.cos(a)*5)} ${f(y+Math.sin(a)*5)})" fill="#ffc2d4" stroke="#8a2a40" stroke-width="1"/>`}s+=`<circle cx="${f(x)}" cy="${f(y)}" r="2.6" fill="#ffe08a"/>`}
+  /* ponta polida, sem brilho */
+  {const c=at(xt-10),h=c[4];s+=`<path d="M${f(c[0]-c[2]*h)},${f(c[1]-c[3]*h)} Q${f(c[0]+3)},${f(c[1])} ${f(c[0]+c[2]*h)},${f(c[1]+c[3]*h)}" stroke="${P[4]}" stroke-width="1.6" fill="none" opacity=".6"/>`}
+  if(w.w==='sabugueiro'){const x=xt,y=yc(xt),star=(sx,sy,r)=>`<path d="M${f(sx)},${f(sy-r)} Q${f(sx+r*.18)},${f(sy-r*.18)} ${f(sx+r)},${f(sy)} Q${f(sx+r*.18)},${f(sy+r*.18)} ${f(sx)},${f(sy+r)} Q${f(sx-r*.18)},${f(sy+r*.18)} ${f(sx-r)},${f(sy)} Q${f(sx-r*.18)},${f(sy-r*.18)} ${f(sx)},${f(sy-r)}Z" fill="#fff6c8" stroke="#8a7a40" stroke-width=".8"/>`;
+    [[-90,-30,6],[-190,26,5],[-300,-26,6]].forEach(([dx,dy,r])=>s+=star(x+dx,yc(x+dx)+dy,r))}
+  return s+'</svg>'}
 const WCACHE={};
-function wandImg(id){if(WCACHE[id])return WCACHE[id];const w=wandParse(id);if(!w)return'';
-  const W=64,H=20,P=WPAL[w.w],C=CORES[w.c][1],px=new Map(),set=(x,y,c)=>{if(x>=0&&y>=0&&x<W&&y<H)px.set(x+','+y,c)},get=(x,y)=>px.get(x+','+y);
-  const L=Math.round(36+(w.l-23)/13*26),bend=[1.3,2.1,0,3][w.f],x0=2,xt=x0+L-1,hl=Math.round(L*.32),cy=11,slim=w.w==='salgueiro'?.6:0;
-  const yc=x=>cy-bend*Math.sin(Math.PI*(x-x0)/(L-1));
-  const thick=x=>{if(x<x0+2)return 4;if(x<x0+hl)return 5;const t=(x-x0-hl)/(L-hl);let th=3.2-t*2.2-slim;if(w.w==='sabugueiro'&&(x-x0-hl)%9===4)th+=2;return Math.max(1,Math.round(th))};
-  for(let x=x0;x<=xt;x++){const th=thick(x),top=Math.round(yc(x)-th/2);
-    for(let j=0;j<th;j++){let c=j===0?P[1]:j===th-1?P[3]:P[2];if(th>=4&&j===1)c=P[1];if(th>=5&&j===0)c=P[0];set(x,top+j,c)}}
-  const mid=x=>Math.round(yc(x)),inH=x=>x>=x0&&x<x0+hl;
-  // anéis do cabo, faixa dourada (prata no ébano) e pomo
-  const band=w.w==='ebano'?['#f0f0fa','#b8b8cc','#7a7a90']:['#fff3b0','#f2c75c','#a8741c'];
-  for(let x=x0+3;x<x0+hl-1;x+=3){const th=thick(x),top=Math.round(yc(x)-th/2);for(let j=1;j<th;j++)set(x,top+j,w.w==='ebano'&&x%6===0?band[1]:P[3])}
-  for(let k=0;k<2;k++){const x=x0+hl+k,th=thick(x)+1,top=Math.round(yc(x)-th/2);for(let j=0;j<th;j++)set(x,top+j,j===0?band[0]:j===th-1?band[2]:band[1])}
-  {const top=mid(x0)-3;for(let j=0;j<6;j++){set(x0-1,top+j,j<2?P[1]:j>3?P[3]:P[2]);set(x0,top+j,j<2?P[0]:j>3?P[3]:P[1])}}
-  if(w.w==='carvalho'){const y=mid(x0);[[-3,-2],[-3,-1],[-3,0],[-3,1],[-2,-2],[-2,-1],[-2,0],[-2,1],[-1,-2],[-1,1]].forEach(([dx,dy])=>set(x0+dx,y+dy,dx===-3?'#c8963e':'#e0b058'));[[-1,-3],[0,-3],[-1,2],[0,2],[1,-2],[1,1]].forEach(([dx,dy])=>set(x0+dx,y+dy,'#6a4422'))}
-  // gema do núcleo no meio do cabo
-  {const gx=x0+Math.round(hl/2),gy=mid(gx);set(gx,gy-1,C);set(gx+1,gy-1,C);set(gx,gy,C);set(gx+1,gy,C);set(gx,gy-1,'#ffffff')}
-  // detalhes de cada madeira
-  if(w.w==='teixo')for(let x=x0+hl+5;x<xt-4;x+=7){const y=mid(x);set(x,y,P[4]);set(x+1,y-1,P[4])}
-  if(w.w==='videira')for(let x=x0+hl+3;x<xt-2;x++){const th=thick(x),top=Math.round(yc(x)-th/2);const j=(x*1)%Math.max(2,th+1);if(j<th)set(x,top+j,P[4])}
-  if(w.w==='azevinho'){const x=x0+hl+3,y=mid(x);[[0,-2],[1,-3],[2,-3],[1,-2],[2,-2],[3,-2]].forEach(([dx,dy])=>set(x+dx,y+dy,dx>1?'#1f7a3a':'#3fae5a'));[[0,2],[1,3],[2,3],[1,2],[2,2]].forEach(([dx,dy])=>set(x+dx,y+dy,'#2f8e48'));set(x-1,y-1,'#e03a3a');set(x-1,y+1,'#e03a3a');set(x-2,y,'#ff7a6a')}
-  if(w.w==='cerejeira'){const x=x0+Math.round(hl*.75),y=mid(x);[[0,-1],[-1,0],[1,0],[0,1]].forEach(([dx,dy])=>set(x+dx,y+dy,'#ffb0c8'));set(x,y,'#ffe08a')}
-  if(w.w==='ebano'){const x=xt-Math.round(L*.25),th=thick(x),top=Math.round(yc(x)-th/2);for(let j=0;j<th;j++)set(x,top+j,band[1])}
-  // contorno
-  const cells=[...px.keys()];cells.forEach(k=>{const[x,y]=k.split(',').map(Number);[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{if(!px.has((x+dx)+','+(y+dy)))set(x+dx,y+dy,'#140a18')})});
-  // brilho da ponta na cor do núcleo
-  {const y=mid(xt);const glow=C+'99';[[1,0],[2,0],[3,0],[1,-1],[1,1],[2,-1],[2,1],[0,-2],[0,2],[1,-2],[1,2]].forEach(([dx,dy])=>{if(!get(xt+dx,y+dy)||get(xt+dx,y+dy)==='#140a18')set(xt+dx,y+dy,glow)});set(xt,y,'#ffffff');set(xt+1,y,C);
-    [[5,-3],[4,3],[6,1]].forEach(([dx,dy],i)=>set(xt+dx,y+dy,i?C:'#ffffff'));if(w.w==='sabugueiro')[[3,-4],[-6,-4],[-14,4],[7,-1]].forEach(([dx,dy])=>set(xt+dx,y+dy,'#fff6c8'))}
-  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');px.forEach((c,k)=>{const[x,y]=k.split(',').map(Number);g.fillStyle=c;g.fillRect(x,y,1,1)});
-  return WCACHE[id]=cv.toDataURL()}
+function wandImg(id){if(WCACHE[id])return WCACHE[id];const v=wandHD(id);return v?(WCACHE[id]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(v)):''}
 function wandSvg(id){const u=wandImg(id);return u?`<img class="wimg" src="${u}" alt="">`:''}
 function wandRoll(){const ks=Object.keys(WOODS).filter(k=>k!=='sabugueiro'),w=Math.random()<.03?'sabugueiro':ks[Math.floor(Math.random()*ks.length)],cs=Object.keys(CORES);
   return`${w}.${cs[Math.floor(Math.random()*3)]}.${23+Math.floor(Math.random()*14)}.${Math.floor(Math.random()*FLEX.length)}`}

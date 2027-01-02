@@ -32,8 +32,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.1;text-wrap:bal
 <meta name="theme-color" content="#1d0f36">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Fortuna Arcana"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Fortuna Arcana"><meta property="og:description" content="Jogo de cartas e apostas em Hogwarts: monte a melhor mão, use feitiços e leve o pote. Exclusivo da comunidade Hogwarts Habbo Legacy RPG.">
-<meta property="og:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701020231"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Fortuna Arcana: cartas da Fênix, do Dragão e do Basilisco sobre um corredor de Hogwarts">
-<meta property="og:url" content="https://xramenthief.github.io/fortuna-arcana/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701020231">
+<meta property="og:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701020256"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Fortuna Arcana: cartas da Fênix, do Dragão e do Basilisco sobre um corredor de Hogwarts">
+<meta property="og:url" content="https://xramenthief.github.io/fortuna-arcana/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701020256">
 <style>
 #fa-login{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at 50% 20%,#3a1d6e 0%,#1a0c2e 55%,#0b0616 100%);font-family:'Alegreya Sans',system-ui,sans-serif;color:#f0e6ff}
 #fa-login[hidden]{display:none}
@@ -61,8 +61,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.1;text-wrap:bal
 <script src="fb/firebase-auth-compat.js"></script>
 <script src="fb/firebase-firestore-compat.js"></script>
 <script src="fb/firebase-database-compat.js"></script>
-<script src="fa-config.js?v=202701020231"></script>
-<script src="fa-web.js?v=202701020231"></script>
+<script src="fa-config.js?v=202701020256"></script>
+<script src="fa-web.js?v=202701020256"></script>
 </head>
 <body>
 <div id="fa-login" role="dialog" aria-modal="true" aria-labelledby="fa-lt" hidden><div class="fl-box">
@@ -1391,10 +1391,14 @@ const G=n=>`<span class="gv"><i class="co"></i>${fmt(n)} G</span>`;
 const SUITS=[['♠','Espadas',0],['♥','Copas',1],['♦','Ouro',1],['♣','Paus',0]];
 const BOTS=['Hermione Granger','Rony Weasley','Alvo Dumbledore','Severo Snape','Minerva McGonagall','Rúbeo Hagrid','Draco Malfoy','Luna Lovegood','Sirius Black','Belatriz Lestrange','Neville Longbottom','Ninfadora Tonks','Remo Lupin','Dolores Umbridge','Gina Weasley','Gilderoy Lockhart',
   'Horácio Slughorn','Lúcio Malfoy','Régulo Black','Cho Chang','Fílio Flitwick','Sibila Trelawney','Padma Patil','Garrick Olivaras','Cedrico Diggory','Pomona Sprout','Ernesto Macmillan','Ana Abbott','Susana Bones','Justino Finch-Fletchley'];
-// [nome, aposta inicial (= passo dos aumentos), saldo inicial de cada jogador, cor do feltro, cor do feltro clara, descrição]
-const MESAS=[['Mesa Clássica',10,500,'#2a1446','#4a2678','Para começar a jornada'],['Caldeirão Furado',100,5000,'#341a10','#6e3d1d','A taverna dos apostadores'],['Cofre de Gringotes',500,25000,'#0d2620','#1f5a45','Onde os duendes guardam fortunas'],['Câmara Secreta',2000,100000,'#08191d','#15444c','Só para os mais ousados'],['Azkaban',1000,50000,'#0b1016','#2a3846','A prisão dos dementadores: Basilisco divide por 3'],['Quartel da Ordem',1000,50000,'#2a1a08','#6a4a1c','A casa da Ordem da Fênix: Fênix multiplica por 3'],['Clube de Duelos',200,10000,'#160a2e','#4a2a8a','Modo caos: feitiços sempre ligados, até 2 por partida e espera pela metade']];
+// [nome, aposta inicial (= passo dos aumentos), galeões para liberar (= fichas com que se entra e dos bots), cor do feltro, cor do feltro clara, descrição]
+// os índices 0 a 6 continuam os mesmos das versões antigas (estatísticas, torneios e mesas online); as 4 novas vêm depois, e o carrossel segue MORD
+const MESAS=[['Mesa Clássica',10,500,'#2a1446','#4a2678','Para começar a jornada'],['Caldeirão Furado',100,5000,'#341a10','#6e3d1d','A taverna dos apostadores'],['Cofre de Gringotes',800,40000,'#0d2620','#1f5a45','Onde os duendes guardam fortunas'],['Câmara Secreta',10000,500000,'#08191d','#15444c','Só para os mais ousados'],['Azkaban',1000,50000,'#0b1016','#2a3846','A prisão dos dementadores: Basilisco divide por 3'],['Quartel da Ordem',1000,50000,'#2a1a08','#6a4a1c','A casa da Ordem da Fênix: Fênix multiplica por 3'],['Clube de Duelos',200,10000,'#160a2e','#4a2a8a','Modo caos: feitiços sempre ligados, até 2 por partida e espera pela metade'],
+  ['Cabeça de Javali',300,15000,'#1a1511','#4a3c2c','A taverna suspeita de Hogsmeade'],['Salão Principal',2000,100000,'#0f1838','#2c3f7a','Velas flutuando sob o teto encantado'],['Floresta Proibida',5000,250000,'#0f1a0a','#34501f','Onde poucos têm coragem de apostar'],['Átrio do Ministério',20000,1000000,'#0e0f10','#27382f','Só para quem juntou 1 milhão de galeões']];
+/* ordem do carrossel: as 8 mesas em ordem de valor, depois a de duelos e as duas de karma */
+const MORD=[0,1,7,2,8,9,3,10,6,4,5],mOff=(k,d)=>{const N=MORD.length,i=MORD.indexOf(k);return MORD[((i<0?0:i)+d+N*4)%N]};
 /* mesas de lado: Azkaban (índice 4) pede Trevas 401+, Quartel da Ordem (5) pede Luz 401+ */
-const MESAKARMA={4:[1,401],5:[0,401]},mesaTrack=k=>['m0','m1','m2','m3','m4','m5','m6'][k]||'m0',DUELM=6,spLearned=()=>Object.keys(PROF.spl).length>0,SPNEED=4,spN=()=>Object.keys(PROF.spl).length,spOk=()=>spN()>=SPNEED,
+const MESAKARMA={4:[1,401],5:[0,401]},mesaTrack=k=>TRACKS['m'+k]?'m'+k:'m0',DUELM=6,spLearned=()=>Object.keys(PROF.spl).length>0,SPNEED=4,spN=()=>Object.keys(PROF.spl).length,spOk=()=>spN()>=SPNEED,
   spReq=()=>spOk()?'':`<div class="spreq"><span>🔒 Aprenda ${SPNEED} feitiços na Loja para liberar as mesas com feitiços, os feitiços sorteados e os torneios com feitiços.</span><b>Feitiços: ${Math.min(spN(),SPNEED)}/${SPNEED}</b><span class="bar"><i style="width:${(Math.min(spN(),SPNEED)/SPNEED*100).toFixed(0)}%"></i></span></div>`;
 
 const ic=c=>`<svg><use href="#i-${c}"/></svg>`;
@@ -1764,7 +1768,7 @@ const PACKS=[
 const KGOOD=[1,2,5,12,10,13,15,17],KDARK=[0,3,4,7,8,11,16];
 /* estatísticas: m partidas, h anfitrião, p vitórias, b maior pote, hp pontos de casa, bw vitórias só com bots, fw vitórias por desistência,
    gw galeões ganhos em potes, fe/ba vitórias com Fênix/Basilisco, cs/bs sequência atual/maior de vitórias, mm partidas por mesa, cw vitórias por combinação */
-const stBlank=()=>({tbw:0,mv:0,m:0,h:0,p:0,b:0,hp:0,bw:0,fw:0,gw:0,fe:0,ba:0,cs:0,bs:0,dw:0,mm:[0,0,0,0,0,0,0],cw:Array(20).fill(0)});
+const stBlank=()=>({tbw:0,mv:0,m:0,h:0,p:0,b:0,hp:0,bw:0,fw:0,gw:0,fe:0,ba:0,cs:0,bs:0,dw:0,mm:Array(11).fill(0),cw:Array(20).fill(0)});
 const spDate=(d=new Date())=>{let t;try{t=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(d)}catch(e){t=d.toISOString().slice(0,10)}const[y,m,dd]=t.slice(0,10).split('-').map(Number);return new Date(Date.UTC(y,m-1,dd))};
 const isoDay=u=>u.toISOString().slice(0,10);
 const seasonId=(d=new Date())=>{const u=spDate(d);u.setUTCDate(u.getUTCDate()-((u.getUTCDay()+6)%7));return isoDay(u)};
@@ -1909,7 +1913,7 @@ const DAILY=[
   {id:'ani',t:'Vença com pelo menos 2 Animais na mão',n:1,x:100,g:600,f:c=>c.won&&c.cats.filter(x=>x==='A').length>=2?1:0},
   {id:'equ',t:'Vença com pelo menos 2 Equipamentos na mão',n:1,x:100,g:600,f:c=>c.won&&c.cats.filter(x=>x==='E').length>=2?1:0},
   {id:'poc',t:'Vença com pelo menos 2 Feitiços/Poções na mão',n:1,x:100,g:600,f:c=>c.won&&c.cats.filter(x=>x==='F').length>=2?1:0},
-  {id:'grin',t:'Vença no Cofre de Gringotes ou numa mesa maior',n:1,x:150,g:1000,f:c=>c.won&&c.mesa>=2&&c.mesa<=5?1:0},
+  {id:'grin',t:'Vença no Cofre de Gringotes ou numa mesa maior',n:1,x:150,g:1000,f:c=>c.won&&c.mesa!==DUELM&&MESAS[c.mesa]&&MESAS[c.mesa][1]>=800?1:0},
   {id:'m4',t:'Vença uma partida com 4 jogadores na mesa',n:1,x:120,g:800,f:c=>c.won&&c.np>=3?1:0},
   {id:'aum3',t:'Aumente a aposta em 3 partidas',n:3,x:80,g:500,f:c=>c.raised?1:0},
   {id:'pote5',gp:'pot',t:'Vença um pote de 5× a aposta inicial da mesa',n:1,x:60,g:300,f:c=>c.won&&c.prize>=5*MESAS[c.mesa][1]?1:0},
@@ -2085,7 +2089,7 @@ function kbar(){const b=kBem(),m=kMal(),pc=b/5,r=kRank();
 const ANOS=[0,4000,10000,22000,40000,66000,100000];   // XP total para chegar a cada ano
 const yearOf=x=>ANOS.filter(t=>nz(x)>=t).length;
 function xpInfo(){const x=nz(PROF.xp),y=yearOf(x);if(y>=7)return{y,cur:x-ANOS[6],need:0,pct:100};const a=ANOS[y-1],b=ANOS[y];return{y,cur:x-a,need:b-a,pct:Math.round((x-a)/(b-a)*100)}}
-const XPMESA=[1,1.5,2,3,2.5,2.5,1.5],XPACH={b:25,p:75,o:150};
+const XPMESA=[1,1.5,2,3.5,2.5,2.5,1.5,1.75,2.5,3,4],XPACH={b:25,p:75,o:150};
 function xpPop(n){const el=document.querySelector('#me')||document.body,r=el.getBoundingClientRect(),b=document.createElement('div');b.className='xpop';b.textContent=`+${fmt(n)} XP`;
   b.style.left=Math.max(40,Math.min(innerWidth-40,r.left+r.width/2))+'px';b.style.top=Math.max(80,r.top+20)+'px';document.body.appendChild(b);setTimeout(()=>b.remove(),2200)}
 function gainXP(n,why){n=Math.round(nz(n));if(!n)return;const y0=yearOf(PROF.xp);PROF.xp=nz(PROF.xp)+n;const y1=yearOf(PROF.xp);carXP(n);
@@ -2290,7 +2294,7 @@ function cosmAch(){if(Object.keys(DECKS).some(k=>dkSeen(k)>=54))unlock('dkalbum'
   if(tbN())unlock('tb1');if(tbN()>=5)unlock('tb5');if(tbN()>=13)unlock('tb13');if(nz(PROF.st.tbw)>=25)unlock('tbvit')}
 function achGold(v){v=Math.max(nz(v),WALLET);[[5000,'g5k'],[25000,'g25k'],[100000,'g100k'],[500000,'g500k'],[1000000,'g1m']].forEach(([n,id])=>{if(v>=n)unlock(id)})}
 
-const need=k=>Math.round(MESAS[k][2]*1.2),karmaOk=k=>{const q=MESAKARMA[k];return!q||250+(PROF.kx[q[0]]||0)>=q[1]},unl=k=>k===0||WALLET>=need(k)&&karmaOk(k)&&(k!==DUELM||spOk());
+const need=k=>MESAS[k][2],karmaOk=k=>{const q=MESAKARMA[k];return!q||250+(PROF.kx[q[0]]||0)>=q[1]},unl=k=>k===0||WALLET>=need(k)&&karmaOk(k)&&(k!==DUELM||spOk());
 // galeões de referência de cada mesa: 1.000 na Clássica e o valor de desbloqueio nas outras; bots recebem esse valor ±10%
 const baseFor=k=>k===0?START:need(k);
 /* REST = galeões que ficaram fora da mesa (na bolsa); WALLET continua sendo o total (bolsa + fichas na mesa) */
@@ -2543,7 +2547,9 @@ function legPull(s,k,g){if(g.pre)return g.pre.shift()||null;
   if(g.hi)return take(c=>!c.jk&&cardLv(c)>=3);
   if(g.lo>0){g.lo--;return take(c=>!c.jk&&cardLv(c)===1)}
   return null}
-const MESABOTS={4:['Severo Snape','Draco Malfoy','Belatriz Lestrange','Dolores Umbridge','Lúcio Malfoy'],5:['Alvo Dumbledore','Minerva McGonagall','Rúbeo Hagrid','Sirius Black','Remo Lupin','Neville Longbottom','Ninfadora Tonks','Hermione Granger','Rony Weasley','Gina Weasley','Fílio Flitwick','Pomona Sprout','Cedrico Diggory']};
+const MESABOTS={7:['Sirius Black','Régulo Black','Belatriz Lestrange','Remo Lupin','Ninfadora Tonks','Sibila Trelawney','Lúcio Malfoy','Rony Weasley','Gilderoy Lockhart','Draco Malfoy'],
+  9:['Rúbeo Hagrid','Luna Lovegood','Neville Longbottom','Pomona Sprout','Remo Lupin','Cedrico Diggory','Sibila Trelawney','Ninfadora Tonks','Gina Weasley'],
+  10:['Dolores Umbridge','Lúcio Malfoy','Susana Bones','Minerva McGonagall','Alvo Dumbledore','Ernesto Macmillan','Horácio Slughorn','Severo Snape'],4:['Severo Snape','Draco Malfoy','Belatriz Lestrange','Dolores Umbridge','Lúcio Malfoy'],5:['Alvo Dumbledore','Minerva McGonagall','Rúbeo Hagrid','Sirius Black','Remo Lupin','Neville Longbottom','Ninfadora Tonks','Hermione Granger','Rony Weasley','Gina Weasley','Fílio Flitwick','Pomona Sprout','Cedrico Diggory']};
 const BOTID={'Hermione Granger':['g','b2'],'Rony Weasley':['g','b1'],'Alvo Dumbledore':['g','b8'],'Severo Snape':['s','d5'],'Minerva McGonagall':['g','b7'],'Rúbeo Hagrid':['g','b6'],
   'Draco Malfoy':['s','d2'],'Luna Lovegood':['c',''],'Sirius Black':['g','b5'],'Belatriz Lestrange':['s','d6'],'Neville Longbottom':['g','b4'],'Ninfadora Tonks':['l','b3'],
   'Remo Lupin':['g','b4'],'Dolores Umbridge':['s','d4'],'Gina Weasley':['g','b1'],'Gilderoy Lockhart':['c',''],
@@ -2628,7 +2634,7 @@ function render(){
   if(a&&a.kind==='bet'){const st=M().step,canR=a.cap>=a.cur+st&&!a.nr;if(a.nr)h+='<span class="hint">Expelliarmus: você não pode aumentar nesta rodada.</span>';if(a.nf)h+='<span class="hint">Rictusempra: você não pode desistir nesta rodada.</span>';
     h+=a.owe?`<button class="btn" data-a="call">Pagar ${G(a.owe)}${a.owe>=me.bal?' (all-in)':''}</button>`:a.mo?'':`<button class="btn alt" data-a="check">Passar</button>`;
     if(a.mo)h+='<span class="hint up">Modo Pressão: quem abre a 2ª rodada precisa aumentar (ou desistir).</span>';
-    if(canR)h+=`<div class="raise"><button class="btn alt sm" data-a="dn" ${S.to<=a.cur+st?'disabled':''} aria-label="Menos ${st}">−${st}</button><button class="btn" data-a="raise">Aumentar ${a.cur?'<span class="rp">para </span>':''}${G(S.to)}</button><button class="btn alt sm" data-a="up" ${S.to+st>a.cap?'disabled':''} aria-label="Mais ${st}">+${st}</button><button class="btn alt sm" data-a="up50" ${S.to+5*st>a.cap?'disabled':''}>+${fmt(5*st)}</button><button class="btn alt sm" data-a="max" ${S.to===a.cap?'disabled':''}>Máx.</button></div>`;
+    if(canR)h+=`<div class="raise"><button class="btn alt sm" data-a="dn" ${S.to<=a.cur+st?'disabled':''} aria-label="Menos ${fmt(st)}">−${fmt(st)}</button><button class="btn" data-a="raise">Aumentar ${a.cur?'<span class="rp">para </span>':''}${G(S.to)}</button><button class="btn alt sm" data-a="up" ${S.to+st>a.cap?'disabled':''} aria-label="Mais ${fmt(st)}">+${fmt(st)}</button><button class="btn alt sm" data-a="up50" ${S.to+5*st>a.cap?'disabled':''}>+${fmt(5*st)}</button><button class="btn alt sm" data-a="max" ${S.to===a.cap?'disabled':''}>Máx.</button></div>`;
     if(!a.nf)h+=`<button class="btn danger" data-a="fold">Desistir</button>`;
     if(canR&&a.cap<me.bal+me.rb)h+=`<div class="hint cap">Máximo da rodada: ${G(a.cap)}<span class="hx"> (o maior saldo entre os rivais)</span>.</div>`}
   else if(pick){const n=S.sel.size;h+=`<button class="btn" data-a="swap">${n?`Trocar ${n} carta${n>1?'s':''}`:'Manter minha mão'}</button>`;if(n)h+='<button class="btn alt" data-a="clear">Limpar seleção</button>'}
@@ -2760,11 +2766,11 @@ document.addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRi
 let MV=0;
 function mesaCard(k,full){const[n,an,stt,f1,f2,d]=MESAS[k],L=!unl(k);
   return`<button type="button" data-v="${k}" class="${L?'lock':''}" aria-pressed="${CFG.mesa===k&&!L}" ${L?'aria-disabled="true"':''} style="--f1:${f1};--f2:${f2}"><b>${n}</b>${full?`<em>${d}</em><span>Aposta inicial e aumentos: ${G(an)}, sobem a cada ${PER} partidas</span><span>Oponentes começam com cerca de ${G(baseFor(k))}</span>`:`<span>Aposta e aumentos: ${G(an)}</span>`}${L?`<i class="chains"></i><i class="pad"></i><span class="req">Trancada · ${!karmaOk(k)?`precisa de ${MESAKARMA[k][0]?'Trevas':'Luz'} ${MESAKARMA[k][1]} e `:'precisa de '}${G(need(k))}${k===DUELM&&!spOk()?` e ${SPNEED} feitiços aprendidos (${Math.min(spN(),SPNEED)}/${SPNEED})`:''}</span>${full?`<span class="bar"><i style="width:${Math.min(100,WALLET/need(k)*100).toFixed(1)}%"></i></span>`:''}${full&&k===DUELM&&!spOk()?`<span class="bar" title="Feitiços: ${Math.min(spN(),SPNEED)}/${SPNEED}"><i style="width:${(Math.min(spN(),SPNEED)/SPNEED*100).toFixed(0)}%"></i></span>`:''}`:''}</button>`}
-function mesaCar(full){const N=MESAS.length,k=MV,p=(k+N-1)%N,q=(k+1)%N,pk=(i,c)=>`<button type="button" class="mpk ${c}${unl(i)?'':' lk'}" data-car="${c==='l'?-1:1}" tabindex="-1" aria-hidden="true" style="--f1:${MESAS[i][3]};--f2:${MESAS[i][4]}"><b>${MESAS[i][0]}</b></button>`;
+function mesaCar(full){const N=MORD.length,k=MV,pos=Math.max(0,MORD.indexOf(k)),p=mOff(k,-1),q=mOff(k,1),pk=(i,c)=>`<button type="button" class="mpk ${c}${unl(i)?'':' lk'}" data-car="${c==='l'?-1:1}" tabindex="-1" aria-hidden="true" style="--f1:${MESAS[i][3]};--f2:${MESAS[i][4]}"><b>${MESAS[i][0]}</b></button>`;
   return`<div class="mcar" data-full="${full?1:0}"><div class="mstage">${pk(p,'l')}${pk(q,'r')}<div class="mesas one" data-k="mesa">${mesaCard(k,full)}</div></div>
-  <div class="mnav"><button type="button" class="mca" data-car="-1" aria-label="Mesa anterior: ${MESAS[p][0]}">‹</button><div class="mdots" role="group" aria-label="Mesas">${MESAS.map((m,i)=>`<button type="button" data-cari="${i}" class="${i===k?'on':''}${unl(i)?'':' lk'}" aria-label="${m[0]}${unl(i)?'':' (trancada)'}" aria-current="${i===k}"></button>`).join('')}</div><button type="button" class="mca" data-car="1" aria-label="Próxima mesa: ${MESAS[q][0]}">›</button></div>
-  <p class="mcn">Mesa ${k+1} de ${N}${unl(k)?'':' · trancada'}</p></div>`}
-function carGo(n,dir,foc){const N=MESAS.length,c=$('#box .mcar');if(!c)return;MV=((n%N)+N)%N;c.outerHTML=mesaCar(c.dataset.full==='1');
+  <div class="mnav"><button type="button" class="mca" data-car="-1" aria-label="Mesa anterior: ${MESAS[p][0]}">‹</button><div class="mdots" role="group" aria-label="Mesas">${MORD.map(i=>{const m=MESAS[i];return`<button type="button" data-cari="${i}" class="${i===k?'on':''}${unl(i)?'':' lk'}" aria-label="${m[0]}${unl(i)?'':' (trancada)'}" aria-current="${i===k}"></button>`}).join('')}</div><button type="button" class="mca" data-car="1" aria-label="Próxima mesa: ${MESAS[q][0]}">›</button></div>
+  <p class="mcn">Mesa ${pos+1} de ${N}${unl(k)?'':' · trancada'}</p></div>`}
+function carGo(n,dir,foc){const c=$('#box .mcar');if(!c)return;MV=MESAS[n]?n:0;c.outerHTML=mesaCar(c.dataset.full==='1');
   const nc=$('#box .mcar .mesas');if(nc&&dir){nc.classList.add(dir>0?'sr':'sl')}
   if(foc){const f=$(`#box .mcar ${foc}`);if(f)f.focus({preventScroll:true})}
   const ok=unl(MV);if(ok&&CFG.mesa!==MV){CFG.mesa=MV;applyMesa();try{localStorage.setItem('fa-cfg',JSON.stringify(CFG))}catch(_){}}
@@ -2802,7 +2808,7 @@ let geminio=[],OWNER=false;
 $('#box').addEventListener('click',e=>{if(SCREEN==='start'&&OWNER&&e.target.closest('.wal')){const n=Date.now();geminio=geminio.filter(x=>n-x<2500);geminio.push(n);
     if(geminio.length>=5){geminio=[];WALLET+=150000;saveW();SFX.play('coins',7);SFX.play('magic');showStart('Feitiço Geminio! Seus galeões se multiplicaram: +150.000 G.');achGold(WALLET);FX.banner('Feitiço Geminio','+150.000 G','Seus galeões se multiplicaram','#f2c75c')}
     else SFX.play('select');return}
-  const cr=e.target.closest('.mcar [data-car],.mcar [data-cari]');if(cr){SFX.unlock();SFX.play('click');if(cr.dataset.cari!=null){const n=+cr.dataset.cari;if(n!==MV)carGo(n,n>MV?1:-1,`[data-cari="${n}"]`)}else{const d=+cr.dataset.car;carGo(MV+d,d,cr.classList.contains('mca')?`.mca[data-car="${d}"]`:'')}return}
+  const cr=e.target.closest('.mcar [data-car],.mcar [data-cari]');if(cr){SFX.unlock();SFX.play('click');if(cr.dataset.cari!=null){const n=+cr.dataset.cari;if(n!==MV)carGo(n,MORD.indexOf(n)>MORD.indexOf(MV)?1:-1,`[data-cari="${n}"]`)}else{const d=+cr.dataset.car;carGo(mOff(MV,d),d,cr.classList.contains('mca')?`.mca[data-car="${d}"]`:'')}return}
   const v=e.target.closest('[data-k] [data-v]');SFX.unlock();
   const jb=e.target.closest('[data-join]');if(jb){if(!jb.disabled){SFX.play('click');joinTable(jb.dataset.join,jb.dataset.hp)}return}
   if(v&&v.parentNode.dataset.k==='bots'){SFX.play('click');NET.bots=v.dataset.v==='1';showWait();return}
@@ -2981,6 +2987,47 @@ TRACKS.m3.b={chords:'G# C# Fm G Cm G# Fm G',lead:[['D#5',2],['C5',2],['F5',2],['
 TRACKS.m4.b={chords:'A# Gm Dm A A# Gm A A',lead:[['F5',2],['D5',1],['F5',1],['A#5',3],['A5',1],['A5',2],['F5',2],['E5',3],['C#5',1],['D5',1],['F5',1],['A#5',2],['D6',2],['A#5',1],['G5',1],['A5',2],['G5',1],['E5',1],['C#5',3],['E5',1]]};
 TRACKS.m5.b={chords:'Dm A# F C Dm A# C C',lead:[['A5',1.5],['F5',.5],['D5',2],['F5',1],['A#5',1],['D6',2],['C6',1.5],['A5',.5],['F5',2],['G5',1],['C6',1],['E6',2],['F6',1.5],['E6',.5],['D6',1],['A5',1],['A#5',1],['D6',1],['F6',2],['E6',1],['D6',1],['C6',1],['A#5',1],['G5',3],['C5',1]]};
 TRACKS.m6.b={chords:'Dm Am E Am Dm F E E',lead:[['D6',.5],['A5',.5],['F5',.5],['A5',.5],['D6',1],['F6',1],['E6',.5],['C6',.5],['A5',.5],['C6',.5],['E6',2],['G#5',.5],['B5',.5],['E6',1],['D6',1],['B5',1],['C6',1.5],['B5',.5],['A5',2],['F5',.5],['A5',.5],['D6',.5],['F6',.5],['E6',1],['D6',1],['C6',.5],['A5',.5],['F5',.5],['A5',.5],['C6',1],['F6',1],['E6',1],['D6',.5],['C6',.5],['B5',1],['G#5',1],['E5',.5],['G#5',.5],['B5',.5],['D6',.5],['E6',2]]};
+/* mesas novas: Cabeça de Javali, Salão Principal, Floresta Proibida e Átrio do Ministério */
+TRACKS.m7={name:'Taverna Sombria',upm:96,bar:4,leadWave:'p50',altWave:'tri',altOct:1,leadVol:.13,gate:.92,vib:1,echo:[1,.35,.35],
+  lead:[['E4',1],['G4',.5],['A4',.5],['A#4',.5],['B4',1.5],['D5',1],['B4',1],['G4',1],['E4',1],['A4',1.5],['C5',.5],['E5',1],['D5',1],['B4',2],['G4',1],['E4',1],
+    ['C5',1],['E5',.5],['D5',.5],['C5',1],['B4',1],['A4',.5],['B4',.5],['D#5',1],['F#5',1],['D#5',1],['E5',2],['B4',1],['G4',1],['F#4',1],['A4',1],['B4',2],
+    ['E5',1],['G5',.5],['F#5',.5],['E5',1],['D5',1],['B4',1],['D5',.5],['B4',.5],['A4',1],['G4',1],['A4',1],['C5',1],['E5',1],['G5',1],['F#5',1.5],['E5',.5],['C5',2],
+    ['G4',1],['C5',1],['E5',1],['G5',1],['F#5',1],['E5',.5],['D5',.5],['A4',2],['B4',1],['D#5',1],['F#5',1],['A5',1],['F#5',1],['D#5',1],['B4',2],['R',2]],
+  chords:'Em Em Am Em C B Em B Em Em Am Am C D B B',
+  tones:{Em:['E3','G3','B3'],Am:['A2','C3','E3'],C:['C3','E3','G3'],B:['B2','D#3','F#3'],D:['D3','F#3','A3']},roots:{Em:'E2',Am:'A1',C:'C2',B:'B1',D:'D2'},
+  bass:[[0,1,.9],[1,1,.5],[2,1,.8],[3,1,.5]],arp:{step:1,pat:[0,1,2,1],vol:.035,wave:'tri'},drums:[[0,'k'],[2,'s'],[3.5,'h']]};
+TRACKS.m8={name:'Banquete no Salão',upm:168,bar:3,leadWave:'p25',altWave:'p50',altOct:1,leadVol:.15,gate:.85,vib:1,echo:[.75,.22,.25],
+  lead:[['D5',1],['G5',1],['B5',1],['A5',1.5],['G5',.5],['D5',1],['E5',1],['G5',1],['C6',1],['B5',1],['A5',1],['F#5',1],
+    ['G5',1],['B5',.5],['A5',.5],['G5',1],['E5',1],['G5',1],['B5',1],['C6',1.5],['B5',.5],['A5',1],['F#5',1],['A5',1],['D6',1],
+    ['B5',1],['D6',1],['B5',1],['A5',.5],['B5',.5],['A5',1],['G5',1],['E5',1],['C6',1],['E6',1],['C6',1],['A5',1],['E5',1],
+    ['D5',1],['G5',1],['B5',1],['A5',1],['F#5',1],['D5',1],['G5',1.5],['A5',.5],['B5',1],['G5',3],['R',3]],
+  chords:'G G C D G Em C D G G C Am G D G G',
+  tones:{G:['G3','B3','D4'],C:['C3','E3','G3'],D:['D3','F#3','A3'],Em:['E3','G3','B3'],Am:['A2','C3','E3']},roots:{G:'G2',C:'C2',D:'D2',Em:'E2',Am:'A1'},
+  bass:[[0,1,.9],[1,1,.4],[2,1,.4]],arp:{at:[1,2],pat:[1,2],vol:.045},drums:[[0,'k'],[1,'h'],[2,'h']]};
+TRACKS.m9={name:'Trilha da Floresta',upm:100,bar:4,leadWave:'tri',altWave:'p25',altOct:1,leadVol:.2,gate:.95,vib:1,echo:[1.5,.4,.42],hiss:true,
+  lead:[['A4',2],['C5',1],['E5',1],['D5',1.5],['C5',.5],['B4',2],['G4',1],['B4',1],['D5',2],['E5',3],['A4',1],
+    ['F4',1],['A4',1],['C5',1],['F5',1],['E5',1.5],['D5',.5],['C5',2],['B4',1],['G#4',1],['E4',2],['G#4',1],['B4',1],['E5',2],
+    ['A5',2],['G5',1],['E5',1],['C5',1],['D5',1],['E5',2],['D5',1],['B4',1],['G4',2],['A4',1],['C5',1],['E5',1],['A5',1],
+    ['C6',2],['A5',1],['F5',1],['B5',1.5],['A5',.5],['G5',1],['D5',1],['E5',1],['C5',1],['A4',2],['A4',4],['R',4]],
+  chords:'Am Am G Am F F E E Am Am G Am F G Am Am',
+  tones:{Am:['A2','C3','E3'],G:['G2','B2','D3'],F:['F2','A2','C3'],E:['E2','G#2','B2']},roots:{Am:'A1',G:'G1',F:'F1',E:'E1'},
+  bass:[[0,1.5,1.2],[1.5,1,.6],[2.5,1.5,.9]],arp:{step:.5,pat:[0,2,1,2],vol:.03,wave:'tri'},drums:[[0,'k'],[1.5,'k'],[2.5,'k'],[3,'h'],[3.5,'h']]};
+TRACKS.m10={name:'Marcha do Ministério',upm:112,bar:4,leadWave:'p25',altWave:'tri',altOct:1,leadVol:.17,gate:.82,vib:1,echo:[.75,.2,.22],
+  lead:[['G4',1],['C5',.75],['C5',.25],['E5',1],['G5',1],['C6',2],['G5',1],['E5',1],['F5',1],['A5',.75],['A5',.25],['C6',1],['A5',1],['G5',2],['E5',1],['C5',1],
+    ['D5',1],['G5',.75],['G5',.25],['B5',1],['D6',1],['C6',1],['B5',1],['A5',1],['G5',1],['E5',1],['G5',1],['C6',1],['E6',1],['D6',2],['C6',2],
+    ['A5',1],['C6',.75],['A5',.25],['F5',1],['A5',1],['G5',1],['F5',1],['E5',1],['D5',1],['E5',1],['G5',.75],['E5',.25],['C5',1],['E5',1],['A5',2],['E5',1],['C5',1],
+    ['D5',1],['F5',1],['A5',1],['D6',1],['B5',1.5],['A5',.5],['G5',1],['F5',1],['E5',1],['G5',1],['C6',1],['G5',1],['C6',3],['G4',1],['R',1]],
+  chords:'C C F C G G C C F F C Am Dm G C C',
+  tones:{C:['C3','E3','G3'],F:['F3','A3','C4'],G:['G3','B3','D4'],Am:['A2','C3','E3'],Dm:['D3','F3','A3']},roots:{C:'C2',F:'F2',G:'G2',Am:'A1',Dm:'D2'},
+  bass:[[0,1,.9],[1,1,.6],[2,1,.9],[3,1,.6]],arp:{step:.5,pat:[0,1,2,1],vol:.03},drums:[[0,'k'],[1,'s'],[2,'k'],[3,'s'],[3.5,'s']]};
+TRACKS.m7.hd={mix:0.98,lead:'reed',alt:'epiano',arp:'bell',av:1.2,bass:'pizz',bv:.2,pad:'pad',pv:.03,lv:1.4,rv:2.8,wet:.35};
+TRACKS.m8.hd={mix:1.0,lead:'flute',alt:'strings',arp:'harp',av:2,bass:'bass',bv:.18,pad:'strings',pv:.025,lv:1.2,wet:.3};
+TRACKS.m9.hd={mix:0.72,lead:'flute',alt:'reed',arp:'harp',av:1.4,bass:'bassl',bv:.16,pad:'pad',pv:.035,lv:1.3,rv:3,wet:.4,drums:[[0,'t'],[0,'k'],[1.5,'t'],[2.5,'k'],[3,'t']]};
+TRACKS.m10.hd={mix:1.04,lead:'brass',alt:'strings',arp:'harp',av:2,bass:'bass',bv:.2,pad:'strings',pv:.025,lv:1.2,wet:.28,drums:[[0,'t'],[0,'k'],[1,'s'],[2,'k'],[3,'s'],[3.5,'s'],[3.75,'s']]};
+TRACKS.m7.b={chords:'Am Am Em Em C B Em B',lead:[['A4',1],['C5',1],['E5',1.5],['D5',.5],['C5',2],['A4',2],['B4',1],['E5',1],['G5',1],['F#5',1],['E5',3],['B4',1],['C5',1],['E5',1],['G5',1],['E5',1],['D#5',2],['F#5',2],['E5',1.5],['D5',.5],['B4',1],['G4',1],['F#4',2],['B4',2]]};
+TRACKS.m8.b={chords:'C C G G Am D G G',lead:[['E5',1],['G5',1],['C6',1],['B5',1.5],['A5',.5],['G5',1],['D5',1],['G5',1],['B5',1],['A5',1],['G5',1],['D5',1],['C5',1],['E5',1],['A5',1],['F#5',1],['A5',1],['D6',1],['B5',1.5],['A5',.5],['G5',1],['G5',3]]};
+TRACKS.m9.b={chords:'F G Em Am F G E E',tones:{Em:['E3','G3','B3']},roots:{Em:'E1'},lead:[['C5',1],['F5',1],['A5',2],['B4',1],['D5',1],['G5',2],['E5',1.5],['D5',.5],['B4',2],['A4',1],['C5',1],['E5',2],['F5',1],['A5',1],['C6',1],['A5',1],['G5',1],['B5',1],['D6',2],['B5',1],['G#5',1],['E5',2],['G#4',2],['B4',2]]};
+TRACKS.m10.b={chords:'Am Am F F C C G G',lead:[['A5',1],['C6',.75],['A5',.25],['E5',1],['A5',1],['C6',2],['B5',1],['A5',1],['F5',1],['A5',1],['C6',1],['F6',1],['E6',2],['C6',2],['G5',1],['C6',.75],['G5',.25],['E5',1],['G5',1],['E6',2],['D6',1],['C6',1],['B5',1],['D6',1],['G6',1],['F6',1],['D6',3],['G5',1]]};
 TRACKS.c1.b={chords:'Am Em F C Dm G Em G',tones:{Em:['B3','E4','G4'],Dm:['A3','D4','F4']},roots:{Em:'E2',Dm:'D2'},lead:[['C6',1],['A5',1],['E5',1],['A5',1],['B5',1.5],['G5',.5],['E5',2],['A5',1],['C6',1],['F6',1],['E6',1],['E6',1.5],['D6',.5],['C6',2],['D6',1],['A5',1],['F5',1],['A5',1],['B5',1],['D6',1],['G6',1.5],['F6',.5],['E6',1],['D6',1],['B5',1],['G5',1],['D6',2],['B5',1],['G5',1]]};
 TRACKS.c2.b={chords:'Dm A# F C Gm A# C C',lead:[['F5',1.5],['E5',.5],['D5',1],['D5',1],['F5',1],['A#5',1],['C6',2],['A5',1],['G5',1.5],['A5',.5],['G5',1],['A#5',1],['A5',1],['G5',1],['F5',1],['G5',1],['A#5',1],['C6',1.5],['A#5',.5],['G5',1],['E5',3]]};
 TRACKS.c3.b={chords:'C Am B Em C Am B B',lead:[['G5',2],['E5',2],['C6',2],['R',1],['A5',1],['D#6',2],['B5',1],['F#5',1],['G5',3],['R',1],['E6',2],['C6',1],['G5',1],['A5',2],['E5',1],['C6',1],['B5',1],['A5',1],['F#5',1],['D#5',1],['B4',3],['R',1]]};
@@ -3154,13 +3201,13 @@ const MUS=(()=>{let on=true,timer=0,ctx=null,out=null,echo=null,waves={},t0=0,id
 })();
 const feUI=()=>CFG.mesa===DUELM?'<div class="lbl">Feitiços de mesa</div><p class="fine">Modo caos: feitiços sempre ligados, até 2 por partida (1 por rodada), espera pela metade e só 1 aumento por rodada.</p>':(()=>{const ok=spOk();if(!ok)CFG.fe=0;return`<div class="lbl">Feitiços de mesa</div><div class="seg" data-k="fe">${[[0,'Sem feitiços'],[1,'Meu grimório'],[2,'Sorteados']].map(([v,t])=>`<button type="button" data-v="${v}" class="${v&&!ok?'lock':''}" ${v&&!ok?'aria-disabled="true"':''} aria-pressed="${CFG.fe===v}">${v&&!ok?'🔒 ':''}${t}</button>`).join('')}</div>${ok?`<p class="fine">Sorteados: cada um recebe 4 feitiços aleatórios, trocados a cada ${RSPN} partidas. Seu grimório não é usado e volta igual depois.</p>`:spReq()}`})();
 /* música do menu: a padrão ou a de qualquer mesa já liberada (jogada ao menos uma vez ou aberta agora) */
-const trkOk=k=>k==='menu'||(/^c([1-9]|1[0-2])$/.test(k)&&!!PROF.cp.done1)||(/^m[0-6]$/.test(k)&&(()=>{const i=+k[1];return i===0||unl(i)||nz((PROF.st.mm||[])[i])>0})());
+const trkOk=k=>k==='menu'||(/^c([1-9]|1[0-2])$/.test(k)&&!!PROF.cp.done1)||(/^m(\d|10)$/.test(k)&&(()=>{const i=+k.slice(1);return i===0||unl(i)||nz((PROF.st.mm||[])[i])>0})());
 const menuTrack=()=>PROF.mt&&TRACKS[PROF.mt]&&trkOk(PROF.mt)?PROF.mt:'menu';
 const TRKINFO={menu:'Música padrão do menu',c1:'As partidas com os amigos',c2:'A sala de Aritmancia',c3:'O guichê atrás do quadro',c4:'O duelo contra o Agiotto',c5:'A vila de Hogsmeade',c6:'O Três Vassouras',c7:'O jogo de quadribol',c8:'A aula de Defesa',c9:'A ronda à noite',c10:'O treino com a Eleanor',c11:'A lenda do Banqueiro de Almas',c12:'Os corredores do castelo'};
-function trkPick(){const cur=menuTrack(),G3=[['Castelo',['menu']],['Mesas',['m0','m1','m2','m3','m4','m5','m6']],['Campanha · Capítulo I',['c1','c2','c3','c4','c5','c6','c7','c8','c9','c10','c11','c12']]];
-  const item=k=>{const ok=trkOk(k),on=k===cur,i=/^m\d$/.test(k)?+k[1]:-1,sub=i>=0?MESAS[i][0]:TRKINFO[k],lock=k[0]==='c'?'Conclua o Capítulo I':i>=0?'Libere a mesa '+MESAS[i][0]:'';
+function trkPick(){const cur=menuTrack(),G3=[['Castelo',['menu']],['Mesas',MORD.map(i=>'m'+i)],['Campanha · Capítulo I',['c1','c2','c3','c4','c5','c6','c7','c8','c9','c10','c11','c12']]];
+  const item=k=>{const ok=trkOk(k),on=k===cur,i=/^m\d+$/.test(k)?+k.slice(1):-1,sub=i>=0?MESAS[i][0]:TRKINFO[k],lock=k[0]==='c'?'Conclua o Capítulo I':i>=0?'Libere a mesa '+MESAS[i][0]:'';
     return`<button type="button" class="trk ${on?'on':''}" ${ok?`data-trk="${k}"`:'disabled'} aria-pressed="${on}"><span class="trki" aria-hidden="true">${on&&MUS.on?'<i></i><i></i><i></i>':ok?'♪':'🔒'}</span><span class="trkt"><b>${ok?TRACKS[k].name:'???'}</b><small>${ok?sub:lock}</small></span></button>`};
-  const n=Object.keys(TRKINFO).length+7,got=G3.flatMap(g=>g[1]).filter(trkOk).length;
+  const n=Object.keys(TRKINFO).length+MESAS.length,got=G3.flatMap(g=>g[1]).filter(trkOk).length;
   $('#cfb').innerHTML=COR+`<div class="trkp"><h2>Músicas</h2><p class="trksub">A música escolhida toca no menu e nas telas fora da mesa. Nas mesas e na campanha, cada lugar tem a sua.</p>
   <div class="trknow"><span class="trkeq ${MUS.on?'':'off'}" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div><small>${MUS.on?'Tocando agora':'Música desligada'}</small><b>${TRACKS[cur].name}</b><small id="trkrndt">${MRND?'Aleatória: ligada':'Aleatória: desligada'}</small></div>${trkCtl(1)}<button class="btn alt sm" id="trkmus" type="button">${MUS.on?'Desligar música':'Ligar música'}</button></div>
   ${G3.map(([t,L])=>`<div class="trkg"><div class="lbl">${t} <small>${L.filter(trkOk).length}/${L.length}</small></div><div class="trks">${L.map(item).join('')}</div></div>`).join('')}
@@ -3791,7 +3838,7 @@ function myCard(){seasonRoll();const[fsid,fsn]=spFav(PROF.spc);const cc=carCur()
   an:achN(),ao:achT('o'),ap:achT('p'),ab:achT('b'),sn:seenN(),cb:Object.keys(PROF.combos).length,lb:libN(),tn:Object.keys(PROF.tt).length}}
 function docCard(x){const f=x.pf&&typeof x.pf==='object'?x.pf:{},arr=(a,n)=>Array.from({length:n},(_,i)=>Array.isArray(a)?nz(a[i]):0);
   return{cr:CARS[x.cr]?x.cr:'',cd:Math.max(0,Math.min(4,nz(x.cd)|0)),cf:x.cf?1:0,gd:x.gd?1:0,vit:vitOk(x.vit),rl:relUnpack(x.rl),id:uidOk(x.id)?x.id:'',fs:SPELLS[x.fs]?x.fs:'',fn:nz(x.fn),ft:nz(x.ft),gb:Array.isArray(x.gb)?x.gb.slice(0,4).map(y=>SPELLS[y]?y:''):['','','',''],tw:nz(x.tw),tp:nz(x.tp),wd:wandParse(x.wd)?x.wd:'',fm:FRAMES[x.fm]?x.fm:'',av:AVATARS[x.av]?x.av:'',pe:PETSHOP[x.pe]?x.pe:'',nm:clean(x.nm)||'Bruxo(a)',rn:clean(x.rn||''),hv:x.hv?1:0,c:CASAS[x.c]?x.c:'',ti:TITLES[x.ti]?x.ti:'',xp:nz(x.x),k:Math.max(-250,Math.min(250,Math.round(Number(x.k)||0))),w:nz(x.w),
-    st:{mv:nz(f.mv),m:nz(x.m),p:nz(x.p),b:nz(x.b),hp:nz(x.hp),fw:nz(f.fw),bs:nz(f.bs),cs:nz(f.cs),gw:nz(f.gw),fe:nz(f.fe),ba:nz(f.ba),mm:arr(f.mm,7),cw:arr(f.cw,20)},
+    st:{mv:nz(f.mv),m:nz(x.m),p:nz(x.p),b:nz(x.b),hp:nz(x.hp),fw:nz(f.fw),bs:nz(f.bs),cs:nz(f.cs),gw:nz(f.gw),fe:nz(f.fe),ba:nz(f.ba),mm:arr(f.mm,11),cw:arr(f.cw,20)},
     sp:x.ss===seasonId()?nz(x.sp):0,cups:Array.isArray(f.cl)?f.cl.filter(y=>SEAS.test(y)):[],cn:nz(f.cu),an:nz(f.an),ao:nz(x.ao),ap:nz(x.ap),ab:nz(x.ab),sn:nz(f.sn),cb:nz(f.cb),lb:nz(f.lb),tn:nz(f.tn)}}
 const PFV={back:''};
 const CUPI='<svg viewBox="0 0 9 7" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor"><rect x="0" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/></svg>';
@@ -3861,7 +3908,7 @@ function showProf(o,back){{const ob=$('#pfon');if(ob)ob.hidden=true}if(!o){GRIM.
   <div class="lbl">Partidas</div><div class="ptiles">${tile(fmt(t.m),'partidas jogadas')}${tile(fmt(t.p),'vitórias',`${pct}% das partidas`)}${tile(fmt(t.fw),'vitórias por desistência')}${tile(fmt(t.bs),'maior sequência de vitórias',t.cs>1?`agora: ${t.cs} seguidas`:'')}
     ${tile(G(t.b),'maior pote')}${tile(G(t.gw),'galeões ganhos em potes')}${tile(fmt(t.fe),'vitórias com a Fênix')}${tile(fmt(t.ba),'vitórias com o Basilisco')}</div>
   <div class="pcols"><section><div class="lbl">Combinações que mais deram vitórias</div>${tops.length?`<ul class="pbars">${tops.map(([i,n])=>`<li><span>${COMBOS[i][0]}</span><i style="width:${Math.round(n/maxc*100)}%"></i><b>${n}</b></li>`).join('')}</ul>`:`<p class="empty">${me?'Vença algumas partidas para aparecer aqui.':'Ainda sem vitórias registradas.'}</p>`}</section>
-    <section><div class="lbl">Partidas por mesa${fav>=0?` · favorita: ${MESAS[fav][0]}`:''}</div><ul class="pbars">${MESAS.map((m,i)=>`<li><span>${m[0]}</span><i style="width:${Math.round(t.mm[i]/maxm*100)}%"></i><b>${fmt(t.mm[i])}</b></li>`).join('')}</ul></section></div>`,col:`
+    <section><div class="lbl">Partidas por mesa${fav>=0?` · favorita: ${MESAS[fav][0]}`:''}</div><ul class="pbars">${MORD.map(i=>`<li><span>${MESAS[i][0]}</span><i style="width:${Math.round(nz(t.mm[i])/maxm*100)}%"></i><b>${fmt(nz(t.mm[i]))}</b></li>`).join('')}</ul></section></div>`,col:`
   <div class="lbl">Coleção</div><div class="ptiles">${tile(`${o.an}/${ACHV().length}`,'conquistas',`${o.ao} ouro · ${o.ap} prata · ${o.ab} bronze`)}${tile(`${o.sn}/54`,'cartas no álbum')}${tile(`${o.cb}/20`,'combinações feitas')}${tile(`${o.lb}/74`,'páginas do livro')}${tile(`${o.tn}/15`,'títulos')}</div>`,gri:`
   <div class="lbl">Feitiços</div><div class="ptiles">${tile(fmt(o.ft||0),'feitiços lançados')}${SPELLS[o.fs]?`<div class="ptile pfav"><span class="spi">${SPIMG[o.fs]||''}</span><b>${SPELLS[o.fs][0]}</b><span>feitiço mais usado</span><small>${o.fn===1?'1 vez':fmt(o.fn)+' vezes'}</small></div>`:tile('—','feitiço mais usado','lance um na mesa')}${tile(`${Object.keys(PROF.spc).length}/${Object.keys(SPELLS).length}`,'feitiços diferentes lançados')}${tile(`${Object.keys(PROF.spl).length}/${Object.keys(SPELLS).length}`,'feitiços aprendidos')}</div>
   ${me?`<div class="lbl">Grimório · feitiços de mesa</div>${grimHtml()}<div class="row2"><button class="btn alt sm" type="button" data-gshop="1">Aprender mais feitiços na Loja</button></div>`:''}`};
@@ -4413,7 +4460,7 @@ async function invAnswer(ok){const g=INV.got;if(!g)return;INV.got=null;clearTime
   else{tourSub();for(let i=0;i<25&&!TOURS.t[d.tid];i++)await new Promise(r=>setTimeout(r,200));showTourView(d.tid)}}
 function invGot(msg){const d=msg&&msg.data;if(!d||msg.isMe||d.to!==myLobbyPeer()||!peerOk(msg.peer))return;if(d.u&&MUTEP.has(d.u))return;
   const k=d.k==='t'?'t':'m',c=String(d.c||'').replace(/[^a-z0-9]/g,'').slice(0,8),tid=String(d.tid||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,60);if(k==='m'&&!c||k==='t'&&!tid)return;
-  invShow({k,c,tid,id:String(d.id||'').slice(0,12),hp:peerOk(d.hp)?d.hp:'',m:Math.min(6,Math.max(-1,num(d.m)|0)),on:d.on?1:0,tn:clean(d.tn)||'Torneio',nm:clean(d.nm)||'Bruxo(a)',cs:CASAS[d.cs]?d.cs:''},msg.peer)}
+  invShow({k,c,tid,id:String(d.id||'').slice(0,12),hp:peerOk(d.hp)?d.hp:'',m:Math.min(MESAS.length-1,Math.max(-1,num(d.m)|0)),on:d.on?1:0,tn:clean(d.tn)||'Torneio',nm:clean(d.nm)||'Bruxo(a)',cs:CASAS[d.cs]?d.cs:''},msg.peer)}
 function invGotR(msg){const d=msg&&msg.data;if(!d||msg.isMe||d.to!==myLobbyPeer())return;const nm=clean(d.nm)||'Bruxo(a)';
   invToast(d.ok===1?`${nm} aceitou o seu convite! Já está a caminho.`:d.ok===2?`${nm} não respondeu ao convite.`:`${nm} recusou o convite.`);SFX.play(d.ok===1?'coins':'click')}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-inva]');if(a){SFX.play('click');invAnswer(+a.dataset.inva);return}
@@ -4426,7 +4473,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#pfon')){SFX.play('cl
 setInterval(()=>{if(!NET.room)return;onlineCount();if(JSON.stringify(onMe())!==ONL.last)lobbyPresence()},4000);
 function lobbyPresence(){if(!NET.room)return;const on=onMe();ONL.last=JSON.stringify(on);NET.room.presence({nm:NICK,on,tb:NET.mode==='host'&&!TOUR?{c:NET.code,m:CFG.mesa,n:hostCount(),on:NET.started?1:0}:null}).catch(()=>{})}
 function lobbyTables(){const r=NET.room;if(!r)return[];return r.peers().filter(p=>p.kind==='viewer'&&!p.sameTab&&peerOk(p.peer)&&p.presence&&p.presence.tb&&typeof p.presence.tb.c==='string')
-  .map(p=>({peer:p.peer,host:clean(p.presence.nm)||'Bruxo(a)',c:String(p.presence.tb.c).replace(/[^a-z0-9]/g,'').slice(0,8),m:Math.min(6,Math.max(0,num(p.presence.tb.m)|0)),n:Math.min(4,Math.max(1,num(p.presence.tb.n)|0)),on:!!p.presence.tb.on}))
+  .map(p=>({peer:p.peer,host:clean(p.presence.nm)||'Bruxo(a)',c:String(p.presence.tb.c).replace(/[^a-z0-9]/g,'').slice(0,8),m:Math.min(MESAS.length-1,Math.max(0,num(p.presence.tb.m)|0)),n:Math.min(4,Math.max(1,num(p.presence.tb.n)|0)),on:!!p.presence.tb.on}))
   .filter(t=>t.c)}
 function tableList(tbs){if(!tbs.length)return'<p class="empty">Nenhuma mesa aberta agora. Crie uma e chame seus amigos.</p>';
   return tbs.map(t=>{const ok=unl(t.m);return`<div class="trow"><div><b>${t.host}</b><span>${MESAS[t.m][0]} · ${t.n}/4 jogadores · ${t.on?'em jogo':'aguardando'}</span></div><button class="btn sm" type="button" data-join="${t.c}" data-hp="${t.peer}" ${ok?'':'disabled'}>${ok?(t.on?'Assistir':'Entrar'):'Trancada'}</button></div>`}).join('')}
@@ -4536,7 +4583,7 @@ async function onHand(msg){if(msg.peer!==NET.hostPeer||!msg.data||msg.data.to!==
   {const no=NET.st?num(NET.st.no):0;if(SP.no!==no){SP.no=no;SP.seen=0}const L=Array.isArray(o.i)?o.i:[];if(L.length<SP.seen)SP.seen=0;L.slice(SP.seen).forEach(x=>{if(x&&typeof x.t==='string'&&(x.h===1||x.h===2||x.h===3)){spHitShow(x.t.slice(0,300),[1,2,3].includes(x.r)?x.r:1,x.h===2||(x.h===3&&x.k===1),x.h===3);return}if(x&&typeof x.t==='string')spShow(x.t.slice(0,400),Array.isArray(x.c)?x.c.slice(0,9).map(String):[],x.p==='vv'||x.p==='im'?x.p:null)});SP.seen=L.length}
   if(NET.st&&NET.st.ph==='play')SFX.play('deal');applySt()}
 function onSt(msg){if(msg.peer!==NET.hostPeer)return;const d=msg.data;if(!d||typeof d!=='object'||!Array.isArray(d.s)||num(d.v)<=NET.lastV)return;NET.tb=TABLESHOP[d.tb]?d.tb:'';
-  const prev=NET.st;NET.lastV=num(d.v);NET.st=d;if(SCREEN!=='game'){SCREEN='game';$('#ov').hidden=true;$('#leave').hidden=false}MUS.want(mesaTrack(Math.min(6,Math.max(0,num(d.m)|0))));
+  const prev=NET.st;NET.lastV=num(d.v);NET.st=d;if(SCREEN!=='game'){SCREEN='game';$('#ov').hidden=true;$('#leave').hidden=false}MUS.want(mesaTrack(Math.min(MESAS.length-1,Math.max(0,num(d.m)|0))));
   const pl=prev&&Array.isArray(prev.lg)&&prev.lg[0]?prev.lg[0][0]:null,lg=Array.isArray(d.lg)?d.lg:[];
   if(prev){const k=pl==null?lg.length:lg.findIndex(x=>x&&x[0]===pl);(k<0?lg:lg.slice(0,k)).slice(0,4).forEach(x=>{const t=String(x&&x[0]);
     if(/ aumentou /.test(t))setTimeout(()=>{const z=S&&S.seats&&S.seats.find(q=>t.startsWith(q.name+' aumentou'));if(z)wandSpark(z)},40);
@@ -5160,7 +5207,7 @@ function showTourView(tid,note){tourSub();TV.id=tid;SCREEN='tourv';MUS.want(menu
 function showTourNew(){SCREEN='tnew';if(!TN.c){TN.c=tCfg({...TPRE.cla[2],pre:'cla'});TN.nm=`Torneio de ${NICK}`.slice(0,24)}const c=TN.c;TN.open=TN.open||{};
   if(!spOk())c.fe=0;const seg=(k,opts,lbl,fv)=>{const lk=v=>k==='fe'&&v&&!spOk();return`<div class="lbl">${lbl}</div><div class="seg tseg" data-tk="${k}">${opts.map(v=>`<button type="button" data-tval="${v}" class="${lk(v)?'lock':''}" ${lk(v)?'aria-disabled="true"':''} aria-pressed="${c[k]===v}">${lk(v)?'🔒 ':''}${fv?fv(v):v}</button>`).join('')}</div>${k==='fe'?spReq():''}`};
   const sec=(id,ttl,sub,body)=>`<details class="tsec" data-ts="${id}" ${TN.open[id]?'open':''}><summary><b>${ttl}</b><small>${sub}</small></summary><div class="tsecb">${body}</div></details>`;
-  const mesas=`<div class="lbl">Mesa <small>(visual, música e valores sugeridos)</small></div><div class="tmesas" data-tk="mesa">${MESAS.map((m,k)=>`<button type="button" data-tval="${k}" aria-pressed="${c.mesa===k}" style="--f1:${m[3]};--f2:${m[4]}"><b>${m[0]}</b></button>`).join('')}</div>`;
+  const mesas=`<div class="lbl">Mesa <small>(visual, música e valores sugeridos)</small></div><div class="tmesas" data-tk="mesa">${MORD.map(k=>{const m=MESAS[k];return`<button type="button" data-tval="${k}" aria-pressed="${c.mesa===k}" style="--f1:${m[3]};--f2:${m[4]}"><b>${m[0]}</b></button>`}).join('')}</div>`;
   const pool=c.fee*8*(c.pz==='73'?.7:1);
   /* ritmo: quantas partidas até a aposta passar de 1/4 das fichas */
   const steps=Math.max(1,Math.ceil(Math.log(Math.max(1.01,c.chips/(4*c.ante)))/Math.log(c.f))),pts=steps*c.n,pace=pts<=16?['Rápido','uns 10 a 15 minutos por duelo']:pts<=30?['Médio','uns 20 a 30 minutos por duelo']:['Longo','mais de 30 minutos por duelo'];
@@ -5202,7 +5249,7 @@ async function tourCancel(tid){const T=TOURS.t[tid];if(!T||T.st!=='open')return;
 async function tourDelete(tid){const ids=[tid,...Object.keys(TOURS.e[tid]||{}).map(u=>tid+'-e-'+u),...Object.keys(TOURS.r[tid]||{}).map(m=>tid+'-r-'+m)];
   const T=TOURS.t[tid];if(T&&T.st==='open'){await tourCancel(tid)}
   for(const id of ids){try{await RANK.db.doc('torneios/'+id).delete()}catch(e){}}delete TOURS.t[tid];showTour('Torneio apagado.')}
-function tourKey(k,raw){const c=TN.c;let v;if(k==='mesa'){v=+raw;if(!MESAS[v])return;c.mesa=v;c.ante=MESAS[v][1];const bf=v===0?START:need(v);if(TOPT.chips.includes(bf))c.chips=bf}
+function tourKey(k,raw){const c=TN.c;let v;if(k==='mesa'){v=+raw;if(!MESAS[v])return;c.mesa=v;if(TOPT.ante.includes(MESAS[v][1]))c.ante=MESAS[v][1];const bf=v===0?START:need(v);if(TOPT.chips.includes(bf))c.chips=bf}
   else{v=TOPT[k]&&TOPT[k].find(o=>String(o)===raw);if(v===undefined)return;c[k]=v}c.pre='per';TN.c=tCfg(c)}
 document.addEventListener('click',e=>{if(!['tour','tourv','tnew','twait','start','cwait'].includes(SCREEN)&&!e.target.closest('#box'))return;
   const q=s=>e.target.closest(s),id=e.target.id;let b;

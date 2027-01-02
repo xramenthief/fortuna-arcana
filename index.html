@@ -32,8 +32,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.1;text-wrap:bal
 <meta name="theme-color" content="#1d0f36">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Fortuna Arcana"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Fortuna Arcana"><meta property="og:description" content="Jogo de cartas e apostas em Hogwarts: monte a melhor mão, use feitiços e leve o pote. Exclusivo da comunidade Hogwarts Habbo Legacy RPG.">
-<meta property="og:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701020117"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Fortuna Arcana: cartas da Fênix, do Dragão e do Basilisco sobre um corredor de Hogwarts">
-<meta property="og:url" content="https://xramenthief.github.io/fortuna-arcana/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701020117">
+<meta property="og:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701020132"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Fortuna Arcana: cartas da Fênix, do Dragão e do Basilisco sobre um corredor de Hogwarts">
+<meta property="og:url" content="https://xramenthief.github.io/fortuna-arcana/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701020132">
 <style>
 #fa-login{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at 50% 20%,#3a1d6e 0%,#1a0c2e 55%,#0b0616 100%);font-family:'Alegreya Sans',system-ui,sans-serif;color:#f0e6ff}
 #fa-login[hidden]{display:none}
@@ -61,8 +61,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.1;text-wrap:bal
 <script src="fb/firebase-auth-compat.js"></script>
 <script src="fb/firebase-firestore-compat.js"></script>
 <script src="fb/firebase-database-compat.js"></script>
-<script src="fa-config.js?v=202701020117"></script>
-<script src="fa-web.js?v=202701020117"></script>
+<script src="fa-config.js?v=202701020132"></script>
+<script src="fa-web.js?v=202701020132"></script>
 </head>
 <body>
 <div id="fa-login" role="dialog" aria-modal="true" aria-labelledby="fa-lt" hidden><div class="fl-box">
@@ -462,6 +462,22 @@ img.emimg{display:block;width:100%;height:100%;image-rendering:pixelated;image-r
 .gbox{position:relative;width:min(1120px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;background:linear-gradient(#2e1650eb,#1a0c2ff0),url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAABnklEQVR42u3du1WCQRAG0DnUYmRgAZRgBR5LoARLsASPkRExmZlmlEBAAVDFZ2SIEoDu494S9t/H7MwsVAGnLW9XMQoA4BwGAABad3fz4AYxssM+WT2++MgAztgaPPtpvIE/qJtcYgtKROjOejChldkBAM5yv3wSoIgeTXyu5P21rSRVjmsf3qqAmjyzJkMHqCsA4PpZMoUwZ8CY41pL3ejHhRsEAIgXXEuBkgiCar2K99MkTxLp7Y60/MEAAMDVovwgZkn2AFAeVAB0HrgKqLGyuLzn1YfvMrPdVpl72pW/2yZJstsmdgI7wEkLwzSuzdtnSfRAqZICAECpUZTeClcmQBYPoDR6UFf+j6KaqdHjt1l62OtWGbrRQzvSpGOrHUkMYAfoyGLYdqSS08DWj+CP7o8XgfUE8cE5pWs7gBjABEAzDFC9dFZJwsA/L6bvUnSO6wh2AACAiSPwFp+jeSKHhFtdoSe/qX/bAECQCAAggAIAxxyUyhP0IZn80eaQ/eYACHJLLyXQ+S2iqaSVDBomSXlQYmIyR5q65dT5F1wJN3xQns8WAAAAAElFTkSuQmCC) 0 0/192px 192px,#1a0c2f;border:4px solid var(--gold);border-radius:12px;box-shadow:0 0 0 3px #3a1d05,0 30px 80px #000}
 .ghead{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding:12px 16px;border-bottom:2px solid var(--gold2);background:linear-gradient(#45216f,#2a1349);border-radius:8px 8px 0 0}
 .ghead h2{font:900 26px 'Cinzel Decorative',Cinzel,serif;color:var(--gold)}
+.pfh{display:flex;align-items:center;gap:12px;min-width:0}
+.onb{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;font-size:14px}
+.onb .oni{width:16px;height:16px;flex:none}
+.onb #pfonn{font-weight:800;color:#8ff0a4}
+.onl{display:flex;flex-direction:column;gap:6px;max-height:min(52vh,420px);overflow:auto;margin:10px 0 4px;padding-right:2px}
+.onr{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#2a1a46;border:2px solid #4a2e72;border-radius:10px;padding:6px 10px;color:inherit;cursor:pointer;font:inherit}
+.onr:hover:not(:disabled),.onr:focus-visible{border-color:var(--gold2)}
+.onr:disabled{cursor:default;opacity:1}
+.onr.me{border-color:#6a4a9a;background:#251640}
+.onc{width:34px;height:34px;flex:none;display:grid;place-items:center}
+.onc svg,.onc img{width:100%;height:100%}
+.onn{display:flex;flex-direction:column;min-width:0}
+.onn b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.onn em{font-style:normal;color:#c9b6e6;font-weight:500}
+.onn small{color:#c9b6e6;font-size:12.5px}
+.ond{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5ee07a;margin-right:6px;box-shadow:0 0 6px #5ee07a}
 .tabs{display:flex;gap:6px}.tabs button{min-height:42px;padding:0 16px;border-radius:8px;border:2px solid var(--line);background:#1b0e31;color:var(--ink);font:700 15px 'Alegreya Sans',sans-serif;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--gold);color:#22103b;border-color:#4a2606}
 .tabs button:focus-visible,.gcard:focus-visible,.gcombo:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -1302,7 +1318,7 @@ body:not(.ingame) .ov{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEU
 <div class="ov" id="gal" hidden><div class="gbox" role="dialog" aria-label="Galeria"><div class="ghead"><h2>Galeria</h2><div class="tabs" role="tablist"><button type="button" role="tab" data-tab="ach" aria-selected="true">Conquistas</button><button type="button" role="tab" data-tab="lr" aria-selected="false">Livro-Razão</button><button type="button" role="tab" data-tab="cards" aria-selected="false">Cartas</button><button type="button" role="tab" data-tab="spells" aria-selected="false">Feitiços</button><button type="button" role="tab" data-tab="combos" aria-selected="false">Combinações</button><button type="button" role="tab" data-tab="olv" aria-selected="false">Varinhas</button></div><button class="btn alt" id="gclose" type="button">Voltar ao início</button></div><div class="gbody" id="gbody"></div></div></div>
 <div class="ov" id="rul" hidden><div class="gbox" role="dialog" aria-label="Como jogar"><div class="ghead"><h2>Como jogar</h2><button class="btn alt" id="rclose" type="button">Voltar ao início</button></div><div class="gbody rbody" id="rbody"></div></div></div>
 <div class="ov" id="shop" hidden><div class="gbox" role="dialog" aria-label="Loja"><div class="ghead"><h2>Floreios e Borrões <small class="shsub">Loja</small></h2><div class="tabs" role="tablist" id="shtabs"></div><button class="btn alt" id="shclose" type="button">Voltar ao início</button></div><div class="gbody" id="shbody"></div><div class="gdet-ov" id="shread" hidden><div class="book" id="shreadb" role="dialog" aria-label="Página do livro"></div></div></div></div>
-<div class="ov" id="prof" hidden><div class="gbox" role="dialog" aria-label="Perfil"><div class="ghead"><h2>Perfil</h2><button class="btn alt" id="pfclose" type="button">Voltar ao início</button></div><div class="gbody" id="pfbody"></div></div></div>
+<div class="ov" id="prof" hidden><div class="gbox" role="dialog" aria-label="Perfil"><div class="ghead"><div class="pfh"><button class="btn alt onb" id="pfon" type="button" hidden title="Quem está online" aria-label="Quem está online"><svg class="oni" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="3.2" fill="currentColor"/><path d="M2 15c0-3.6 2.7-5.8 6-5.8s6 2.2 6 5.8z" fill="currentColor"/></svg><span id="pfonn">0</span></button><h2>Perfil</h2></div><button class="btn alt" id="pfclose" type="button">Voltar ao início</button></div><div class="gbody" id="pfbody"></div></div></div>
 <div class="ov" id="adm" hidden><div class="gbox" role="dialog" aria-label="Painel do administrador"><div class="ghead"><h2>Painel do administrador</h2><div class="tabs" role="tablist"><button type="button" role="tab" data-at="g" aria-selected="true">Galeões</button><button type="button" role="tab" data-at="pr" aria-selected="false">Progresso</button><button type="button" role="tab" data-at="fx" aria-selected="false">Testes</button><button type="button" role="tab" data-at="cp" aria-selected="false">Campanha</button><button type="button" role="tab" data-at="pl" aria-selected="false">Jogadores</button><button type="button" role="tab" data-at="bg" aria-selected="false">Bugs</button></div><button class="btn alt" id="admclose" type="button">Voltar ao início</button></div><div class="gbody abody" id="admbody"></div></div></div>
 <div class="ov" id="rnk" hidden><div class="gbox" role="dialog" aria-label="Ranking"><div class="ghead"><h2>Ranking</h2><div class="tabs" role="tablist"><button type="button" role="tab" data-rt="h" aria-selected="false">Taça das Casas</button><button type="button" role="tab" data-rt="w" aria-selected="true">Galeões</button><button type="button" role="tab" data-rt="p" aria-selected="false">Potes vencidos</button><button type="button" role="tab" data-rt="b" aria-selected="false">Maior pote</button><button type="button" role="tab" data-rt="a" aria-selected="false">Conquistas</button><button type="button" role="tab" data-rt="tw" aria-selected="false">Torneios</button><button type="button" role="tab" data-rt="dw" aria-selected="false">Clube de Duelos</button></div><button class="btn alt" id="rkclose" type="button">Voltar ao início</button></div><div class="gbody rbody" id="rkbody"></div></div></div>
 <div class="ov" id="gdet" hidden><div class="box sm" id="gdetb" role="dialog" aria-label="Detalhes"></div></div>
@@ -1728,7 +1744,7 @@ const SEAS=/^\d{4}-\d{2}-\d{2}$/;
 const WOODS={azevinho:['Azevinho','#d8b07a','#8a6030'],teixo:['Teixo','#a0502c','#5a2410'],videira:['Videira','#a8784a','#6a4420'],carvalho:['Carvalho','#b88a50','#6a4a20'],
   salgueiro:['Salgueiro','#e0cc98','#9a8050'],ebano:['Ébano','#4a3434','#1a1010'],cerejeira:['Cerejeira','#c8584a','#7a2a20'],sabugueiro:['Sabugueiro','#f0e8d8','#a89c88']};
 const CORES={fenix:['Pena de Fênix','#ffb84a'],dragao:['Fibra de Coração de Dragão','#ff5a3a'],unicornio:['Pelo de Unicórnio','#dff0ff']};
-const FLEX=['flexível','bastante flexível','rígida','surpreendentemente maleável'],OLIV=5000;
+const FLEX=['flexível','bastante flexível','rígida','surpreendentemente maleável'],OLIV=5000,WMAX=5;
 function wandParse(id){const a=String(id||'').split('.');if(a.length!==4||!WOODS[a[0]]||!CORES[a[1]])return null;const l=+a[2],f=+a[3];if(!(l>=23&&l<=36)||!FLEX[f])return null;return{w:a[0],c:a[1],l,f}}
 const wandName=id=>{const w=wandParse(id);return w?`${WOODS[w.w][0]}, ${w.l} cm, ${CORES[w.c][0]}, ${FLEX[w.f]}`:''};
 const wandCol=id=>{const w=wandParse(id);return w?CORES[w.c][1]:''};
@@ -3461,16 +3477,16 @@ function shopFx(){const card=([id,[nm,pr,rq]])=>{const own=fxOwn(id),on=PROF.ef=
     <div class="fxgrid"><div class="fxcard ${!PROF.ef?'on':'own'}"><div class="fxtile none"><span>Sem efeito</span></div><b>Nenhum</b><p>Só o efeito normal da combinação vencedora.</p><div class="fxact">${!PROF.ef?'<span class="tag">Em uso</span>':'<button class="btn sm" type="button" data-fxe="">Usar</button>'}</div></div>${sale.map(card).join('')}</div>
     <h3 class="avgh">Exclusivos <small>${exc.filter(([id])=>fxOwn(id)).length}/${exc.length}</small></h3><div class="fxgrid">${exc.map(card).join('')}</div><p id="shmsg" role="status"></p>`}
 const frOwn=id=>!!PROF.frs[id]||!!(FRAMES[id][2]&&cosmReq(FRAMES[id][2]));
-function shopWands(){const ofr=PROF.ofr.length,full=PROF.wands.length>=40,nw=SHOP.nw||'';
+function shopWands(){const ofr=PROF.ofr.length,full=PROF.wands.length>=WMAX,nw=SHOP.nw||'';
   $('#shbody').innerHTML=`<div class="shhead"><p>Na <b>Olivaras</b>, a varinha escolhe você: cada visita sorteia <b>3 varinhas</b> e você leva uma. Ela solta faíscas quando você aumenta e dá <b>+5% de XP</b>. O Sabugueiro é raríssimo. A coleção fica na <b>vitrine</b>, na Galeria.</p>
     <div class="shstat"><span>Seus galeões</span><b>${G(WALLET)}</b><small>Varinha: ${PROF.wd?wandName(PROF.wd):'nenhuma'}</small></div></div>
     ${ofr?`<div class="lbl">O Olivaras separou estas três. Qual escolhe você?</div><div class="wgrid">${PROF.ofr.map((w,i)=>`<div class="wcard pick vcase"><div class="vbox"><img class="wimg" src="${wandImg(w)}" alt=""></div><b>${WOODS[wandParse(w).w][0]}</b><small>${wandParse(w).l} cm · ${CORES[wandParse(w).c][0]} · ${FLEX[wandParse(w).f]}</small><button class="btn sm buy" type="button" data-wp="${i}">Levar esta</button></div>`).join('')}</div>`
-    :`<div class="row2"><button class="btn buy" type="button" id="olivaras" ${WALLET<OLIV||full?'disabled':''}>Visitar o Olivaras · ${G(OLIV)}</button></div>${full?'<p class="fine">Sua coleção está cheia (40 varinhas).</p>':''}`}
+    :`<div class="row2"><button class="btn buy" type="button" id="olivaras" ${WALLET<OLIV||full?'disabled':''}>Visitar o Olivaras · ${G(OLIV)}</button></div>${full?`<p class="fine">Sua vitrine está cheia (${WMAX} varinhas, o limite por bruxo). Para visitar o Olivaras de novo, devolva uma varinha na vitrine da Galeria.</p>`:''}`}
     ${nw?`<div class="wreveal"><small>A varinha escolheu você</small><div class="wbig"><img class="wimg" src="${wandImg(nw)}" alt=""></div><b>${WOODS[wandParse(nw).w][0]}</b><span>${wandName(nw)}</span><p class="fine">Ela já está em uso e foi guardada na sua vitrine, na Galeria.</p></div>`:''}
-    <div class="row2"><button class="btn alt" type="button" data-golv>Ver a vitrine da Olivaras · ${PROF.wands.length}/40</button></div><p id="shmsg" role="status"></p>`;SHOP.nw=''}
-function olivaras(){if(PROF.ofr.length||PROF.wands.length>=40)return;if(WALLET<OLIV){$('#shmsg').textContent='Galeões insuficientes.';return}
+    <div class="row2"><button class="btn alt" type="button" data-golv>Ver a vitrine da Olivaras · ${PROF.wands.length}/${WMAX}</button></div><p id="shmsg" role="status"></p>`;SHOP.nw=''}
+function olivaras(){if(PROF.ofr.length||PROF.wands.length>=WMAX)return;if(WALLET<OLIV){$('#shmsg').textContent='Galeões insuficientes.';return}
   WALLET-=OLIV;const o=[];while(o.length<3){const w=wandRoll();if(!o.includes(w))o.push(w)}PROF.ofr=o;SFX.play('coins',4);setTimeout(()=>SFX.play('magic'),200);saveW();shopTab('O')}
-function wandPick(i){const w=PROF.ofr[i];if(!w)return;PROF.ofr=[];if(!PROF.wands.includes(w))PROF.wands.push(w);PROF.wd=w;SFX.play('magic');saveW();RANK.last='';pushRank();
+function wandPick(i){const w=PROF.ofr[i];if(!w)return;if(!PROF.wands.includes(w)&&PROF.wands.length>=WMAX){const m=$('#shmsg');if(m)m.textContent=`Sua vitrine já tem ${WMAX} varinhas, o limite. Devolva uma na vitrine da Galeria antes de levar esta.`;return}PROF.ofr=[];if(!PROF.wands.includes(w))PROF.wands.push(w);PROF.wd=w;SFX.play('magic');saveW();RANK.last='';pushRank();
   FX.banner('A varinha escolheu você',WOODS[wandParse(w).w][0],wandName(w),wandCol(w));SHOP.nw=w;shopTab('O')}
 function shopFrames(){$('#shbody').innerHTML=`<div class="shhead"><p>A <b>moldura</b> enfeita o brasão da sua casa. As exclusivas vêm da Taça, dos lendários, de conquistas e do karma.</p>
     <div class="shstat"><span>Seus galeões</span><b>${G(WALLET)}</b><small>Moldura: ${FRAMES[PROF.fm]?FRAMES[PROF.fm][0]:'nenhuma'}</small></div></div>
@@ -3779,14 +3795,14 @@ function showPCard(o){PFV.cur=o;const mesa=PFV.back==='@mesa';const c=CASAS[o.c]
     <div class="pc-it wide"><small>Feitiços no grimório</small>${sp.length?`<div class="pc-sp">${sp.map(id=>`<span class="spchip t${SPELLS[id][1]}" title="${SPELLS[id][5]}">${SPELLS[id][0]}</span>`).join('')}</div>`:'<b class="no">Nenhum feitiço</b>'}</div>
     ${mu?`<div class="pc-mute"><button class="btn alt sm" type="button" data-pmute="${mu}">${MUTEP.has(mu)?'Voltar a ouvir este jogador':'Silenciar este jogador'}</button><small>${MUTEP.has(mu)?'Silenciado: as frases e os emojis dele não aparecem para você.':'Esconde as frases e os emojis dele só para você. Ele não fica sabendo.'}</small></div>`:''}
   </div>`;$('#pfclose').focus()}
-function showProf(o,back){if(!o){GRIM.sel=-1;GRIM.hold='';GRIM.msg=''}o=o||myCard();PFV.back=back||'';if(back==='@mesa')PFV.sc=SCREEN;SCREEN='prof';if(back!=='@mesa')$('#ov').hidden=true;$('#rnk').hidden=true;$('#prof').hidden=false;const me=!back;$('#prof').classList.toggle('pcv',!me);if(!me)return showPCard(o);
+function showProf(o,back){{const ob=$('#pfon');if(ob)ob.hidden=true}if(!o){GRIM.sel=-1;GRIM.hold='';GRIM.msg=''}o=o||myCard();PFV.back=back||'';if(back==='@mesa')PFV.sc=SCREEN;SCREEN='prof';if(back!=='@mesa')$('#ov').hidden=true;$('#rnk').hidden=true;$('#prof').hidden=false;const me=!back;$('#prof').classList.toggle('pcv',!me);if(!me)return showPCard(o);
   const t=o.st,c=CASAS[o.c],y=yearOf(o.xp),pct=t.m?Math.round(t.p/t.m*100):0,ncup=o.cn!=null&&!me?o.cn:o.cups.length;
   const fav=t.mm.some(x=>x>0)?t.mm.indexOf(Math.max(...t.mm)):-1,maxm=Math.max(1,...t.mm);
   const tops=t.cw.map((n,i)=>[i,n]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,5),maxc=tops.length?tops[0][1]:1;
   const tile=(v,l,sub)=>`<div class="ptile"><b>${v}</b><span>${l}</span>${sub?`<small>${sub}</small>`:''}</div>`;
   const kb=250+o.k,km=250-o.k,kr=(()=>{const side=kb>=km?'b':'d',v=Math.max(kb,km);let r=null;for(const id in TITLES){const T=TITLES[id];if(T[1]===side&&v>=T[2])r=id}return r})();
   const karma=`<div class="kbar" role="img" aria-label="Karma: Luz ${kb}, Trevas ${km}"><span class="kb">${kic('b')}Luz ${kb}</span><div class="ktrack"><i style="width:${kb/5}%"></i><em style="left:${kb/5}%"></em></div><span class="km">${km} Trevas${kic('d')}</span></div><small class="krank">Karma: ${kr?TITLES[kr][0]:'Neutro'}</small>`;
-  $('#prof .ghead h2').textContent=me?'Seu perfil':'Perfil de '+o.nm;$('#pfclose').textContent=back?'Voltar ao ranking':'Voltar ao início';
+  $('#prof .ghead h2').textContent=me?'Seu perfil':'Perfil de '+o.nm;setTimeout(onlineCount);$('#pfclose').textContent=back?'Voltar ao ranking':'Voltar ao início';
   const PT=[['res','Resumo'],['car','Carreira'],['par','Partidas'],['col','Coleção'],['gri','Grimório']];if(!PT.some(x=>x[0]===PFV.tab))PFV.tab='res';
   const panes={car:carPane(),res:`${vitHtml()}
   <div class="lbl">Destaques</div><div class="ptiles">${tile(fmt(t.m),'partidas jogadas')}${tile(fmt(t.p),'vitórias',`${pct}% das partidas`)}${tile(G(t.b),'maior pote')}${tile(`${o.an}/${ACHV().length}`,'conquistas',`${o.ao} ouro · ${o.ap} prata · ${o.ab} bronze`)}</div>
@@ -3811,7 +3827,7 @@ $('#prof').addEventListener('click',e=>{const pt=e.target.closest('[data-pft]');
   if(e.target.closest('[data-vited]')){SFX.play('click');PFV.ved=PFV.ved?0:1;showProf();return}
   const vp=e.target.closest('[data-vit]');if(vp){const id=vp.dataset.vit;if(!PROF.ach[id])return;let v=vitMine();if(v.includes(id))v=v.filter(x=>x!==id);else if(v.length<3)v=v.concat(id);else{SFX.play('lock');return}PROF.vit=v;SFX.play('select');saveW();const y=window.scrollY,sc=$('#pfbody').scrollTop;showProf();$('#pfbody').scrollTop=sc;return}
   const pm=e.target.closest('[data-pmute]');if(pm){const u=pm.dataset.pmute;if(MUTEP.has(u))MUTEP.delete(u);else MUTEP.add(u);muteSave();SFX.play('click');const x=PFV.cur;if(x)showPCard(x);return}
-  if(e.target.id==='pfclose'){SFX.play('click');$('#prof').hidden=true;if(PFV.back==='@mesa'){SCREEN=PFV.sc||'game';PFV.back='';return}if(PFV.back){$('#rnk').hidden=false;SCREEN='rank';const r=document.querySelector(`#rkbody [data-pid="${PFV.back}"]`);if(r)r.focus()}else showStart()}});
+  if(e.target.id==='pfclose'){SFX.play('click');$('#prof').hidden=true;if(PFV.back==='@mesa'&&PFV.onl){PFV.onl=0;PFV.back='';PFV.tab=PFV.tab||'res';showProf();showOnlineList();return}if(PFV.back==='@mesa'){SCREEN=PFV.sc||'game';PFV.back='';return}if(PFV.back){$('#rnk').hidden=false;SCREEN='rank';const r=document.querySelector(`#rkbody [data-pid="${PFV.back}"]`);if(r)r.focus()}else showStart()}});
 
 /* ---------- temporadas da Taça das Casas (uma por semana, de segunda a domingo, no horário de Brasília) ---------- */
 const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
@@ -4029,7 +4045,7 @@ function openGallery(tab){SCREEN='gal';$('#ov').hidden=true;$('#gal').hidden=fal
 /* vitrine da Olivaras: a coleção de varinhas, cada uma na sua caixinha. Dá para devolver uma ao Olivaras: ele paga uma parte de volta */
 const wandBack=id=>{const w=wandParse(id);return w&&w.w==='sabugueiro'?2500:1000};let OLVRET=-1,OLVT=0;
 function galOlv(){const L=PROF.wands||[];
-  return`<p class="gsum">Vitrine da <b>Olivaras</b>: <b>${L.length}/40</b> varinhas. Cada visita à Olivaras, na Loja (Cosméticos › Varinhas), traz uma nova. Não gostou de alguma? <b>Devolva</b> ao Olivaras: ele paga 1.000 G de volta (2.500 G por um Sabugueiro) e abre espaço na vitrine.</p>`+(L.length?`<div class="vitrine">${L.map((id,i)=>{const w=wandParse(id);if(!w)return'';const on=PROF.wd===id,rare=w.w==='sabugueiro';
+  return`<p class="gsum">Vitrine da <b>Olivaras</b>: <b>${L.length}/${WMAX}</b> varinhas (o limite é ${WMAX} por bruxo). Cada visita à Olivaras, na Loja (Cosméticos › Varinhas), traz uma nova. Não gostou de alguma? <b>Devolva</b> ao Olivaras: ele paga 1.000 G de volta (2.500 G por um Sabugueiro) e abre espaço na vitrine.</p>`+(L.length?`<div class="vitrine">${L.map((id,i)=>{const w=wandParse(id);if(!w)return'';const on=PROF.wd===id,rare=w.w==='sabugueiro';
     return`<div class="vcase ${on?'on':''} ${rare?'rare':''}"><div class="vbox"><img class="wimg" src="${wandImg(id)}" alt=""></div><b>${WOODS[w.w][0]}${rare?' ✦':''}</b><small>${w.l} cm · ${CORES[w.c][0]}<br>${FLEX[w.f]}</small><div class="vact">${on?'<span class="tag">Em uso</span>':`<button class="btn sm alt" type="button" data-gwe="${i}">Usar</button><button class="btn sm danger vret" type="button" data-gwr="${i}" title="Devolver ao Olivaras por ${fmt(wandBack(id))} G">Devolver</button>`}</div></div>`}).join('')}</div><p id="olvmsg" class="fine" role="status"></p>${PROF.wd?'<div class="row2"><button class="btn alt sm" type="button" data-gwe="-1">Guardar a varinha</button></div>':''}`:'<p class="empty">A vitrine ainda está vazia.</p>')}
 document.addEventListener('click',e=>{const r=e.target.closest('#gal [data-gwr]');if(r){const i=+r.dataset.gwr,id=PROF.wands[i];if(!id||id===PROF.wd)return;
     if(OLVRET!==i){OLVRET=i;clearTimeout(OLVT);OLVT=setTimeout(()=>{OLVRET=-1;const x=document.querySelector(`#gal [data-gwr="${i}"]`);if(x)x.textContent='Devolver'},4000);SFX.play('click');r.textContent=`Confirmar · +${fmt(wandBack(id))} G`;return}
@@ -4281,7 +4297,7 @@ const peerOk=p=>typeof p==='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(p);
 
 (async()=>{try{if(!window.claude||typeof window.claude.use!=='function'){NETOK=false;return}
   const r=await window.claude.use('room');NET.room=r;NETOK=!!r;
-  if(r){r.onPeers(()=>{if(SCREEN==='lobby'){const el=$('#tlist');if(el)el.innerHTML=tableList(lobbyTables())}},()=>{});
+  if(r){lobbyPresence();r.onPeers(()=>{if(SCREEN==='lobby'){const el=$('#tlist');if(el)el.innerHTML=tableList(lobbyTables())}onlineCount();if(ONL.open&&!$('#cf').hidden&&$('#cfb .onl'))showOnlineList()},()=>{});
     r.onConnection&&r.onConnection(()=>{},e=>{NETOK=false;refreshStart()})}}
   catch(e){NETOK=false}finally{refreshStart()}})();
 
@@ -4297,8 +4313,28 @@ async function seal(pk,obj){const k=await keyFor(pk),txt=JSON.stringify(obj);if(
 async function unseal(pk,m){try{if(typeof m.p==='string')return JSON.parse(m.p);const k=await keyFor(pk);if(!k)return null;
   return JSON.parse(new TextDecoder().decode(await CR.decrypt({name:'AES-GCM',iv:ub64(m.iv)},k,ub64(m.c))))}catch(e){return null}}
 
-// saguão
-function lobbyPresence(){if(!NET.room)return;NET.room.presence({nm:NICK,tb:NET.mode==='host'&&!TOUR?{c:NET.code,m:CFG.mesa,n:hostCount(),on:NET.started?1:0}:null}).catch(()=>{})}
+// quem está online: todo mundo com o jogo aberto fica no saguão (NET.room) e publica nome, casa e o que está fazendo
+const ONL={last:'',open:false};
+const ONST={m:'Numa mesa',o:'Numa mesa online',t:'Num torneio',c:'Na campanha',l:'Procurando mesa',x:'No menu'};
+const onWhat=()=>{if(SCREEN==='game'&&S){if(S.camp)return'c';if(TOUR)return't';if(NET.mode)return'o';return'm'}if(['vn','camp','cwait'].includes(SCREEN))return'c';if(['tour','tourv','twait','tnew'].includes(SCREEN))return't';if(['lobby','wait'].includes(SCREEN))return'l';return'x'};
+const onMe=()=>({c:CASAS[PROF.casa]?PROF.casa:'',u:RANK.uid||'',s:onWhat(),h:PROF.hide?1:0});
+const uidOk=u=>typeof u==='string'&&/^[A-Za-z0-9_-]{1,128}$/.test(u);
+function onlineList(){const r=NET.room;if(!r)return[];const seen=new Map();
+  r.peers().forEach(p=>{if(!p||!p.presence||!p.presence.on||typeof p.presence.on!=='object')return;const o=p.presence.on;let u=uidOk(o.u)?o.u:'';if(window.FA_WEB&&p.by&&u&&p.by!==u)u='';/* na versão web o servidor garante quem é o dono da presença */const me=!!p.sameTab||(u&&u===RANK.uid);
+    if(!me&&(o.h||(u&&RANK.ban&&RANK.ban.has(u))))return;const k=u||p.peer;if(seen.has(k)&&!me)return;
+    seen.set(k,{u,me,nm:me?DN():clean(p.presence.nm)||'Bruxo(a)',c:CASAS[o.c]?o.c:'',s:ONST[o.s]?o.s:'x'})});
+  return[...seen.values()].sort((a,b)=>(b.me-a.me)||a.nm.localeCompare(b.nm,'pt'))}
+function onlineCount(){const b=$('#pfon');if(!b)return;const ok=!!NET.room&&SCREEN==='prof'&&!PFV.back;b.hidden=!ok;if(ok)$('#pfonn').textContent=onlineList().length}
+function showOnlineList(){const L=onlineList();ONL.open=true;
+  $('#cfb').innerHTML=COR+`<h2>Quem está online</h2><p class="fine">${L.length===1?'Só você está com o jogo aberto agora.':`${L.length} bruxos com o jogo aberto agora.`} Toque em alguém para ver o perfil.</p>
+  <div class="onl">${L.map(x=>`<button type="button" class="onr${x.me?' me':''}" ${x.me||!x.u?'disabled':`data-onu="${x.u}"`}><span class="onc">${x.c?CREST[x.c]||'':''}</span><span class="onn"><b>${x.nm}${x.me?' <em>(você)</em>':''}</b><small><i class="ond"></i>${ONST[x.s]}${x.c?' · '+CASAS[x.c][0]:''}</small></span></button>`).join('')}</div>
+  <div class="row2"><button class="btn" id="cfn" type="button">Fechar</button></div>`;$('#cf').hidden=false}
+async function onlCard(u){$('#cf').hidden=true;ONL.open=false;if(!RANK.db||!uidOk(u))return;try{const snap=await RANK.db.doc('ranking/'+u).get();const x=snap&&snap.exists?snap.data():null;
+  if(!x||RANK.ban.has(u)){$('#cfb').innerHTML=COR+'<h2>Perfil</h2><p>Este bruxo preferiu ficar oculto.</p><div class="row2"><button class="btn" id="cfn" type="button">Fechar</button></div>';$('#cf').hidden=false;return}
+  PFV.onl=1;PFV.pu=u;showProf(docCard({...x,id:u}),'@mesa');$('#pfclose').textContent='Voltar ao seu perfil'}catch(e){}}
+document.addEventListener('click',e=>{if(e.target.closest('#pfon')){SFX.play('click');showOnlineList();return}const r=e.target.closest('[data-onu]');if(r){SFX.play('click');onlCard(r.dataset.onu);return}if(e.target.id==='cfn')ONL.open=false});
+setInterval(()=>{if(!NET.room)return;if(JSON.stringify(onMe())!==ONL.last)lobbyPresence()},4000);
+function lobbyPresence(){if(!NET.room)return;const on=onMe();ONL.last=JSON.stringify(on);NET.room.presence({nm:NICK,on,tb:NET.mode==='host'&&!TOUR?{c:NET.code,m:CFG.mesa,n:hostCount(),on:NET.started?1:0}:null}).catch(()=>{})}
 function lobbyTables(){const r=NET.room;if(!r)return[];return r.peers().filter(p=>p.kind==='viewer'&&!p.sameTab&&peerOk(p.peer)&&p.presence&&p.presence.tb&&typeof p.presence.tb.c==='string')
   .map(p=>({peer:p.peer,host:clean(p.presence.nm)||'Bruxo(a)',c:String(p.presence.tb.c).replace(/[^a-z0-9]/g,'').slice(0,8),m:Math.min(6,Math.max(0,num(p.presence.tb.m)|0)),n:Math.min(4,Math.max(1,num(p.presence.tb.n)|0)),on:!!p.presence.tb.on}))
   .filter(t=>t.c)}
@@ -4761,7 +4797,7 @@ function modApply(){if(!RANK.uid||!ACCT.ready||(S&&S.seated))return;const L=(MOD
         if(m){const ok=v.c==='fr'?PACKS.some(p=>p[0]===v.id):v.c==='em'?EMO.packs.some(p=>p[0]===v.id):!!{pet:PETSHOP,bk:BACKSHOP,ef:FXSHOP,fm:FRAMES,ti:TITLES,sp:SPELLS,av:AVATARS}[v.c][v.id];if(!ok)break;
           if(v.on)PROF[m][v.id]=1;else{delete PROF[m][v.id];if(v.c==='pet'&&PROF.pet===v.id)PROF.pet='';if(v.c==='bk'&&PROF.bk===v.id)PROF.bk='';if(v.c==='ef'&&PROF.ef===v.id)PROF.ef='';if(v.c==='fm'&&PROF.fm===v.id)PROF.fm='';if(v.c==='av'&&PROF.av===v.id)PROF.av='';if(v.c==='ti'&&PROF.te===v.id)PROF.te='';if(v.c==='sp')PROF.gb=PROF.gb.map(y=>y===v.id?'':y)}}
         else if(v.c==='inv'&&LEGENDS[v.id])PROF.inv[v.id]=Math.max(0,Math.min(99,(PROF.inv[v.id]||0)+(v.on?1:-1)));
-        else if(v.c==='wd'){if(v.on){if(PROF.wands.length<40){const w=wandRoll();PROF.wands.push(w);if(!PROF.wd)PROF.wd=w}}else if(PROF.wd){PROF.wands=PROF.wands.filter(y=>y!==PROF.wd);PROF.wd=''}}break}
+        else if(v.c==='wd'){if(v.on){if(PROF.wands.length<WMAX){const w=wandRoll();PROF.wands.push(w);if(!PROF.wd)PROF.wd=w}}else if(PROF.wd){PROF.wands=PROF.wands.filter(y=>y!==PROF.wd);PROF.wd=''}}break}
       case'all':Object.keys(SPELLS).forEach(y=>PROF.spl[y]=1);Object.keys(PETSHOP).forEach(y=>PROF.pets[y]=1);Object.keys(BACKSHOP).forEach(y=>PROF.bks[y]=1);Object.keys(FXSHOP).forEach(y=>PROF.efs[y]=1);PACKS.forEach(p=>PROF.fr[p[0]]=1);EMO.packs.forEach(p=>{if(p[2])PROF.em[p[0]]=1});Object.keys(FRAMES).forEach(y=>{if(!FRAMES[y][2])PROF.frs[y]=1});break;
       case'cd':PROF.gcd=[0,0,0,0];PROF.scd={};PROF.rcd=0;break;
       case'wipe':wipeSelf();break;
@@ -4858,7 +4894,7 @@ const NEWS=[{v:'1.0 beta',d:'31/12/2026',t:'Abertura oficial',it:[
   ['O que tem para jogar','A campanha O Baralho Partido (Capítulo I), partidas sozinho contra os bots, mesas online com os amigos, torneios, duelos com os lendários, o ranking e a Taça das Casas.'],
   ['Feitiços','Aprenda feitiços na Loja. Com 4 aprendidos, abrem as mesas com feitiços, os feitiços sorteados, os torneios com feitiços e o Clube de Duelos.'],
   ['Carreiras','Depois do 7º ano vêm os NIEMs. Formado(a), você escolhe uma entre 9 carreiras, de Auror a Comensal da Morte, sobe até 5 degraus e recebe salário no lugar da mesada. Cuidado com o karma: ele pode congelar ou tirar a sua carreira.'],
-  ['Seu perfil','Monte a sua vitrine com até 3 conquistas. Ela aparece no cartão que os outros veem ao tocar em você na mesa, onde também dá para silenciar quem incomodar.'],
+  ['Seu perfil','Monte a sua vitrine com até 3 conquistas. Ela aparece no cartão que os outros veem ao tocar em você na mesa, onde também dá para silenciar quem incomodar. O botão com o bonequinho, no topo do perfil, mostra quem está online.'],
   ['Todo dia','Pegue a mesada de Gringotes (ou o salário), cumpra os desafios do dia, da semana e de karma, e use as poções do início.'],
   ['Achou um bug?','Use o botão Reportar bug, no início, ou o besouro no topo da mesa. Conte o que aconteceu: o jogo envia junto a tela, a mesa e o histórico, e o criador do jogo recebe na hora.']]}];
 const newsSeen=()=>{try{return localStorage.getItem('fa-nv')===APPV}catch(e){return false}};

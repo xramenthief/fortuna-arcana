@@ -32,8 +32,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.1;text-wrap:bal
 <meta name="theme-color" content="#1d0f36">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Fortuna Arcana"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Fortuna Arcana"><meta property="og:description" content="Jogo de cartas e apostas em Hogwarts: monte a melhor mão, use feitiços e leve o pote. Exclusivo da comunidade Hogwarts Habbo Legacy RPG.">
-<meta property="og:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701020222"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Fortuna Arcana: cartas da Fênix, do Dragão e do Basilisco sobre um corredor de Hogwarts">
-<meta property="og:url" content="https://xramenthief.github.io/fortuna-arcana/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701020222">
+<meta property="og:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701020231"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Fortuna Arcana: cartas da Fênix, do Dragão e do Basilisco sobre um corredor de Hogwarts">
+<meta property="og:url" content="https://xramenthief.github.io/fortuna-arcana/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://xramenthief.github.io/fortuna-arcana/og.jpg?v=202701020231">
 <style>
 #fa-login{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at 50% 20%,#3a1d6e 0%,#1a0c2e 55%,#0b0616 100%);font-family:'Alegreya Sans',system-ui,sans-serif;color:#f0e6ff}
 #fa-login[hidden]{display:none}
@@ -61,8 +61,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;line-height:1.1;text-wrap:bal
 <script src="fb/firebase-auth-compat.js"></script>
 <script src="fb/firebase-firestore-compat.js"></script>
 <script src="fb/firebase-database-compat.js"></script>
-<script src="fa-config.js?v=202701020222"></script>
-<script src="fa-web.js?v=202701020222"></script>
+<script src="fa-config.js?v=202701020231"></script>
+<script src="fa-web.js?v=202701020231"></script>
 </head>
 <body>
 <div id="fa-login" role="dialog" aria-modal="true" aria-labelledby="fa-lt" hidden><div class="fl-box">
@@ -464,7 +464,9 @@ img.emimg{display:block;width:100%;height:100%;image-rendering:pixelated;image-r
 .ghead{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding:12px 16px;border-bottom:2px solid var(--gold2);background:linear-gradient(#45216f,#2a1349);border-radius:8px 8px 0 0}
 .ghead h2{font:900 26px 'Cinzel Decorative',Cinzel,serif;color:var(--gold)}
 .pfh{display:flex;align-items:center;gap:12px;min-width:0}
-.onbox{position:absolute;top:14px;left:14px;z-index:2;display:inline-flex;align-items:center;gap:5px;padding:6px 10px;font-size:13px}.onbox .onn{font-weight:800;color:#8ff0a4}
+#box .onbox{position:absolute;top:14px;left:14px;z-index:2;display:inline-flex;align-items:center;gap:6px;margin:0!important;min-width:0!important;width:auto!important;max-width:none;height:auto!important;padding:7px 11px!important;font-size:14px!important;line-height:1}
+#box .onbox .oni{width:16px;height:16px;flex:none}
+@media (max-width:560px){#box .onbox{top:10px;left:10px;padding:6px 9px!important}#box .onbox~h2,#box .onbox~.stitle{margin-top:34px}}.onbox .onn{font-weight:800;color:#8ff0a4}
 .onhb{display:inline-flex!important;align-items:center;gap:4px}.onhb[hidden]{display:none!important}.onhb .onn{font-weight:800;color:#8ff0a4}
 .onr{display:flex;align-items:center;gap:8px}.onp{display:flex;align-items:center;gap:10px;flex:1;min-width:0;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:0}.onp:disabled{cursor:default}
 .oninv{flex:none;width:auto!important;min-width:0;padding:6px 14px;font-size:13px}.onst{flex:none;font-size:12px;color:#c9b6e6;padding:0 4px}.onhint{margin-top:2px}
